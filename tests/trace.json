@@ -1,0 +1,2141 @@
+{
+  "AC-001": {
+    "evidence": [
+      "tests/decisions/src/main.rs",
+      "kit/check.py",
+      "tests/drift.py",
+      "app/tests/deadlines.rs"
+    ],
+    "rule": "BR-004",
+    "program": "references/ac-001.py",
+    "sha256": "077d0972c6b646459a67d06f7d334ad58806c481bfd7eb41460ad500895bc9a4",
+    "links": [
+      "BR-004",
+      "GOV-001"
+    ],
+    "owner": "Shared"
+  },
+  "AC-002": {
+    "evidence": [
+      "tests/decisions/src/main.rs",
+      "kit/check.py",
+      "tests/drift.py"
+    ],
+    "rule": "BR-002",
+    "program": "references/ac-002.py",
+    "sha256": "f5fde41b8ced6eafd004f86a3fb4ddf080b77e7e57d96487723668224041f84b",
+    "links": [
+      "BR-002",
+      "GOV-001"
+    ],
+    "owner": "Shared"
+  },
+  "AC-003": {
+    "evidence": [
+      "tests/decisions/src/main.rs",
+      "kit/check.py",
+      "tests/drift.py"
+    ],
+    "rule": "BR-003",
+    "program": "references/ac-003.py",
+    "sha256": "cff525d93f115620424244db7cdbe6460cc6bd340bc37b433f2a363d5bed0d0c",
+    "links": [
+      "BR-003",
+      "GOV-001"
+    ],
+    "owner": "Shared"
+  },
+  "AC-004": {
+    "evidence": [
+      "tests/decisions/src/main.rs",
+      "kit/check.py",
+      "tests/drift.py"
+    ],
+    "rule": "BR-005",
+    "program": "references/ac-004.py",
+    "sha256": "ad595de9b126227659b7cfb79d5c6fddffbd0aa3c16764c19b13ffe29c688f6d",
+    "links": [
+      "BR-005",
+      "GOV-001"
+    ],
+    "owner": "Shared"
+  },
+  "AC-005": {
+    "evidence": [
+      "contracts/examples.json",
+      "kit/check.py",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/messages/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/src/main.rs",
+      "tests/decisions/tests/handoff.rs",
+      "tests/drift.py",
+      "tests/features/pickup.feature",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "rule": "BR-007",
+    "program": "references/ac-005.py",
+    "sha256": "ac1f193da84dccf237e53a2a9897e94f4f931dca60106e4024a5b269703068df",
+    "links": [
+      "BR-007",
+      "GOV-001"
+    ],
+    "owner": "Shared",
+    "symbols": [
+      "services/sales/domain/src/lib.rs#maximum",
+      "services/sales/domain/src/lib.rs#within",
+      "services/fulfillment/domain/src/lib.rs#needs_consent"
+    ],
+    "tests": [
+      "a_pack_inside_the_allowance_settles_without_a_question",
+      "a_pack_beyond_the_allowance_waits_for_its_own_answer",
+      "both_contexts_draw_the_same_line_at_every_gram",
+      "maximum_charge_stops_at_the_greatest_whole_gram",
+      "terms_recorded_without_a_preference_ask_first"
+    ]
+  },
+  "AC-006": {
+    "evidence": [
+      "tests/decisions/src/main.rs",
+      "kit/check.py",
+      "tests/drift.py"
+    ],
+    "rule": "BR-008",
+    "program": "references/ac-006.py",
+    "sha256": "194e70e5d3163baf981734e3bd474ce336e43f6934d49a8b8139fc3cb668b78c",
+    "links": [
+      "BR-008",
+      "GOV-001"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-001": {
+    "evidence": [
+      "app/src/web.rs",
+      "docs/architecture.md",
+      "tests/smoke.mjs"
+    ],
+    "links": [
+      "CTX-001",
+      "CTX-002",
+      "FR-011"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-002": {
+    "evidence": [
+      "docs/architecture.md",
+      "app/src/delivery.rs",
+      "services/support/src/lib.rs",
+      "tests/recovery.mjs",
+      "services/sales/infra/src/lib.rs",
+      "services/sales/infra/migrations/001.sql",
+      "services/ports/src/lib.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/support/src/delivery.rs"
+    ],
+    "links": [
+      "BR-009",
+      "C-015",
+      "CTX-001",
+      "CTX-002",
+      "FR-010",
+      "QA-003",
+      "UC-016"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-003": {
+    "evidence": [
+      "docs/identity.md",
+      "app/src/identity.rs",
+      "tests/pkce.mjs",
+      "tests/access.mjs"
+    ],
+    "links": [
+      "ADR-007",
+      "BR-006",
+      "C-013",
+      "FR-007",
+      "QA-002",
+      "R-009",
+      "UC-012",
+      "UC-015"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-004": {
+    "evidence": [
+      "app/src/jobs.rs",
+      "docs/adoption.md",
+      "tests/workflow.mjs",
+      "tests/recovery.mjs",
+      "services/support/src/observation.rs"
+    ],
+    "links": [
+      "BR-004",
+      "FR-012",
+      "R-006",
+      "R-007",
+      "R-009"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-005": {
+    "evidence": [
+      "services/messages/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "tests/storage.mjs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-003",
+      "BR-005",
+      "BR-007",
+      "BR-008",
+      "C-016"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-006": {
+    "evidence": [
+      "services/support/src/lib.rs",
+      "services/support/src/schema.sql",
+      "contracts/storage.json",
+      "tests/storage.mjs",
+      "docs/architecture.md"
+    ],
+    "links": [
+      "CTX-001",
+      "CTX-002",
+      "QA-003"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-007": {
+    "evidence": [
+      "infra/edge.mjs",
+      "app/src/identity.rs",
+      "app/resources/js/shop.js",
+      "tests/reconnect.mjs"
+    ],
+    "links": [
+      "ADR-003",
+      "BR-006",
+      "C-014",
+      "QA-001",
+      "QA-002",
+      "R-008"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-008": {
+    "evidence": [
+      "app/resources/views/market.html",
+      "app/resources/views/merchant.html",
+      "app/resources/views/picker.html",
+      "app/resources/js/shop.js",
+      "docs/interface.md",
+      "tests/evolution.mjs"
+    ],
+    "links": [
+      "QA-004",
+      "UX-001",
+      "UX-002",
+      "UX-003",
+      "UX-004"
+    ],
+    "owner": "Shared"
+  },
+  "ADR-009": {
+    "evidence": [
+      "docs/engineering.md",
+      "kit/check.py",
+      "tests/drift.py",
+      "tests/packet.py",
+      "docs/acceptance.md",
+      "docs/outcomes.md"
+    ],
+    "links": [
+      "GOV-001",
+      "QA-004"
+    ],
+    "owner": "Shared"
+  },
+  "BR-001": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "app/resources/views/market.html",
+      "tests/journey.mjs",
+      "services/sales/domain/tests/consent.rs"
+    ],
+    "test": "terms_survive_edits",
+    "links": [
+      "BR-008",
+      "C-001",
+      "C-002",
+      "C-003",
+      "EV-003",
+      "FR-001",
+      "FR-002",
+      "UC-001",
+      "UC-008"
+    ],
+    "owner": "Sales"
+  },
+  "BR-002": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/features/pickup.feature",
+      "tests/journey.mjs",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "test": "competing_claims_and_pause",
+    "examples": [
+      [
+        "899999",
+        "denied"
+      ],
+      [
+        "900000",
+        "eligible"
+      ],
+      [
+        "900001",
+        "eligible"
+      ]
+    ],
+    "links": [
+      "AC-002",
+      "C-008",
+      "C-009",
+      "FR-003",
+      "R-001",
+      "R-003",
+      "UC-002",
+      "UC-009"
+    ],
+    "owner": "Fulfillment"
+  },
+  "BR-003": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "app/resources/views/picker.html",
+      "tests/recovery.mjs"
+    ],
+    "test": "pack_limits",
+    "examples": [
+      [
+        "674",
+        "reject"
+      ],
+      [
+        "675",
+        "pack"
+      ],
+      [
+        "676",
+        "pack"
+      ],
+      [
+        "749",
+        "pack"
+      ],
+      [
+        "750",
+        "pack"
+      ],
+      [
+        "751",
+        "ask"
+      ]
+    ],
+    "links": [
+      "AC-003",
+      "ADR-005",
+      "BR-007",
+      "C-010",
+      "C-011",
+      "EV-005",
+      "EV-009",
+      "FR-004",
+      "R-002",
+      "R-004",
+      "UC-010",
+      "UC-011"
+    ],
+    "owner": "Fulfillment"
+  },
+  "BR-004": {
+    "evidence": [
+      "app/src/jobs.rs",
+      "app/tests/deadlines.rs",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/features/pickup.feature",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "test": "first_resolution_is_final",
+    "examples": [
+      [
+        "599999",
+        "Approved"
+      ],
+      [
+        "600000",
+        "Expired"
+      ],
+      [
+        "600001",
+        "Expired"
+      ]
+    ],
+    "links": [
+      "AC-001",
+      "ADR-004",
+      "C-006",
+      "C-011",
+      "EV-008",
+      "FR-005",
+      "FR-012",
+      "R-002",
+      "R-003",
+      "R-007",
+      "UC-003"
+    ],
+    "owner": "Sales"
+  },
+  "BR-005": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "contracts/storage.json",
+      "tests/storage.mjs",
+      "tests/journey.mjs"
+    ],
+    "test": "receipts",
+    "examples": [
+      [
+        "0",
+        "2.00"
+      ],
+      [
+        "734",
+        "5.30"
+      ],
+      [
+        "735",
+        "5.31"
+      ],
+      [
+        "749",
+        "5.37"
+      ],
+      [
+        "750",
+        "5.38"
+      ],
+      [
+        "751",
+        "5.38"
+      ],
+      [
+        "810",
+        "5.65"
+      ]
+    ],
+    "links": [
+      "AC-004",
+      "ADR-005",
+      "C-004",
+      "C-005",
+      "C-007",
+      "C-012",
+      "C-016",
+      "EV-011",
+      "FR-006",
+      "R-004",
+      "R-005",
+      "UC-004"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "estimates_follow_the_decision_before_the_packing_update"
+    ]
+  },
+  "BR-006": {
+    "evidence": [
+      "app/src/identity.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/access.mjs",
+      "app/src/web.rs",
+      "contracts/openapi.json"
+    ],
+    "test": "owner_and_exact_pack_are_required",
+    "links": [
+      "ADR-003",
+      "ADR-007",
+      "C-013",
+      "C-014",
+      "FR-005",
+      "FR-007",
+      "FR-011",
+      "QA-002",
+      "R-008",
+      "UC-004",
+      "UC-012",
+      "UC-015"
+    ],
+    "owner": "Shared"
+  },
+  "BR-007": {
+    "evidence": [
+      "app/resources/views/market.html",
+      "app/resources/views/orders.html",
+      "contracts/examples.json",
+      "contracts/openapi.json",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/messages/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/handoff.rs",
+      "tests/evolution.mjs",
+      "tests/features/pickup.feature",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "test": "advance_preference_is_an_exact_bound",
+    "examples": [
+      [
+        "675",
+        "pack"
+      ],
+      [
+        "750",
+        "pack"
+      ],
+      [
+        "751",
+        "pack"
+      ],
+      [
+        "786",
+        "pack"
+      ],
+      [
+        "787",
+        "pack"
+      ],
+      [
+        "788",
+        "ask"
+      ],
+      [
+        "maximum",
+        "3.54"
+      ]
+    ],
+    "links": [
+      "AC-005",
+      "ADR-005",
+      "BR-003",
+      "C-003",
+      "EV-003",
+      "FR-008",
+      "R-002",
+      "R-004",
+      "UC-005"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/lib.rs#maximum",
+      "services/sales/domain/src/lib.rs#within",
+      "services/fulfillment/domain/src/lib.rs#needs_consent"
+    ],
+    "tests": [
+      "a_pack_inside_the_allowance_settles_without_a_question",
+      "a_pack_beyond_the_allowance_waits_for_its_own_answer",
+      "both_contexts_draw_the_same_line_at_every_gram",
+      "maximum_charge_stops_at_the_greatest_whole_gram",
+      "terms_recorded_without_a_preference_ask_first"
+    ]
+  },
+  "BR-008": {
+    "evidence": [
+      "services/messages/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "contracts/openapi.json",
+      "tests/journey.mjs"
+    ],
+    "test": "lossless_wire",
+    "examples": [
+      [
+        "450",
+        "450"
+      ],
+      [
+        "450.0",
+        "450"
+      ],
+      [
+        "0450.00",
+        "450"
+      ],
+      [
+        "45e1",
+        "450"
+      ],
+      [
+        "450.1",
+        "reject"
+      ],
+      [
+        "1000000",
+        "1000000"
+      ],
+      [
+        "1000001",
+        "reject"
+      ],
+      [
+        "-1",
+        "reject"
+      ]
+    ],
+    "links": [
+      "AC-006",
+      "ADR-005",
+      "BR-001",
+      "C-016",
+      "FR-002",
+      "FR-011",
+      "UC-007"
+    ],
+    "owner": "Shared"
+  },
+  "BR-009": {
+    "evidence": [
+      "services/support/src/lib.rs",
+      "services/support/src/schema.sql",
+      "tests/journey.mjs",
+      "tests/recovery.mjs",
+      "tests/boundaries.mjs",
+      "contracts/storage.json",
+      "services/sales/infra/src/lib.rs",
+      "services/sales/infra/migrations/001.sql",
+      "services/ports/src/lib.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "services/fulfillment/infra/migrations/001.sql"
+    ],
+    "test": "intent_keys_are_scoped",
+    "links": [
+      "ADR-002",
+      "C-015",
+      "FR-002",
+      "FR-010",
+      "FR-011",
+      "QA-003",
+      "UC-001"
+    ],
+    "owner": "Shared"
+  },
+  "C-001": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "app/resources/views/merchant.html",
+      "tests/evolution.mjs"
+    ],
+    "links": [
+      "BR-001",
+      "CTX-001",
+      "UC-006"
+    ],
+    "owner": "Sales"
+  },
+  "C-002": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "app/resources/views/market.html",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-001",
+      "CTX-001",
+      "UC-007"
+    ],
+    "owner": "Sales"
+  },
+  "C-003": {
+    "evidence": [
+      "services/messages/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-001",
+      "BR-007",
+      "CTX-001",
+      "EV-003",
+      "FR-008"
+    ],
+    "owner": "Sales"
+  },
+  "C-004": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-005",
+      "CTX-001",
+      "R-004"
+    ],
+    "owner": "Sales"
+  },
+  "C-005": {
+    "evidence": [
+      "services/sales/application/src/lib.rs",
+      "app/resources/views/orders.html",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-005",
+      "CTX-001",
+      "UC-004"
+    ],
+    "owner": "Sales"
+  },
+  "C-006": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-004",
+      "CTX-001",
+      "EV-007",
+      "EV-008"
+    ],
+    "owner": "Sales"
+  },
+  "C-007": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "app/resources/views/orders.html",
+      "tests/storage.mjs"
+    ],
+    "links": [
+      "BR-005",
+      "CTX-001",
+      "EV-013",
+      "EV-014"
+    ],
+    "owner": "Sales"
+  },
+  "C-008": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "app/resources/views/picker.html",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-002",
+      "CTX-002",
+      "R-005",
+      "UC-002"
+    ],
+    "owner": "Fulfillment"
+  },
+  "C-009": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-002",
+      "CTX-002",
+      "EV-004"
+    ],
+    "owner": "Fulfillment"
+  },
+  "C-010": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-003",
+      "CTX-002",
+      "EV-005",
+      "UC-010"
+    ],
+    "owner": "Fulfillment"
+  },
+  "C-011": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "app/resources/views/picker.html",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-003",
+      "BR-004",
+      "CTX-002",
+      "EV-009"
+    ],
+    "owner": "Fulfillment"
+  },
+  "C-012": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs"
+    ],
+    "links": [
+      "BR-005",
+      "CTX-002",
+      "EV-011",
+      "EV-012"
+    ],
+    "owner": "Fulfillment"
+  },
+  "C-013": {
+    "evidence": [
+      "app/src/identity.rs",
+      "app/src/web.rs",
+      "tests/access.mjs"
+    ],
+    "links": [
+      "ADR-003",
+      "BR-006",
+      "CTX-001",
+      "CTX-002",
+      "UC-012"
+    ],
+    "owner": "Shared"
+  },
+  "C-014": {
+    "evidence": [
+      "app/src/identity.rs",
+      "infra/edge.mjs",
+      "contracts/live.schema.json",
+      "tests/access.mjs"
+    ],
+    "links": [
+      "ADR-007",
+      "BR-006",
+      "CTX-001",
+      "CTX-002",
+      "QA-002"
+    ],
+    "owner": "Shared"
+  },
+  "C-015": {
+    "evidence": [
+      "services/messages/src/lib.rs",
+      "services/support/src/lib.rs",
+      "app/src/delivery.rs",
+      "contracts/events.schema.json",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "ADR-002",
+      "BR-009",
+      "CTX-001",
+      "CTX-002",
+      "EV-001",
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-005",
+      "EV-006",
+      "EV-007",
+      "EV-008",
+      "EV-009",
+      "EV-010",
+      "EV-011",
+      "EV-012",
+      "EV-013",
+      "EV-014",
+      "QA-003"
+    ],
+    "owner": "Shared"
+  },
+  "C-016": {
+    "evidence": [
+      "services/messages/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "ADR-005",
+      "BR-005",
+      "BR-008",
+      "CTX-001",
+      "CTX-002"
+    ],
+    "owner": "Shared"
+  },
+  "CTX-001": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "contracts/openapi.json",
+      "contracts/events.schema.json",
+      "tests/journey.mjs",
+      "services/sales/infra/src/lib.rs",
+      "services/sales/infra/migrations/001.sql",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "ADR-001",
+      "ADR-002",
+      "ADR-006",
+      "C-001",
+      "C-002",
+      "C-003",
+      "C-004",
+      "C-005",
+      "C-006",
+      "C-007",
+      "C-013",
+      "C-014",
+      "C-015",
+      "C-016",
+      "CTX-002",
+      "GOV-001",
+      "R-001",
+      "R-002",
+      "R-004"
+    ],
+    "owner": "Sales"
+  },
+  "CTX-002": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/journey.mjs",
+      "services/fulfillment/infra/src/lib.rs",
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "ADR-001",
+      "ADR-002",
+      "ADR-006",
+      "C-008",
+      "C-009",
+      "C-010",
+      "C-011",
+      "C-012",
+      "C-013",
+      "C-014",
+      "C-015",
+      "C-016",
+      "CTX-001",
+      "GOV-001",
+      "R-001",
+      "R-003",
+      "R-005"
+    ],
+    "owner": "Fulfillment"
+  },
+  "EV-001": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-015",
+      "FR-001",
+      "R-008",
+      "UC-006"
+    ],
+    "owner": "Sales"
+  },
+  "EV-002": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-015",
+      "R-008",
+      "UC-007",
+      "UC-008"
+    ],
+    "owner": "Sales"
+  },
+  "EV-003": {
+    "evidence": [
+      "app/src/delivery.rs",
+      "contracts/events.schema.json",
+      "contracts/examples.json",
+      "services/messages/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "tests/contracts.mjs",
+      "tests/decisions/tests/handoff.rs",
+      "tests/features/pickup.feature",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-001",
+      "BR-007",
+      "C-003",
+      "C-015",
+      "R-001",
+      "R-008",
+      "UC-001"
+    ],
+    "owner": "Sales"
+  },
+  "EV-004": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-009",
+      "C-015",
+      "R-001",
+      "R-003",
+      "R-005",
+      "R-008",
+      "UC-002",
+      "UC-009"
+    ],
+    "owner": "Fulfillment"
+  },
+  "EV-005": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/lib.rs"
+    ],
+    "links": [
+      "BR-003",
+      "C-010",
+      "C-015",
+      "R-002",
+      "R-008",
+      "UC-010"
+    ],
+    "owner": "Fulfillment"
+  },
+  "EV-006": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-015",
+      "R-002",
+      "R-008",
+      "UC-011"
+    ],
+    "owner": "Fulfillment"
+  },
+  "EV-007": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-006",
+      "C-015",
+      "R-002",
+      "R-006",
+      "R-008"
+    ],
+    "owner": "Sales"
+  },
+  "EV-008": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "BR-004",
+      "C-006",
+      "C-015",
+      "R-002",
+      "R-003",
+      "R-006",
+      "R-007",
+      "R-008",
+      "UC-003",
+      "UC-013"
+    ],
+    "owner": "Sales"
+  },
+  "EV-009": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/lib.rs"
+    ],
+    "links": [
+      "BR-003",
+      "C-011",
+      "C-015",
+      "R-003",
+      "R-004",
+      "R-008",
+      "UC-010"
+    ],
+    "owner": "Fulfillment"
+  },
+  "EV-010": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-015",
+      "R-004",
+      "R-008",
+      "UC-004"
+    ],
+    "owner": "Sales"
+  },
+  "EV-011": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/lib.rs"
+    ],
+    "links": [
+      "BR-005",
+      "C-012",
+      "C-015",
+      "R-004",
+      "R-008",
+      "UC-014"
+    ],
+    "owner": "Fulfillment"
+  },
+  "EV-012": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-012",
+      "C-015",
+      "R-004",
+      "R-005",
+      "R-008"
+    ],
+    "owner": "Sales"
+  },
+  "EV-013": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-007",
+      "C-015",
+      "R-004",
+      "R-005",
+      "R-008"
+    ],
+    "owner": "Sales"
+  },
+  "EV-014": {
+    "evidence": [
+      "contracts/events.schema.json",
+      "services/messages/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/contracts.mjs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/lib.rs"
+    ],
+    "links": [
+      "C-007",
+      "C-015",
+      "R-004",
+      "R-005",
+      "R-008"
+    ],
+    "owner": "Sales"
+  },
+  "FR-001": {
+    "evidence": [
+      "app/resources/views/merchant.html",
+      "services/sales/domain/src/lib.rs",
+      "tests/evolution.mjs",
+      "tests/interaction.mjs"
+    ],
+    "links": [
+      "BR-001",
+      "EV-001",
+      "UC-006",
+      "UX-002"
+    ],
+    "owner": "Sales"
+  },
+  "FR-002": {
+    "evidence": [
+      "app/resources/views/market.html",
+      "contracts/openapi.json",
+      "services/sales/domain/src/lib.rs",
+      "tests/features/pickup.feature",
+      "tests/journey.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-001",
+      "BR-008",
+      "BR-009",
+      "UC-001",
+      "UC-007",
+      "UC-008",
+      "UX-001"
+    ],
+    "owner": "Sales"
+  },
+  "FR-003": {
+    "evidence": [
+      "app/resources/views/picker.html",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/features/pickup.feature",
+      "tests/journey.mjs",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-002",
+      "R-001",
+      "UC-002",
+      "UC-009",
+      "UX-003"
+    ],
+    "owner": "Fulfillment"
+  },
+  "FR-004": {
+    "evidence": [
+      "app/resources/views/picker.html",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/features/pickup.feature",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-003",
+      "R-003",
+      "UC-010",
+      "UC-011",
+      "UX-003"
+    ],
+    "owner": "Fulfillment"
+  },
+  "FR-005": {
+    "evidence": [
+      "app/resources/views/orders.html",
+      "app/tests/deadlines.rs",
+      "contracts/events.schema.json",
+      "contracts/openapi.json",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/features/pickup.feature",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-004",
+      "BR-006",
+      "R-002",
+      "R-003",
+      "R-007",
+      "UC-003",
+      "UC-011",
+      "UC-013",
+      "UX-004"
+    ],
+    "owner": "Sales"
+  },
+  "FR-006": {
+    "evidence": [
+      "app/resources/views/orders.html",
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "tests/features/pickup.feature",
+      "tests/journey.mjs",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-005",
+      "R-004",
+      "R-005",
+      "UC-004",
+      "UC-014",
+      "UX-004"
+    ],
+    "owner": "Sales"
+  },
+  "FR-007": {
+    "evidence": [
+      "app/src/identity.rs",
+      "app/src/web.rs",
+      "tests/access.mjs",
+      "tests/pkce.mjs"
+    ],
+    "links": [
+      "ADR-003",
+      "BR-006",
+      "QA-002",
+      "R-009",
+      "UC-012",
+      "UC-015"
+    ],
+    "owner": "Shared"
+  },
+  "FR-008": {
+    "evidence": [
+      "app/resources/views/market.html",
+      "app/resources/views/orders.html",
+      "contracts/examples.json",
+      "contracts/openapi.json",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/messages/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/handoff.rs",
+      "tests/evolution.mjs",
+      "tests/features/pickup.feature",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-007",
+      "C-003",
+      "UC-004",
+      "UC-005",
+      "UC-015",
+      "UX-001"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/lib.rs#maximum",
+      "services/sales/domain/src/lib.rs#within",
+      "services/fulfillment/domain/src/lib.rs#needs_consent"
+    ],
+    "tests": [
+      "a_pack_inside_the_allowance_settles_without_a_question",
+      "a_pack_beyond_the_allowance_waits_for_its_own_answer",
+      "both_contexts_draw_the_same_line_at_every_gram",
+      "maximum_charge_stops_at_the_greatest_whole_gram",
+      "terms_recorded_without_a_preference_ask_first"
+    ]
+  },
+  "FR-009": {
+    "evidence": [
+      "app/resources/js/shop.js",
+      "contracts/live.schema.json",
+      "tests/journey.mjs",
+      "tests/reconnect.mjs",
+      "tests/evolution.mjs"
+    ],
+    "links": [
+      "QA-001",
+      "R-006",
+      "R-008",
+      "UX-002",
+      "UX-004"
+    ],
+    "owner": "Shared"
+  },
+  "FR-010": {
+    "evidence": [
+      "services/support/src/lib.rs",
+      "app/src/delivery.rs",
+      "tests/recovery.mjs",
+      "tests/journey.mjs",
+      "services/sales/infra/src/lib.rs",
+      "services/sales/infra/migrations/001.sql",
+      "services/ports/src/lib.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "services/fulfillment/infra/migrations/001.sql"
+    ],
+    "links": [
+      "ADR-002",
+      "BR-009",
+      "QA-003",
+      "R-001"
+    ],
+    "owner": "Shared"
+  },
+  "FR-011": {
+    "evidence": [
+      "app/src/web.rs",
+      "contracts/openapi.json",
+      "tests/pkce.mjs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "ADR-001",
+      "BR-006",
+      "BR-008",
+      "BR-009",
+      "UC-015"
+    ],
+    "owner": "Shared"
+  },
+  "FR-012": {
+    "evidence": [
+      "app/src/jobs.rs",
+      "app/src/delivery.rs",
+      "tests/recovery.mjs",
+      "docs/operations.md",
+      "services/support/src/delivery.rs",
+      "services/support/src/observation.rs"
+    ],
+    "links": [
+      "ADR-004",
+      "BR-004",
+      "QA-003",
+      "R-007",
+      "UC-013",
+      "UC-016"
+    ],
+    "owner": "Shared"
+  },
+  "GOV-001": {
+    "evidence": [
+      "AGENTS.md",
+      "docs/engineering.md",
+      "kit/check.py",
+      "tests/drift.py",
+      "tests/contract-drift.py",
+      "tests/packet.py"
+    ],
+    "links": [
+      "AC-001",
+      "AC-002",
+      "AC-003",
+      "AC-004",
+      "AC-005",
+      "AC-006",
+      "ADR-009",
+      "CTX-001",
+      "CTX-002"
+    ],
+    "owner": "Shared"
+  },
+  "QA-001": {
+    "evidence": [
+      "tests/evolution.mjs",
+      "tests/reconnect.mjs",
+      "docs/adoption.md"
+    ],
+    "links": [
+      "ADR-007",
+      "FR-009",
+      "R-008"
+    ],
+    "owner": "Shared"
+  },
+  "QA-002": {
+    "evidence": [
+      "app/src/identity.rs",
+      "tests/access.mjs",
+      "tests/pkce.mjs",
+      "tests/boundaries.mjs",
+      "tests/lifetimes.mjs",
+      "tests/environment.sh",
+      "infra/control"
+    ],
+    "links": [
+      "ADR-003",
+      "ADR-007",
+      "BR-006",
+      "C-014",
+      "FR-007",
+      "R-009",
+      "UC-012"
+    ],
+    "owner": "Shared"
+  },
+  "QA-003": {
+    "evidence": [
+      "app/src/delivery.rs",
+      "services/support/src/lib.rs",
+      "tests/recovery.mjs",
+      "tests/storage.mjs",
+      "app/tests/delivery.rs",
+      "services/sales/infra/src/lib.rs",
+      "services/sales/infra/migrations/001.sql",
+      "services/ports/src/lib.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/support/src/delivery.rs",
+      "app/tests/deadlines.rs"
+    ],
+    "links": [
+      "ADR-002",
+      "ADR-006",
+      "BR-009",
+      "C-015",
+      "FR-010",
+      "FR-012",
+      "R-006",
+      "UC-016"
+    ],
+    "owner": "Shared"
+  },
+  "QA-004": {
+    "evidence": [
+      "app/public/assets/shop.css",
+      "docs/interface.md",
+      "tests/journey.mjs",
+      "tests/interaction.mjs",
+      "tests/packet.py",
+      "docs/acceptance.md"
+    ],
+    "links": [
+      "ADR-008",
+      "ADR-009",
+      "UX-001",
+      "UX-002",
+      "UX-003",
+      "UX-004"
+    ],
+    "owner": "Shared"
+  },
+  "R-001": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "app/src/delivery.rs",
+      "services/support/src/lib.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-002",
+      "CTX-001",
+      "CTX-002",
+      "EV-003",
+      "EV-004",
+      "FR-003",
+      "FR-010",
+      "UC-001"
+    ],
+    "owner": "Fulfillment"
+  },
+  "R-002": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-003",
+      "BR-004",
+      "BR-007",
+      "CTX-001",
+      "EV-005",
+      "EV-006",
+      "EV-007",
+      "EV-008",
+      "FR-005",
+      "UC-011"
+    ],
+    "owner": "Sales"
+  },
+  "R-003": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-002",
+      "BR-004",
+      "CTX-002",
+      "EV-004",
+      "EV-008",
+      "EV-009",
+      "FR-004",
+      "FR-005"
+    ],
+    "owner": "Fulfillment"
+  },
+  "R-004": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-003",
+      "BR-005",
+      "BR-007",
+      "C-004",
+      "CTX-001",
+      "EV-009",
+      "EV-010",
+      "EV-011",
+      "EV-012",
+      "EV-013",
+      "EV-014",
+      "FR-006",
+      "UC-014"
+    ],
+    "owner": "Sales"
+  },
+  "R-005": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-005",
+      "C-008",
+      "CTX-002",
+      "EV-004",
+      "EV-012",
+      "EV-013",
+      "EV-014",
+      "FR-006"
+    ],
+    "owner": "Fulfillment"
+  },
+  "R-006": {
+    "evidence": [
+      "app/src/jobs.rs",
+      "app/src/delivery.rs",
+      "tests/workflow.mjs",
+      "tests/recovery.mjs",
+      "app/tests/deadlines.rs",
+      "services/support/src/observation.rs"
+    ],
+    "links": [
+      "ADR-004",
+      "EV-007",
+      "EV-008",
+      "FR-009",
+      "QA-003"
+    ],
+    "owner": "Shared",
+    "tests": [
+      "a_late_observer_waits_only_for_the_original_deadline"
+    ]
+  },
+  "R-007": {
+    "evidence": [
+      "app/src/jobs.rs",
+      "services/sales/application/src/lib.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "ADR-004",
+      "BR-004",
+      "EV-008",
+      "FR-005",
+      "FR-012",
+      "UC-013"
+    ],
+    "owner": "Sales"
+  },
+  "R-008": {
+    "evidence": [
+      "app/src/delivery.rs",
+      "app/resources/js/shop.js",
+      "contracts/live.schema.json",
+      "tests/reconnect.mjs"
+    ],
+    "links": [
+      "ADR-007",
+      "BR-006",
+      "EV-001",
+      "EV-002",
+      "EV-003",
+      "EV-004",
+      "EV-005",
+      "EV-006",
+      "EV-007",
+      "EV-008",
+      "EV-009",
+      "EV-010",
+      "EV-011",
+      "EV-012",
+      "EV-013",
+      "EV-014",
+      "FR-009",
+      "QA-001"
+    ],
+    "owner": "Shared"
+  },
+  "R-009": {
+    "evidence": [
+      "app/src/jobs.rs",
+      "app/src/identity.rs",
+      "tests/access.mjs",
+      "tests/inline.mjs"
+    ],
+    "links": [
+      "ADR-003",
+      "ADR-004",
+      "FR-007",
+      "QA-002"
+    ],
+    "owner": "Shared",
+    "tests": [
+      "only_due_logins_are_queued_with_bounded_retries"
+    ]
+  },
+  "UC-001": {
+    "evidence": [
+      "app/resources/views/market.html",
+      "services/sales/domain/src/lib.rs",
+      "contracts/openapi.json",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-001",
+      "BR-009",
+      "EV-003",
+      "FR-002",
+      "R-001",
+      "UC-005"
+    ],
+    "owner": "Sales"
+  },
+  "UC-002": {
+    "evidence": [
+      "app/resources/views/picker.html",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/domain/src/lib.rs",
+      "tests/features/pickup.feature",
+      "tests/journey.mjs",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-002",
+      "C-008",
+      "EV-004",
+      "FR-003"
+    ],
+    "owner": "Fulfillment"
+  },
+  "UC-003": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "app/src/web.rs",
+      "contracts/openapi.json",
+      "app/resources/views/orders.html",
+      "tests/recovery.mjs",
+      "app/tests/deadlines.rs"
+    ],
+    "links": [
+      "BR-004",
+      "EV-008",
+      "FR-005"
+    ],
+    "owner": "Sales"
+  },
+  "UC-004": {
+    "evidence": [
+      "services/sales/application/src/lib.rs",
+      "contracts/openapi.json",
+      "app/resources/views/orders.html",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-005",
+      "BR-006",
+      "C-005",
+      "EV-010",
+      "FR-006",
+      "FR-008",
+      "UX-004"
+    ],
+    "owner": "Sales"
+  },
+  "UC-005": {
+    "evidence": [
+      "app/resources/views/market.html",
+      "app/resources/views/orders.html",
+      "contracts/examples.json",
+      "contracts/openapi.json",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/messages/src/lib.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/handoff.rs",
+      "tests/evolution.mjs",
+      "tests/features/pickup.feature",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-007",
+      "FR-008",
+      "UC-001"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/lib.rs#maximum",
+      "services/sales/domain/src/lib.rs#within",
+      "services/fulfillment/domain/src/lib.rs#needs_consent"
+    ],
+    "tests": [
+      "a_pack_inside_the_allowance_settles_without_a_question",
+      "a_pack_beyond_the_allowance_waits_for_its_own_answer",
+      "both_contexts_draw_the_same_line_at_every_gram",
+      "maximum_charge_stops_at_the_greatest_whole_gram",
+      "terms_recorded_without_a_preference_ask_first"
+    ]
+  },
+  "UC-006": {
+    "evidence": [
+      "app/resources/views/merchant.html",
+      "services/sales/domain/src/lib.rs",
+      "tests/evolution.mjs",
+      "tests/interaction.mjs"
+    ],
+    "links": [
+      "C-001",
+      "EV-001",
+      "FR-001",
+      "UX-002"
+    ],
+    "owner": "Sales"
+  },
+  "UC-007": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "app/resources/views/market.html",
+      "contracts/openapi.json",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "BR-008",
+      "C-002",
+      "EV-002",
+      "FR-002"
+    ],
+    "owner": "Sales"
+  },
+  "UC-008": {
+    "evidence": [
+      "services/sales/domain/src/lib.rs",
+      "app/resources/views/market.html",
+      "tests/journey.mjs",
+      "services/sales/domain/tests/consent.rs"
+    ],
+    "links": [
+      "BR-001",
+      "EV-002",
+      "FR-002"
+    ],
+    "owner": "Sales"
+  },
+  "UC-009": {
+    "evidence": [
+      "app/resources/views/picker.html",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/features/pickup.feature",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-002",
+      "EV-004",
+      "FR-003"
+    ],
+    "owner": "Fulfillment"
+  },
+  "UC-010": {
+    "evidence": [
+      "app/resources/views/picker.html",
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/features/pickup.feature",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "BR-003",
+      "C-010",
+      "EV-005",
+      "EV-009",
+      "FR-004"
+    ],
+    "owner": "Fulfillment"
+  },
+  "UC-011": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "app/resources/views/picker.html",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "BR-003",
+      "EV-006",
+      "FR-004",
+      "FR-005",
+      "R-002"
+    ],
+    "owner": "Fulfillment"
+  },
+  "UC-012": {
+    "evidence": [
+      "app/src/identity.rs",
+      "app/src/web.rs",
+      "tests/access.mjs",
+      "tests/journey.mjs",
+      "tests/smoke.mjs"
+    ],
+    "links": [
+      "ADR-003",
+      "BR-006",
+      "C-013",
+      "FR-007",
+      "QA-002"
+    ],
+    "owner": "Shared"
+  },
+  "UC-013": {
+    "evidence": [
+      "app/src/jobs.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "EV-008",
+      "FR-005",
+      "FR-012",
+      "R-007"
+    ],
+    "owner": "Sales"
+  },
+  "UC-014": {
+    "evidence": [
+      "app/resources/views/picker.html",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/domain/src/lib.rs",
+      "tests/features/pickup.feature",
+      "tests/recovery.mjs",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "EV-011",
+      "FR-006",
+      "R-004"
+    ],
+    "owner": "Fulfillment"
+  },
+  "UC-015": {
+    "evidence": [
+      "contracts/openapi.json",
+      "contracts/refusals.json",
+      "app/src/web.rs",
+      "tests/journey.mjs",
+      "tests/pkce.mjs"
+    ],
+    "links": [
+      "ADR-003",
+      "BR-006",
+      "FR-007",
+      "FR-008",
+      "FR-011"
+    ],
+    "owner": "Shared"
+  },
+  "UC-016": {
+    "evidence": [
+      "app/src/delivery.rs",
+      "services/support/src/lib.rs",
+      "docs/operations.md",
+      "tests/recovery.mjs",
+      "services/support/src/delivery.rs"
+    ],
+    "links": [
+      "ADR-002",
+      "FR-012",
+      "QA-003"
+    ],
+    "owner": "Shared"
+  },
+  "UX-001": {
+    "evidence": [
+      "app/resources/views/market.html",
+      "app/resources/js/shop.js",
+      "app/public/assets/shop.css",
+      "tests/journey.mjs",
+      "tests/interaction.mjs",
+      "app/resources/features/market.feature",
+      "services/sales/application/src/lib.rs",
+      "app/resources/views/orders.html",
+      "tests/packet.py",
+      "docs/acceptance.md",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "ADR-008",
+      "FR-002",
+      "FR-008",
+      "QA-004"
+    ],
+    "owner": "Sales"
+  },
+  "UX-002": {
+    "evidence": [
+      "app/resources/views/merchant.html",
+      "app/resources/js/shop.js",
+      "app/public/assets/shop.css",
+      "tests/evolution.mjs",
+      "tests/interaction.mjs",
+      "app/resources/features/market.feature",
+      "tests/packet.py",
+      "docs/acceptance.md",
+      "tests/scenarios.py",
+      "tests/scenarios.json"
+    ],
+    "links": [
+      "ADR-008",
+      "FR-001",
+      "FR-009",
+      "QA-004",
+      "UC-006"
+    ],
+    "owner": "Sales"
+  },
+  "UX-003": {
+    "evidence": [
+      "app/resources/views/picker.html",
+      "app/resources/js/shop.js",
+      "app/public/assets/shop.css",
+      "tests/journey.mjs",
+      "tests/recovery.mjs",
+      "app/resources/features/market.feature",
+      "tests/packet.py",
+      "docs/acceptance.md",
+      "tests/scenarios.py",
+      "tests/scenarios.json",
+      "services/fulfillment/application/src/lib.rs"
+    ],
+    "links": [
+      "ADR-008",
+      "FR-003",
+      "FR-004",
+      "QA-004"
+    ],
+    "owner": "Fulfillment"
+  },
+  "UX-004": {
+    "evidence": [
+      "app/resources/views/orders.html",
+      "app/resources/js/shop.js",
+      "app/public/assets/shop.css",
+      "tests/journey.mjs",
+      "tests/recovery.mjs",
+      "app/resources/features/market.feature",
+      "tests/packet.py",
+      "docs/acceptance.md",
+      "tests/scenarios.py",
+      "tests/scenarios.json",
+      "app/resources/views/unavailable.html",
+      "app/resources/views/welcome.html",
+      "tests/interaction.mjs"
+    ],
+    "links": [
+      "ADR-008",
+      "FR-005",
+      "FR-006",
+      "FR-009",
+      "QA-004",
+      "UC-004"
+    ],
+    "owner": "Sales"
+  }
+}

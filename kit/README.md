@@ -1,0 +1,9 @@
+# Portable specification kit
+
+Copy this directory as a unit. The Rust package in `tools` has an independent manifest and embeds the knowledge profile. Use `cargo run --manifest-path tools/Cargo.toml -- /absolute/path/to/bundle` from the copy. A directory index is navigation. Each concept has its own Markdown file. The profile adds reciprocal references, namespaced IDs and editorial verification policy to the base format. The optional upstream check uses curl, sha256sum and uv.
+
+The Python 3.11+ integration reads a host's `project.toml` from the current working directory. The host defines knowledge, contract, service, test and kit roots, an evidence map, pure dependency allowlist, vocabulary exclusions and named contexts with domain and application manifests. Run `python3 kit/check.py trace` first. The JSON object is keyed by canonical ID. Each row gives owner, reciprocal links and relative evidence paths. A rule can also name a Rust test and input/output pairs. A computation specifies the rule, program path and SHA-256. Query an ID or a repository-relative evidence path with `impact`.
+
+The optional `decisions`, `attest` and `verify` modes require the configured Rust runner, a locked workspace and the bundle's Python executor and verifier. The runner receives one ID and one input and prints the canonical result. The receipt binds actual bytes to named passing tests and recomputed outputs. It is unsigned local evidence. Use an external trust process for human approval.
+
+The host supplies domain adapters, business data, working agreements and live test harnesses. No product-specific examples or credentials belong in the kit. Run `extract` from the host after fetching dependencies to test isolation, a valid bundle, a broken link and an external trace lookup. Skills are plain Markdown and can be linked into the agent directory of the host.

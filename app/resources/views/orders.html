@@ -1,0 +1,23 @@
+<section class="orders">
+{% for o in data.orders %}
+<article class="panel" id="order-{{ o.id }}">
+<div class="row"><div><span class="eyebrow">Order · {{ o.id[:8] }}</span><h2>{{ o.status }}</h2></div><span class="tag">{% if o.total==none %}In progress{% else %}Complete{% endif %}</span></div>
+{% for item in o.items %}
+{% set p=item.proposal %}{% set t=item.terms %}
+<div class="line" id="order-{{ o.id }}-{{ item.id }}">
+<div class="row"><strong>{{ t.name }}</strong><strong>${{ item.amount }}</strong></div>
+<p>{% if item.packed and item.packed.quantity=='0' %}Omitted · {{ item.packed.reason }}{% elif item.packed %}Packed · {{ item.packed.quantity }}{% elif p and p.info.outcome=='Approved' %}Approved · {{ p.info.quantity }}{% elif p and p.info.outcome in ['Declined','Expired'] %}Omitted · {{ p.info.outcome }}{% else %}Requested · {{ t.requested }}{% endif %}
+{% if (item.packed and item.packed.quantity!='0') or (not item.packed and not (p and p.info.outcome in ['Declined','Expired'])) %}{% if t.unit=='kg' %}g{% else %}pc{% endif %} at ${{ t.price }} / {{ t.unit }}{% endif %}</p>
+{% if t.advance %}<small>Up to 5% extra authorized · ${{ item.maximum }} maximum without another request</small>{% endif %}
+{% if p and not p.info.outcome %}
+<div class="decision" data-deadline="{{ p.info.deadline }}"><div class="row"><strong>Weight approval</strong><time>Checking time…</time></div>
+<h3>{{ p.info.quantity }} g for ${{ p.proposed }}</h3>
+<p>That’s ${{ p.difference }} more. Estimated order total with this pack <b>${{ p.accepted }}</b>. Decline or let the timer run out to omit it for an estimated total of <b>${{ p.omitted }}</b>.</p>
+<form method="post" action="/command" class="actions">{{ post("answer",p.info.version,"decision-"~item.id,o.id,item.id) }}
+<button name="approve" value="true">Approve {{ p.info.quantity }} g</button><button class="secondary" name="approve" value="false">Decline</button></form><p class="expiry-note" hidden>The response window has closed. We’re waiting for confirmation. Your order will update automatically.</p></div>
+{% elif p and (item.packed or p.info.outcome=='Withdrawn') %}<small>{{ p.info.outcome }} · {{ p.info.quantity }} g</small>{% endif %}
+</div>
+{% endfor %}
+<div class="row sum"><strong>{% if o.total==none %}Estimated total{% else %}Final amount{% endif %}</strong><strong>${{ o.estimate }}</strong></div></article>
+{% else %}<div class="empty panel"><h2>No orders yet</h2><p><a href="/?role=customer">Browse the market →</a></p></div>{% endfor %}
+</section>

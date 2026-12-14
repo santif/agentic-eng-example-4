@@ -1,0 +1,24 @@
+{
+  "name": "the-shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild app/resources/js/shop.js --bundle --minify --outfile=app/public/assets/bundle.js",
+    "test": "node tests/journey.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "laravel-echo": "^2.2.0",
+    "morphdom": "^2.7.5",
+    "pusher-js": "^8.4.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.27.0",
+    "playwright": "^1.59.0",
+    "prettier": "^3.10.3"
+  }
+}

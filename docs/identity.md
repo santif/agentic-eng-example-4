@@ -1,0 +1,27 @@
+# Identity and live access
+
+Keycloak imports the shop realm with versioned configuration and generated secrets. The browser signs in at the identity origin using a confidential authorization-code client, PKCE S256, state, nonce and OIDC discovery. The Rust OpenID client checks the ID token. Signed access tokens must come from the configured issuer. User subjects are local to that single issuer.
+
+Laravel runs the session guard against an ORM-free provider. Server-side sessions use encrypted Redis data, a secure cookie, a thirty-minute idle lifetime and an eight-hour absolute login limit. Web mutations require Laravel request-forgery checks. An opaque login handle identifies one session across tabs. The application never sends a provider token in live payloads. Session metadata includes an encrypted refresh token for revalidation. Known revocation takes effect before new protected operations. A callback must have a valid signature, issuer, audience, time, unique ID and logout event, with no nonce. Session-specific signals affect only that provider session.
+
+Every ten seconds the scheduler scans active handles. It queues a check only when the latest issuer result is 15 to 60 seconds old, excluding the upper bound. This bounds duplicate dispatch during a queue outage. Three attempts use two- and five-second backoffs with a twelve-second timeout per attempt. The queue reconciles active sessions against fresh issuer responses. Identity loss or a role change invalidates the affected handle. Expired freshness denies access even when the worker stops. An atomic compare-and-set protects against late results after rotation or logout. The policy allows up to sixty seconds for an unobserved change. Losing the scheduler can therefore end a web login even if the user is active. The browser explains that the session ended. Restore scheduling instead of weakening the authority check. Local development uses one issuer, with no tenant switching.
+
+## Access from API clients
+
+The public client `shop-api-client` accepts authorization code with PKCE at `http://127.0.0.1:19445/callback` for local client development. The caller owns this loopback redirect listener. The separate confidential `shop-test` client permits direct test grants for the local automated suite. Never enable that test client in a deployed realm. API calls need a valid bearer access token with the `shop-api` audience, customer role, expected authorized party and a lifetime up to 120 seconds. They cannot reuse browser cookies. An independent API credential can outlive a browser logout until its own revocation signal or expiry.
+
+Use `GET /api/shop` for a snapshot and `POST /api/commands` for mutations. Include an `Idempotency-Key` and send JSON. A retry with equivalent input returns the original result. Conflicting input returns 409. Consult the [OpenAPI document](../contracts/openapi.json) and [command examples](../contracts/examples.json).
+
+## Realtime
+
+The TLS ingress checks the exact store origin and calls Laravel before upgrading the socket. Reverb listens on loopback. Laravel signs a single random presence channel for the validated session. The ingress permits only the matching subscription and protocol housekeeping, checks access on every outbound frame and checks idle sockets every 400 ms. The subscriber uses Laravel Broadcasting to send a minimal refresh hint to eligible sessions. HTTP reads recheck access. Assignment details stay with the current picker.
+
+The browser reloads authorized state after subscription, reconnection, focus and timed reconciliation. Delayed revisions are ignored. A disconnected browser can continue using HTTP. The pilot deliberately retains real WebSockets, including explicit channel denial and server-side termination for noncooperating browsers. See [OIDC back-channel logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) and [Laravel Broadcasting](https://laravel.com/rust/docs/broadcasting).
+
+## Freshness and isolation
+
+A document navigation or command renews the login handle's idle lifetime. Polling and live refreshes carry a background header and never renew it. The raw session may still exist after the handle expires. The guard rejects a missing, stale or revoked handle. Rotation and reconciliation use distinct opaque handles and compare the value that was read before updating Redis. A late check cannot recreate a deleted handle.
+
+Each process shares an HTTP client and a reconnecting Redis connection. Cache issuer keys for at most sixty seconds. An unfamiliar key ID can force a refresh after a two-second minimum interval. Deny validation if no trusted key is available. The TLS proxy holds a separate ingress credential and receives no Reverb signing secret. Authorized hints use monotonic source counters scoped to one login, suppressing earlier committed positions. A single browser snapshot request runs at a time. Hints received during a request coalesce into the next read. Context-wide counters never appear in the public snapshot, command result or HTML. The public client never consumes a business event directly.
+
+The test realm includes a second confidential test client without the API audience to test denial. Like the grant-enabled test client, keep this account local. Test admin operations restore removed roles in a cleanup block. The accelerated session tests shorten one key's TTL and move a second login's creation time. The real API lifetime test waits out the issued token.

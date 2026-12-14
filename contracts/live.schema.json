@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "source": {
+      "enum": [
+        "sales",
+        "fulfillment"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "source",
+    "revision"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,529 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "enum": [
+        "sales",
+        "fulfillment"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "contract": {
+      "const": 1
+    },
+    "occurred_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cause": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "OfferChanged"
+            },
+            "product": {
+              "type": "string"
+            },
+            "published": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "product",
+            "published"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "BasketChanged"
+            },
+            "customer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "customer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "OrderPlaced"
+            },
+            "order": {
+              "type": "string"
+            },
+            "customer": {
+              "type": "string"
+            },
+            "lines": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "unit": {
+                    "enum": [
+                      "kg",
+                      "each"
+                    ]
+                  },
+                  "price": {
+                    "type": "string"
+                  },
+                  "requested": {
+                    "type": "string"
+                  },
+                  "advance": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "unit",
+                  "price",
+                  "requested",
+                  "advance"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "customer",
+            "lines"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "AssignmentChanged"
+            },
+            "order": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "order"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "ExcessWeightMeasured"
+            },
+            "order": {
+              "type": "string"
+            },
+            "line": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "quantity": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "line",
+            "version",
+            "quantity"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "WithdrawalRequested"
+            },
+            "order": {
+              "type": "string"
+            },
+            "line": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "line",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "WeightProposalOpened"
+            },
+            "order": {
+              "type": "string"
+            },
+            "line": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "customer": {
+              "type": "string"
+            },
+            "deadline": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "line",
+            "version",
+            "customer",
+            "deadline"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "WeightProposalResolved"
+            },
+            "order": {
+              "type": "string"
+            },
+            "line": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "customer": {
+              "type": "string"
+            },
+            "outcome": {
+              "enum": [
+                "Approved",
+                "Expired",
+                "Withdrawn",
+                "Declined"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "line",
+            "version",
+            "customer",
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "LineChanged"
+            },
+            "order": {
+              "type": "string"
+            },
+            "line": {
+              "type": "string"
+            },
+            "packed": {
+              "type": "object",
+              "properties": {
+                "quantity": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "quantity",
+                "version",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "line",
+            "packed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "ProgressChanged"
+            },
+            "order": {
+              "type": "string"
+            },
+            "customer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "customer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "PickingSubmitted"
+            },
+            "order": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lines": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "quantity",
+                  "version",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "revision",
+            "lines"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "PickingCorrectionRequested"
+            },
+            "order": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "line": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "revision",
+            "line"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "OrderReadyForPickup"
+            },
+            "order": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "customer": {
+              "type": "string"
+            },
+            "total": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "revision",
+            "customer",
+            "total"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "OrderUnfulfilled"
+            },
+            "order": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "customer": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "order",
+            "revision",
+            "customer"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "revision",
+    "contract",
+    "occurred_at",
+    "correlation",
+    "cause",
+    "event"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "sales"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "OfferChanged",
+                  "BasketChanged",
+                  "OrderPlaced",
+                  "WeightProposalOpened",
+                  "WeightProposalResolved",
+                  "ProgressChanged",
+                  "PickingCorrectionRequested",
+                  "OrderReadyForPickup",
+                  "OrderUnfulfilled"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "fulfillment"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "AssignmentChanged",
+                  "ExcessWeightMeasured",
+                  "WithdrawalRequested",
+                  "LineChanged",
+                  "PickingSubmitted"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

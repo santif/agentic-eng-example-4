@@ -1,0 +1,110 @@
+{
+  "shared": {
+    "state": {
+      "key": [
+        "id"
+      ],
+      "columns": {
+        "id": "boolean",
+        "revision": "bigint",
+        "document": "jsonb"
+      }
+    },
+    "commands": {
+      "key": [
+        "actor",
+        "operation",
+        "command_key"
+      ],
+      "columns": {
+        "operation": "text",
+        "input": "jsonb",
+        "result": "jsonb"
+      }
+    },
+    "inbox": {
+      "key": [
+        "consumer",
+        "event_id"
+      ],
+      "columns": {
+        "event_id": "uuid"
+      }
+    },
+    "outbox": {
+      "key": [
+        "sequence"
+      ],
+      "columns": {
+        "event_id": "uuid",
+        "envelope": "jsonb",
+        "lease": "uuid",
+        "until_at": "timestamp with time zone",
+        "published_at": "timestamp with time zone"
+      }
+    },
+    "failures": {
+      "key": [
+        "consumer",
+        "event_id"
+      ],
+      "columns": {
+        "attempts": "integer",
+        "envelope": "jsonb"
+      }
+    },
+    "rejected_deliveries": {
+      "key": [
+        "consumer",
+        "sequence"
+      ],
+      "columns": {
+        "payload": "bytea",
+        "subject": "text",
+        "sequence": "bigint"
+      }
+    }
+  },
+  "sales": {
+    "pending": {
+      "key": [
+        "order_id",
+        "product",
+        "version"
+      ],
+      "columns": {
+        "version": "bigint",
+        "deadline": "bigint"
+      }
+    },
+    "prices": {
+      "key": [
+        "product"
+      ],
+      "columns": {
+        "amount": "numeric"
+      }
+    },
+    "receipts": {
+      "key": [
+        "order_id"
+      ],
+      "columns": {
+        "amount": "numeric"
+      }
+    }
+  },
+  "fulfillment": {
+    "measurements": {
+      "key": [
+        "order_id",
+        "product",
+        "version"
+      ],
+      "columns": {
+        "version": "bigint",
+        "grams": "numeric"
+      }
+    }
+  }
+}

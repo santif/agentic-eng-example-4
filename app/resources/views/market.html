@@ -1,0 +1,36 @@
+<div class="market-grid">
+<section aria-label="Fresh produce">
+<div class="filters"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Search produce" placeholder="Search produce"></label><a href="#basket" class="mobile-basket">Basket · ${{ data.estimate }}</a><span>{{ data.offers|length }} varieties</span></div>
+<div class="products">
+{% for id,o in data.offers|items %}
+<article class="card" id="card-{{ id }}" data-name="{{ o.name }}">
+<img src="/produce/{{ o.image }}.jpg" alt="" width="340" height="207">
+<div><h2>{{ o.name }}</h2><p class="price">${{ o.price }} <span>/ {{ o.unit }}</span></p>
+<form method="post" action="/command" id="add-{{ id }}" class="row buy" data-version="{{ o.version }}">
+{{ post("set",data.version,id) }}<input type="hidden" name="product" value="{{ id }}">
+<label class="amount"><input aria-label="{{ o.name }} quantity" name="quantity" required inputmode="numeric" value="{% if o.unit=='kg' %}500{% else %}1{% endif %}"><span>{% if o.unit=='kg' %}g{% else %}pc{% endif %}</span></label>
+<button aria-label="Add {{ o.name }} to basket">+ Add</button>
+</form></div></article>{% endfor %}
+</div>
+<p id="empty-search" hidden>No matching produce. Try a different name.</p>
+</section>
+<aside id="basket" class="panel">
+<div class="row"><h2>Your basket</h2><span class="count">{{ data.basket|length }}</span></div>
+{% for entry in data.basket %}{% set t=entry.terms %}
+<div class="line" id="basket-{{ entry.id }}">
+<div class="row"><strong>{{ t.name }}</strong><strong>${{ entry.cost }}</strong></div>
+{% if entry.changed %}<div class="warning">{% if entry.offer %}Now {{ entry.offer.name }} · ${{ entry.offer.price }} / {{ entry.offer.unit }}. {% if t.unit!=entry.offer.unit %}The unit changed. Remove this item and select it again.{% else %}Review the new terms before ordering.{% endif %}{% else %}Currently unavailable. Remove this item.{% endif %}</div>{% endif %}
+<form method="post" action="/command" id="edit-{{ entry.id }}" class="row" data-version="{{ t.requested }}|{{ t.unit }}|{{ t.price }}|{{ t.name }}">
+{{ post("set",data.version,"edit-"~entry.id) }}<input type="hidden" name="product" value="{{ entry.id }}">
+<label class="amount"><input name="quantity" inputmode="numeric" aria-label="Update {{ t.name }}" value="{{ t.requested }}"><span>{% if t.unit=='kg' %}g{% else %}pc{% endif %}</span></label>
+<button class="quiet">Update</button><button type="submit" name="quantity" value="0" class="quiet remove" aria-label="Remove {{ t.name }}">×</button></form>
+{% if t.unit=='kg' %}<small>Up to ${{ entry.maximum }} with 5% flexibility</small>{% endif %}
+</div>
+{% else %}<div class="empty"><svg viewBox="0 0 100 78" aria-hidden="true"><path d="M23 34 44 8M77 34 56 8M13 35h74L78 69H22ZM33 46l4 13M50 46v13M67 46l-4 13"/><path d="M8 34h84"/></svg><p>Start with something fresh.</p><small>Choose a quantity and add it here.</small></div>{% endfor %}
+<div class="row sum"><strong>Estimate</strong><strong>${{ data.estimate }}</strong></div>
+{% if data.changed %}<form method="post" action="/command">{{ post("refresh",data.version,"refresh") }}<button class="wide">Accept updated terms</button></form>
+{% else %}<form method="post" action="/command" id="checkout" data-version="{{ data.version }}">{{ post("place",data.version,"place") }}
+{% if data.has_weight %}<label class="check"><input type="checkbox" name="advance" value="true">Allow up to 5% extra per weighed item</label>{% endif %}
+<button class="wide" {% if not data.basket %}disabled{% endif %}>Place order <span>→</span></button></form>{% endif %}
+<small>For pickup. You pay for the actual amount packed.</small>
+</aside></div>

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+psql -v ON_ERROR_STOP=1 -U postgres <<SQL
+CREATE ROLE sales LOGIN PASSWORD '$SALES_SECRET';
+CREATE ROLE fulfillment LOGIN PASSWORD '$FULFILLMENT_SECRET';
+CREATE ROLE web LOGIN PASSWORD '$WEB_SECRET';
+CREATE ROLE identity LOGIN PASSWORD '$IDP_SECRET';
+CREATE DATABASE shop;
+CREATE DATABASE framework OWNER web;
+CREATE DATABASE identity OWNER identity;
+REVOKE ALL ON DATABASE shop,framework,identity FROM PUBLIC;
+GRANT CONNECT ON DATABASE shop TO sales,fulfillment;
+\connect shop
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+CREATE SCHEMA sales AUTHORIZATION sales;
+CREATE SCHEMA fulfillment AUTHORIZATION fulfillment;
+ALTER ROLE sales SET search_path TO sales;
+ALTER ROLE fulfillment SET search_path TO fulfillment;
+SQL

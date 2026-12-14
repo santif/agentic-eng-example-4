@@ -1,0 +1,12 @@
+/tmp/
+/target/
+/node_modules/
+/.local/
+/.env
+/app/.env
+/app/public/assets/bundle.*
+/app/storage/
+*.log
+
+/.ruff_cache/
+__pycache__/

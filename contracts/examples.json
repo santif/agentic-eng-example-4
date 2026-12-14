@@ -1,0 +1,18 @@
+[
+  {
+    "action": "set",
+    "product": "grapes",
+    "quantity": "450",
+    "version": 0
+  },
+  {
+    "action": "place",
+    "version": 1,
+    "advance": false
+  },
+  {
+    "action": "place",
+    "version": 3,
+    "advance": true
+  }
+]

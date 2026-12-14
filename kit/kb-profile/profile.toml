@@ -1,0 +1,32 @@
+[profile]
+name = "dmmf-okf-v0.3"
+okf_version = "0.3"
+extension_prefix = "x-spec-"
+
+[frontmatter]
+canonical_keys = [
+  "type",
+  "title",
+  "description",
+  "tags",
+  "status",
+  "generated",
+  "verified",
+  "superseded_by",
+  "runtime", "parameters", "computation", "executor", "attester",
+]
+required_keys = [
+  "type",
+  "title",
+  "description",
+  "tags",
+  "status",
+  "generated",
+]
+statuses = ["draft", "stable", "deprecated"]
+# `verified` records human sign-offs only; attestation receipts carry machine results.
+human_actor_prefix = "human:"
+
+[non_knowledge_files]
+root_plain = ["README.md", "CONVENTIONS.md", "log.md"]
+index_name = "index.md"

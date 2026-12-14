@@ -1,0 +1,53 @@
+# Source from the project root.
+. ./.env
+# Keep raw provisioner credentials out of every child, even if exported by a parent shell.
+export -n ADMIN_SECRET PG_SECRET IDP_SECRET DEMO_SECRET TEST_SECRET SALES_SECRET FULFILLMENT_SECRET WEB_SECRET CACHE_SECRET
+export APP_KEY REVERB_APP_KEY REVERB_SECRET CLIENT_SECRET BROKER_SECRET
+set -a
+APP_URL=https://localhost:19443
+APP_NAME=Shop
+APP_ENV=local
+APP_DEBUG=false
+ISSUER=https://127.0.0.1:19444/realms/shop
+DB_CONNECTION=postgres
+DATABASE_URL=postgres://web:$WEB_SECRET@127.0.0.1:19432/framework
+SALES_DB=postgres://sales:$SALES_SECRET@127.0.0.1:19432/shop
+FULFILLMENT_DB=postgres://fulfillment:$FULFILLMENT_SECRET@127.0.0.1:19432/shop
+NATS_URL=nats://127.0.0.1:19422
+REDIS_URL=redis://:$CACHE_SECRET@127.0.0.1:19479
+CACHE_STORE=redis
+SESSION_DRIVER=redis
+SESSION_COOKIE=shop_session
+SESSION_SECURE_COOKIE=true
+SESSION_LIFETIME=30
+SESSION_ENCRYPT=true
+QUEUE_CONNECTION=redis
+REDIS_QUEUE_CONNECTION=jobs
+WORKFLOW_STORE=database
+BROADCAST_CONNECTION=reverb
+REVERB_APP_ID=shop
+REVERB_APP_SECRET=$REVERB_SECRET
+REVERB_APP_ALLOWED_ORIGINS=localhost
+REVERB_SERVER_HOST=127.0.0.1
+REVERB_SERVER_PORT=19402
+REVERB_HOST=127.0.0.1
+REVERB_PORT=19402
+REVERB_SCHEME=http
+REVERB_APP_ENABLE_CLIENT_MESSAGES=false
+SHOP_ROOT=$PWD
+PILOT=${PILOT:-off}
+RECONCILE=${RECONCILE:-queued}
+set +a
+
+# The scheduler also launches the cross-context health inspection. The queue can
+# finish an outstanding Sales workflow even after new observations are disabled.
+case "$1" in
+  edge) export INGRESS_SECRET; unset REVERB_SECRET REVERB_APP_SECRET APP_KEY SALES_DB FULFILLMENT_DB DATABASE_URL REDIS_URL CLIENT_SECRET BROKER_SECRET ;;
+  reverb:start) unset SALES_DB FULFILLMENT_DB DATABASE_URL CLIENT_SECRET BROKER_SECRET ;;
+  serve) export INGRESS_SECRET; unset BROKER_SECRET ;;
+  queue:work) unset FULFILLMENT_DB BROKER_SECRET ;;
+  sales:expire-proposals) unset FULFILLMENT_DB CLIENT_SECRET BROKER_SECRET ;;
+  sessions:reconcile) unset SALES_DB FULFILLMENT_DB BROKER_SECRET ;;
+  delivery:*) unset CLIENT_SECRET ;;
+  shop:prepare) unset CLIENT_SECRET BROKER_SECRET ;;
+esac

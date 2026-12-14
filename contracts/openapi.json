@@ -1,0 +1,438 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "The Shop customer API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://localhost:19443/api"
+    }
+  ],
+  "security": [
+    {
+      "keycloak": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "keycloak": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/shop": {
+      "get": {
+        "operationId": "readShop",
+        "responses": {
+          "200": {
+            "description": "Published catalogue, own basket and orders",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "offers": {
+                      "type": "object"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "estimate": {
+                      "type": "string"
+                    },
+                    "basket": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "terms",
+                          "cost",
+                          "maximum",
+                          "changed",
+                          "offer"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "terms": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "unit": {
+                                "enum": [
+                                  "kg",
+                                  "each"
+                                ]
+                              },
+                              "price": {
+                                "type": "string"
+                              },
+                              "requested": {
+                                "type": "string"
+                              },
+                              "advance": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "unit",
+                              "price",
+                              "requested",
+                              "advance"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "cost": {
+                            "type": "string",
+                            "pattern": "^[0-9]+\\.[0-9]{2}$"
+                          },
+                          "maximum": {
+                            "type": "string",
+                            "pattern": "^[0-9]+\\.[0-9]{2}$"
+                          },
+                          "changed": {
+                            "type": "boolean"
+                          },
+                          "offer": {
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "changed": {
+                      "type": "boolean"
+                    },
+                    "orders": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "has_weight": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "offers",
+                    "version",
+                    "estimate",
+                    "basket",
+                    "changed",
+                    "orders",
+                    "has_weight"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "Access denied"
+          }
+        }
+      }
+    },
+    "/commands": {
+      "post": {
+        "operationId": "submitCommand",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "set"
+                      },
+                      "product": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "version": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "quantity": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^\\+?[0-9]+(?:\\.0+)?(?:[Ee][+-]?[0-9]{1,2})?$"
+                          },
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000,
+                            "multipleOf": 1
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "product",
+                      "version",
+                      "quantity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "refresh"
+                      },
+                      "version": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "version"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "place"
+                      },
+                      "version": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "advance": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "version"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "const": "answer"
+                      },
+                      "order": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "line": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "version": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "approve": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "order",
+                      "line",
+                      "version",
+                      "approve"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Committed result or replay",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "at": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "description": "Committed answer, including expiry when the deadline won.",
+                      "enum": [
+                        "Approved",
+                        "Declined",
+                        "Expired"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "enum": [
+                        "invalid_key",
+                        "invalid_body"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "Access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "enum": [
+                        "forbidden"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No visible order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "enum": [
+                        "not_found"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Refused by commercial rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "enum": [
+                        "key_reused",
+                        "basket_changed",
+                        "empty_basket",
+                        "terms_changed",
+                        "unit_changed",
+                        "unavailable",
+                        "unknown_proposal",
+                        "already_resolved"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "enum": [
+                        "invalid_input"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

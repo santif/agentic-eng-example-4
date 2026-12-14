@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p .local target
+running(){
+  local pid
+  [[ -s .local/$1.pid ]] || return 1
+  pid=$(cat ".local/$1.pid")
+  [[ "$pid" =~ ^[0-9]+$ ]] && [[ -d /proc/$pid ]] &&
+  [[ $(readlink "/proc/$pid/cwd" || true) == "$PWD"* ]] && kill -0 "$pid" 2>/dev/null
+}
+launch(){
+  local name=$1
+  shift
+  if ! running "$name"; then
+    setsid infra/run "$@" </dev/null >"target/$name.log" 2>&1 &
+    echo "$!" >".local/$name.pid"
+  fi
+}
+stop(){
+  if running "$1"; then
+    local pid
+    pid=$(cat ".local/$1.pid")
+    kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid"
+    for _ in {1..50}; do running "$1" || break; sleep .1; done
+    if running "$1"; then kill -KILL -- "-$pid" 2>/dev/null || kill -KILL "$pid"; fi
+  fi
+  rm -f ".local/$1.pid"
+}
+case "$1" in
+  up)
+    docker compose up -d --wait
+    # schedule:work re-executes its own path each minute. Pin a separate
+    # executable for the running stack, even if Cargo replaces the build.
+    if ! running scheduler && ! running web && ! running worker; then
+      mkdir -p target/runtime
+      cp --reflink=auto target/debug/app "target/runtime/app.$$"
+      mv "target/runtime/app.$$" target/runtime/app
+    fi
+    launch edge edge
+    curl --cacert .local/tls.pem -fsS --retry-all-errors --retry 90 --retry-delay 2 https://127.0.0.1:19444/realms/shop/.well-known/openid-configuration >/dev/null 2>target/discovery.log || { tail -n 3 target/discovery.log; exit 1; }
+    infra/run shop:prepare >target/prepare.log 2>&1 || { tail -n 15 target/prepare.log; exit 1; }
+    if ! running scheduler; then infra/run sales:expire-proposals; fi
+    launch reverb reverb:start
+    launch web serve --host 127.0.0.1 --port 19401
+    launch worker delivery:work
+    launch queue queue:work --sleep=1
+    if ! running scheduler; then
+      launch initial schedule:run
+      launch scheduler schedule:work
+    fi
+    curl --cacert .local/tls.pem -fsS --retry-all-errors --retry 15 --retry-delay 1 https://localhost:19443/health >/dev/null 2>target/health.log || { tail -n 3 target/health.log; exit 1; }
+    for p in edge reverb web worker queue scheduler; do
+      running "$p" || { tail -n 10 "target/$p.log"; exit 1; }
+    done
+    echo 'Open https://localhost:19443/'
+    ;;
+  stop) for p in scheduler initial queue worker replica web reverb edge; do stop "$p"; done ;;
+  status)
+    result=0
+    for p in edge reverb web worker queue scheduler; do
+      if running "$p"; then
+        printf '%-10s running (pid %s)\n' "$p" "$(cat ".local/$p.pid")"
+      else
+        printf '%-10s stopped\n' "$p"
+        result=1
+      fi
+    done
+    exit "$result" ;;
+  down) "$0" stop; docker compose down ;;
+  start-one) case "$2" in reverb) launch reverb reverb:start ;; *) exit 2 ;; esac ;;
+  replica) launch replica delivery:work ;;
+  stop-one) stop "$2"; if [[ $2 = scheduler ]]; then stop initial; fi ;;
+  *) exit 2 ;;
+esac

@@ -1,0 +1,37 @@
+{
+  "A customer accepts a sealed pack": {
+    "suite": "journey",
+    "file": "tests/features/pickup.feature",
+    "sha256": "1aff75da06361fac5d40ae9d09b34da1308130893b92f6f0cf458675c07f6240"
+  },
+  "An interrupted decision": {
+    "suite": "recovery",
+    "file": "tests/features/pickup.feature",
+    "sha256": "6c6b18469f5b4f40e2508d1302aa8a2ebfd36e9adfcc6d5f499f205682f97d30"
+  },
+  "A customer chooses flexibility for this order only": {
+    "suite": "evolution",
+    "file": "tests/features/pickup.feature",
+    "sha256": "d29ba3ff69f2e3c630b9e78b2ff94109f8af0df683adab780ff8423253f311bb"
+  },
+  "Reassignment after a shortage": {
+    "suite": "recovery",
+    "file": "tests/features/pickup.feature",
+    "sha256": "f209041bd72d7036af205eaf72b2c425e32059e94096aa85fa17dae8cc312733"
+  },
+  "A price changes at checkout": {
+    "suite": "journey",
+    "file": "app/resources/features/market.feature",
+    "sha256": "bc58ddc0d7baf922f888d56fb43249569830483e59476784413ff224210aa05f"
+  },
+  "Session isolation": {
+    "suite": "access",
+    "file": "app/resources/features/market.feature",
+    "sha256": "ace6b9f9d2fd6a42b47d8ac4e19d186875574e3ac8285ee2b11abcf0ede2348b"
+  },
+  "An edit conflicts with another device": {
+    "suite": "evolution",
+    "file": "app/resources/features/market.feature",
+    "sha256": "3a32382ec342d87f49020f691625ff0a809a08cf5fbc4fd30e55440a5083a9fa"
+  }
+}

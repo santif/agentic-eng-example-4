@@ -1,0 +1,28 @@
+# The Shop · outcome register
+
+This register separates executable evidence from decisions that need an identified person. The release remains open until the owner has reviewed the business rules and operational trade-offs, a person has assessed all three workspaces, and the accepted knowledge revisions have been recorded. See [product acceptance](acceptance.md) and [how to record verification](engineering.md).
+
+| Goal | What can be checked locally | Decision or limit |
+| --- | --- | --- |
+| 01 · Laravel reuse | [Capability register](adoption.md), [application](../app/src/web.rs), [tasks](../app/src/jobs.rs) | Keep the framework at the public and technical boundaries. |
+| 02 · One application | [Journeys](../tests/journey.mjs) and [access boundaries](../tests/boundaries.mjs) exercise common operations, role separation and shared command results. | Three web roles and a customer API. |
+| 03 · Functional modeling | [Sales](../services/sales/domain/src/lib.rs) and [Fulfillment](../services/fulfillment/domain/src/lib.rs) take explicit data, time and identities. [Cross-context tests](../tests/decisions/tests/handoff.rs) feed wire events between pure decisions. | Typed commands, units, pack states, outcomes and refusals. Stored records still need validation at the boundary. Public refusal codes are checked against the [catalogue](../contracts/refusals.json). |
+| 04 · Context autonomy | [Boundaries](architecture.md), [storage checks](../tests/storage.mjs), [dependency mutations](../tests/drift.py) and [event schema](../contracts/events.schema.json) | Independent schemas, credentials and transactions. Shared wire types and a shared deployment. |
+| 05 · Exact arithmetic | [Executable rules](../kb/computations/index.md), [examples](../tests/decisions/src/main.rs), decimal replay and persisted NUMERIC checks | Accept equivalent string and numeric input. Round each line once. |
+| 06 · Complete journey | [Pickup scenarios](../tests/features/pickup.feature), [order journey](../tests/journey.mjs), [recovery](../tests/recovery.mjs) and [preference](../tests/evolution.mjs) | Confirmed amount, partial supply and nothing supplied. Scope ends before payment or physical handover. |
+| 07 · Excellent UI | [Interaction checks](../tests/interaction.mjs), [workspace scenarios](../app/resources/features/market.feature), nine annotated captures and axe scans | **Human design, touch and assistive technology acceptance pending.** |
+| 08 · Live interaction | [Reconnection](../tests/reconnect.mjs) and [concurrent edits](../tests/evolution.mjs) measure convergence, drafts and current authorized state. | Local five-session sample. [Measurements and exceptions](adoption.md). |
+| 09 · Access control | [Identity policy](identity.md), [Keycloak](../tests/access.mjs), [expiry](../tests/lifetimes.mjs), [PKCE](../tests/pkce.mjs) and [denials](../tests/boundaries.mjs) | Real issuer and socket closure. Idle and absolute web lifetimes use accelerated fixtures. |
+| 10 · Failure recovery | [Serialized deadline tests](../app/tests/deadlines.rs), [faults and races](../tests/recovery.mjs) and [observer outcomes](../tests/workflow.mjs) | At-least-once transport. Compare committed effects and actual attempts in both modes. |
+| 11 · Knowledge base | [OKF bundle](../kb/index.md), `make okf-check`, `make okf-upstream`, `make kb-status` | Each of 102 knowledge documents has its own Markdown file. **Editorial approval pending.** |
+| 12 · Enforceable specifications | [Evidence map](../tests/trace.json), [scenario bindings](../tests/scenarios.json), [contract checks](../tests/contracts.mjs), [mutation tests](../tests/contract-drift.py) | Linked evidence and executable assertions. Changing prose still calls for judgment. |
+| 13 · Agent workflow | [Handoff](engineering.md), `make impact ID=FR-008`, `make handoff` and the [exercise generator](../tests/evolution-fixture.py) | A fresh implementation exposed retrieval omissions. The owner retains authority over changes to meaning. |
+| 14 · Independent evidence | `make attest`, `make verify-receipt`, [independent browser execution](adoption.md#human-and-technical-evidence) and `make review-packet` | The local receipt covers deterministic computations. **Human acceptance remains separate and open.** |
+| 15 · Portable toolkit | [Portable checks](../kit/check.py) and `make extract-check` exercise independent compilation, trace, lookup and rejection of broken links. | The project supplies the profile configuration and its own evidence. |
+| 16 · Local operation | [Runbook](operations.md), `make status` and `make verify-live` on a disposable installation | Loopback Linux setup. Disruptive tests use separate volumes. |
+| 17 · Evolution | [Advance consent](../kb/requirements/index.md), the [handoff experiment](engineering.md) and [live checks](../tests/evolution.mjs) | One agent trial with a prepared specification, followed by separate execution. No comparative productivity claim. |
+| 18 · Adoption decision | [Recommendation, costs and evidence](adoption.md) | Keep scheduling and queued reconciliation. Leave workflow observation opt-in. **Owner review of the trade-offs remains open.** |
+
+## Reproduction
+
+Run `make check`, `make okf-upstream`, `make handoff` and `make attest`. Follow [test isolation](operations.md#test-isolation) and run `make verify-live` on a disposable stack. Keep the logs, timing samples and screenshots in the local evidence directory. Run `make review-packet` against that same source revision. Do not infer design quality from an automated scan or mark a concept verified because the reference computation passed.

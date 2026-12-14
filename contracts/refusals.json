@@ -1,0 +1,7 @@
+{
+  "400": ["invalid_key","invalid_body"],
+  "403": ["forbidden","not_assigned"],
+  "404": ["not_found"],
+  "409": ["key_reused","basket_changed","empty_basket","terms_changed","unit_changed","unavailable","offer_changed","invalid_offer","unknown_proposal","already_resolved","stale_task","already_claimed","missing_line","line_settled","waiting","wrong_pack","reason_required","too_many","too_light","invalid_quantity","not_waiting","unfinished"],
+  "422": ["invalid_input"]
+}

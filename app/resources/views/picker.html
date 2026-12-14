@@ -1,0 +1,37 @@
+<div class="mast"><h1>Picking queue</h1><span class="eyebrow">{{ data.tasks|length }} open</span></div>
+<section class="work">
+{% for task in data.tasks %}
+{% set o=task.id %}{% set v=task.version %}
+<article class="panel task" id="task-{{ o }}"><div class="row"><h2 tabindex="-1">Order {{ o[:8] }}</h2><span class="tag">{% if task.mine %}Assigned to you{% elif task.available %}Available{% else %}Claimed{% endif %}</span></div>
+<p>{{ task.count }} {% if task.count=='1' %}item{% else %}items{% endif %} {% if task.mine %}· {{ task.remaining }} remaining {% endif %}· <span data-age="{{ task.created }}">Just added</span></p>
+{% if task.mine %}
+{% if task.work.submitted %}<div class="warning">Waiting for order confirmation.</div>{% else %}
+<small>Check each quantity before recording it. Packed items are final.</small>
+{% if task.work.correction %}<div class="warning">Check the flagged line and resubmit.</div>{% endif %}
+{% for id,item in task.work.items|items %}
+{% set t=item.terms %}{% set unit="g" if t.unit=="kg" else "pc" %}
+<div class="line" id="pick-{{ o }}-{{ id }}">
+<div class="row"><h3>{{ t.name }}</h3><strong>{{ t.requested }} {{ unit }}</strong></div>
+{% if task.work.correction==id %}<strong>Correction requested</strong>{% endif %}
+{% if item.packed %}
+<p class="good">{% if item.packed.quantity=="0" %}Omitted · {{ item.packed.reason }}{% else %}✓ Packed {{ item.packed.quantity }} {{ unit }}{% endif %}</p>
+{% elif item.frozen and not item.approved %}
+<div class="warning">{% if item.withdrawing %}Withdrawal pending{% else %}Waiting for approval{% endif %} · {{ item.frozen }} g</div>
+{% if not item.withdrawing %}<form method="post" action="/command">{{ post("withdraw",v,"withdraw-"~id,o,id) }}<button class="secondary">Withdraw request</button></form>{% endif %}
+{% else %}
+{% if item.approved %}<p class="good">Approved · {{ item.frozen }} g</p>{% endif %}
+<form id="measure-{{ o }}-{{ id }}" data-version="{{ item.version }}|{{ item.approved }}" method="post" action="/command" class="actions measure">
+{{ post("measure",v,"measure-"~id,o,id) }}
+<label class="amount"><input name="quantity" aria-label="Actual {{ t.name }}" inputmode="numeric" required value="{{ item.frozen or t.requested }}" {% if item.approved %}readonly{% endif %}><span>{{ unit }}</span></label>
+<button>{% if item.approved %}Pack approved weight{% else %}Record quantity{% endif %}</button></form>
+<details><summary>Omit item</summary><form method="post" action="/command" class="actions">
+{{ post("measure",v,"omit-"~id,o,id) }}<input type="hidden" name="quantity" value="0">
+<label>Reason<select name="reason"><option>Unavailable</option><option>Damaged</option><option>No suitable pack</option></select></label>
+<button class="secondary">Confirm omission</button></form></details>
+{% endif %}</div>{% endfor %}
+<div class="row sum"><form method="post" action="/command">{{ post("release",v,"release-"~o,o) }}<button class="quiet">Release work</button></form>
+<form method="post" action="/command">{{ post("submit",v,"submit-"~o,o) }}<button data-finish {% if task.remaining!='0' %}disabled{% endif %}>Finish picking</button></form></div>
+{% endif %}
+{% elif task.available %}{% if task.in_progress %}<p>Preparation started. Claim this order to continue.</p>{% endif %}<form method="post" action="/command">{{ post("claim",v,"claim-"~o,o) }}<button class="wide">Claim order</button></form>
+{% elif task.eligible %}<details><summary>Take over inactive order</summary><form method="post" action="/command">{{ post("takeover",v,"takeover-"~o,o) }}<button>Confirm takeover</button></form></details>
+{% endif %}</article>{% else %}<div class="empty panel"><h2>All caught up</h2><p>New orders will appear here automatically.</p></div>{% endfor %}</section>

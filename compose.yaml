@@ -1,0 +1,54 @@
+name: agentic-eng-example-4
+services:
+  db:
+    image: postgres:19.0-alpine
+    environment:
+      POSTGRES_PASSWORD: ${PG_SECRET:?run make configure}
+      SALES_SECRET: ${SALES_SECRET}
+      FULFILLMENT_SECRET: ${FULFILLMENT_SECRET}
+      WEB_SECRET: ${WEB_SECRET}
+      IDP_SECRET: ${IDP_SECRET}
+    ports: ["127.0.0.1:19432:5432"]
+    volumes:
+      - pg19:/var/lib/postgresql
+      - ./infra/database.sh:/docker-entrypoint-initdb.d/01-database.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 40
+  redis:
+    image: redis:8.12.2-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${CACHE_SECRET}"]
+    ports: ["127.0.0.1:19479:6379"]
+    volumes: ["redis:/data"]
+  nats:
+    image: nats:2.15.3-alpine
+    command: ["-js", "-sd", "/data", "--user", "shop", "--pass", "${BROKER_SECRET}"]
+    ports: ["127.0.0.1:19422:4222"]
+    volumes: ["stream:/data"]
+  identity:
+    image: quay.io/keycloak/keycloak:26.8.2
+    network_mode: host
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://127.0.0.1:19432/identity
+      KC_DB_USERNAME: identity
+      KC_DB_PASSWORD: ${IDP_SECRET}
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${ADMIN_SECRET}
+      KC_HOSTNAME: https://127.0.0.1:19444
+      KC_PROXY_HEADERS: xforwarded
+      KC_HTTP_HOST: 127.0.0.1
+      KC_HTTP_PORT: 19490
+      JAVA_OPTS_KC_HEAP: "-Xms128m -Xmx512m"
+    command: ["start-dev", "--import-realm"]
+    volumes:
+      - ./.local/shop-realm.json:/opt/keycloak/data/import/shop-realm.json:ro
+volumes:
+  pg19:
+  redis:
+  stream:

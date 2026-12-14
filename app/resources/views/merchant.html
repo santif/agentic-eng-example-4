@@ -1,0 +1,21 @@
+<div class="mast"><h1>Catalogue</h1><span class="eyebrow">{{ data.offers|length }} products</span></div>
+<details class="panel create"><summary>＋ Create a product</summary>
+<form method="post" action="/command" class="editor" id="create">
+{{ post("offer",0,"new") }}<input type="hidden" name="product" value="">
+<label>Product name<input required name="name" maxlength="80"></label>
+<label>Sold by<select name="unit"><option value="kg">Kilogram</option><option value="each">Piece</option></select></label>
+<label>Price in USD<input required name="price" inputmode="decimal" placeholder="0.00"></label>
+<label>Visibility<select name="published"><option value="false">Draft</option><option value="true">Published</option></select></label>
+<button>Create</button></form></details>
+<section class="panel editors" aria-label="Products">
+{% for id,o in data.offers|items %}
+<form method="post" action="/command" id="product-{{ id }}" class="editor" data-version="{{ o.version }}">
+{{ post("offer",o.version,"product-"~id) }}<input type="hidden" name="product" value="{{ id }}">
+<img src="/produce/{{ o.image }}.jpg" width="60" height="60" alt="">
+<label>Product<input name="name" value="{{ o.name }}" maxlength="80" required></label>
+<label>Sold by<select name="unit"><option value="kg" {% if o.unit=="kg" %}selected{% endif %}>Kilogram</option><option value="each" {% if o.unit=="each" %}selected{% endif %}>Piece</option></select></label>
+<label>Price in USD<input name="price" value="{{ o.price }}" required inputmode="decimal"></label>
+<label>Visibility<select name="published"><option value="true" {% if o.published %}selected{% endif %}>Published</option><option value="false" {% if not o.published %}selected{% endif %}>Withdrawn</option></select></label>
+<button>Save</button>
+<small>Version {{ o.version }}{% if o.previous %} · Previous price ${{ o.previous }}{% endif %}</small>
+</form>{% endfor %}</section>

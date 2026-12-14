@@ -1,0 +1,11 @@
+[package]
+name="sales"
+version="0.1.0"
+edition="2024"
+
+[dependencies]
+serde_json={version="1",features=["arbitrary_precision"]}
+sales-domain={path="../domain"}
+anyhow="1"
+messages={path="../../messages"}
+ports={path="../../ports"}

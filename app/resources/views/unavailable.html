@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/shop.css"><link rel="icon" href="/assets/mark.svg">
+<title>The Shop · {% if missing %}Page not found{% else %}Workspace unavailable{% endif %}</title>
+</head>
+<body>
+<header><a class="brand" href="/">The Shop</a></header>
+<main>
+<section class="panel empty">
+{% if missing %}
+<h1>Page not found</h1><p>Check the address or return to the market.</p>
+{% else %}
+<h1>Workspace unavailable</h1><p>Your account does not have access to this workspace.</p>
+{% endif %}
+<a class="primary" href="/">Return to The Shop</a>
+</section>
+</main>
+</body></html>

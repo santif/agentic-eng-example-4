@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+source infra/env.sh
+if [[ "$1" == edge ]]; then exec node infra/edge.mjs; fi
+cd app
+if [[ -x ../target/runtime/app ]]; then exec ../target/runtime/app "$@"; fi
+exec ../target/debug/app "$@"

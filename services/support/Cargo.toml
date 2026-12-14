@@ -1,0 +1,14 @@
+[package]
+name="support"
+version="0.1.0"
+edition="2024"
+
+[dependencies]
+serde={version="1",features=["derive"]}
+serde_json={version="1",features=["arbitrary_precision"]}
+sqlx={version="0.8",features=["postgres","runtime-tokio-rustls","json","uuid","bigdecimal"]}
+anyhow="1"
+uuid={version="1",features=["v4","serde"]}
+bigdecimal={version="0.4",features=["serde"]}
+messages={path="../messages"}
+ports={path="../ports"}

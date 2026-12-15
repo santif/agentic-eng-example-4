@@ -4,7 +4,7 @@ title: "Choose flexibility"
 description: "Customer · Choose flexibility."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-005"
 x-spec-owner: "Sales"
 ---
@@ -27,3 +27,4 @@ Missing means ask first. Above the exact cap ask for a new decision. A choice ca
 - [BR-007 · Advance consent](../rules/br-007-advance-consent.md)
 - [FR-008 · Authorize limited excess](../requirements/fr-008-authorize-limited-excess.md)
 - [UC-001 · Place order](uc-001-place-order.md)
+- [WF-004 · Place Order](../workflows/wf-004-place-order.md)

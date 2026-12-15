@@ -4,7 +4,7 @@ title: "Sales"
 description: "Commercial authority from publication through settlement."
 tags: [sales, contexts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "CTX-001"
 x-spec-owner: "Sales"
 ---
@@ -37,3 +37,4 @@ Placement returns after the local order, command receipt and outbound fact commi
 - [R-001 · Admit a preparation](../reactions/r-001-admit-a-preparation.md)
 - [R-002 · Open or withdraw a proposal](../reactions/r-002-open-or-withdraw-a-proposal.md)
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
+- [ADR-010 · Domain-driven functional modeling](../decisions/adr-010-domain-driven-functional-modeling.md)

@@ -8,3 +8,11 @@ publish=false
 messages={path="../../services/messages"}
 sales-domain={path="../../services/sales/domain"}
 fulfillment-domain={path="../../services/fulfillment/domain"}
+
+[dev-dependencies]
+sales={path="../../services/sales/application"}
+fulfillment={path="../../services/fulfillment/application"}
+serde_json="1"
+ports={path="../../services/ports"}
+tokio={version="1",features=["macros","rt"]}
+uuid="1"

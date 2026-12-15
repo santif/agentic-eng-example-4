@@ -4,7 +4,7 @@ title: "Context-owned persistence"
 description: "Local recovery needs transactionally consistent decisions, projections and event history."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "ADR-006"
 x-spec-owner: "Shared"
 ---
@@ -31,3 +31,4 @@ The single row constrains throughput and document growth. Move to versioned aggr
 - [CTX-001 · Sales](../contexts/ctx-001-sales.md)
 - [CTX-002 · Fulfillment](../contexts/ctx-002-fulfillment.md)
 - [QA-003 · Recovery and isolation](../quality/qa-003-recovery-and-isolation.md)
+- [ADR-010 · Domain-driven functional modeling](adr-010-domain-driven-functional-modeling.md)

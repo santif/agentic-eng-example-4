@@ -4,7 +4,7 @@ title: "Agreed terms"
 description: "Compare the entire displayed offer at placement."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-001"
 x-spec-owner: "Sales"
 ---
@@ -27,3 +27,8 @@ A renamed product with the same price requires reconfirmation because the shoppe
 - [FR-002 · Place a pickup order](../requirements/fr-002-place-a-pickup-order.md)
 - [UC-001 · Place order](../operations/uc-001-place-order.md)
 - [UC-008 · Refresh terms](../operations/uc-008-refresh-terms.md)
+- [AGG-001 · Catalogue offer](../aggregates/agg-001-catalogue-offer.md)
+- [AGG-002 · Customer basket](../aggregates/agg-002-customer-basket.md)
+- [WF-001 · Edit Offer](../workflows/wf-001-edit-offer.md)
+- [WF-003 · Refresh Terms](../workflows/wf-003-refresh-terms.md)
+- [WF-004 · Place Order](../workflows/wf-004-place-order.md)

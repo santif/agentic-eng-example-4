@@ -1,7 +1,16 @@
 //! Sales and Fulfillment exchange only wire events here. Each context keeps its own decision.
-use fulfillment_domain::{Action, Command as Pick, Fulfillment, needs_consent};
+mod support;
+use fulfillment::Command as Pick;
+use fulfillment_domain::{Phase, needs_consent};
+use sales::Command;
+use support::{picking_store::Fulfillment, sales_store::Sales};
+enum Action {
+    Claim,
+    Measure,
+    Submit,
+}
 use messages::*;
-use sales_domain::{Command, Offer, Order, Sales, maximum};
+use sales_domain::{Offer, Order, maximum};
 use std::collections::VecDeque;
 
 #[derive(Default)]
@@ -20,7 +29,7 @@ impl Shop {
                 Offer {
                     name: id.into(),
                     unit,
-                    price: decimal(price, 2).unwrap(),
+                    price: Money::price(decimal(price, 2).unwrap()).unwrap(),
                     published: true,
                     version: 1,
                     image: id.into(),
@@ -57,13 +66,18 @@ impl Shop {
     }
     fn pick(&mut self, order: &str, action: Action, line: &str, quantity: i32) -> Decision<()> {
         self.now += 1;
-        let cmd = Pick {
-            order: order.into(),
-            version: self.fulfillment.tasks[order].version,
-            action,
-            line: line.into(),
-            quantity: quantity.into(),
-            reason: String::new(),
+        let version = self.fulfillment.tasks[order].version;
+        let order = order.into();
+        let cmd = match action {
+            Action::Claim => Pick::Claim { order, version },
+            Action::Submit => Pick::Submit { order, version },
+            Action::Measure => Pick::Measure {
+                order,
+                version,
+                line: line.into(),
+                quantity: quantity.into(),
+                reason: String::new(),
+            },
         };
         let events = self.fulfillment.command("p", cmd, self.now)?;
         self.deliver(events);
@@ -90,9 +104,9 @@ fn a_pack_inside_the_allowance_settles_without_a_question() {
     assert_eq!(shop.sales.orders["o"].packed["g"].quantity, 787);
     shop.pick("o", Action::Measure, "a", 1).unwrap();
     shop.pick("o", Action::Submit, "", 0).unwrap();
-    assert!(shop.fulfillment.tasks["o"].done);
+    assert!(shop.fulfillment.tasks["o"].phase == Phase::Done);
     assert_eq!(
-        shop.sales.orders["o"].total,
+        shop.sales.orders["o"].stage.total().cloned(),
         Some(ceiling + Decimal::from(2))
     );
 }
@@ -123,9 +137,9 @@ fn a_pack_beyond_the_allowance_waits_for_its_own_answer() {
     shop.pick("o", Action::Measure, "g", 788).unwrap();
     shop.pick("o", Action::Measure, "a", 1).unwrap();
     shop.pick("o", Action::Submit, "", 0).unwrap();
-    assert!(shop.fulfillment.tasks["o"].done);
+    assert!(shop.fulfillment.tasks["o"].phase == Phase::Done);
     assert_eq!(
-        shop.sales.orders["o"].total.as_ref().unwrap().to_string(),
+        shop.sales.orders["o"].stage.total().unwrap().to_string(),
         "5.55"
     );
 }
@@ -134,7 +148,7 @@ fn a_later_order_asks_again_and_the_earlier_one_keeps_its_terms() {
     let mut shop = Shop::open();
     shop.buy("first", true);
     shop.buy("second", false);
-    shop.sales.offers.get_mut("g").unwrap().price = 9.into();
+    shop.sales.offers.get_mut("g").unwrap().price = Money::price(9.into()).unwrap();
     shop.pick("second", Action::Claim, "", 0).unwrap();
     shop.pick("second", Action::Measure, "g", 751).unwrap();
     assert_eq!(shop.asked(), 1);
@@ -164,8 +178,7 @@ fn both_contexts_draw_the_same_line_at_every_gram() {
                     placed: 0,
                     proposals: Lines::new(),
                     packed: Lines::new(),
-                    total: None,
-                    revision: 0,
+                    stage: sales_domain::OrderStage::Preparing,
                 },
             )]),
             ..Sales::default()
@@ -185,7 +198,7 @@ fn both_contexts_draw_the_same_line_at_every_gram() {
                 Event::LineChanged {
                     order: "o".into(),
                     line: "g".into(),
-                    packed: Packed {
+                    packed: v1::Packed {
                         quantity: quantity.clone(),
                         version: 1,
                         reason: String::new(),

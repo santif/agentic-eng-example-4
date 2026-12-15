@@ -47,13 +47,6 @@ impl<T: Projection> Store<T> {
         tx.commit().await?;
         Ok(())
     }
-    pub async fn read(&self) -> Result<(i64, T)> {
-        let (version, value): (i64, Value) =
-            sqlx::query_as("SELECT revision,document FROM state WHERE id")
-                .fetch_one(&self.pool)
-                .await?;
-        Ok((version, serde_json::from_value(value)?))
-    }
     pub async fn change(
         &self,
         input: Input<'_>,
@@ -69,7 +62,7 @@ impl<T: Projection> Store<T> {
         let (mut correlation, mut cause) = (id, None);
         match &input {
             Input::User { actor, key, body } => {
-                if key.len() > 100 || key.is_empty() {
+                if key.len() > 100 || key.trim().is_empty() {
                     return Ok(Err(Refusal::InvalidKey));
                 }
                 if let Some((old, result)) = sqlx::query_as::<_, (Value, Value)>(
@@ -82,7 +75,7 @@ impl<T: Projection> Store<T> {
                 .await?
                 {
                     return Ok(if &old == body {
-                        Ok(result)
+                        Ok(serde_json::from_value(result)?)
                     } else {
                         Err(Refusal::KeyReused)
                     });
@@ -102,7 +95,11 @@ impl<T: Projection> Store<T> {
                 .rows_affected()
                     == 0
                 {
-                    return Ok(Ok(json!({"duplicate":true})));
+                    return Ok(Ok(ports::Receipt {
+                        id: envelope.id,
+                        at: envelope.occurred_at,
+                        outcome: None,
+                    }));
                 }
                 correlation = envelope.correlation;
                 cause = Some(envelope.id);
@@ -118,10 +115,14 @@ impl<T: Projection> Store<T> {
             Ok(events) => events,
             Err(reason) => return Ok(Err(reason)),
         };
-        let mut response = json!({"id":id,"at":now});
-        if let Some(outcome) = transition.outcome {
-            response["outcome"] = json!(outcome);
-        }
+        let response = ports::Receipt {
+            id,
+            at: now,
+            outcome: transition
+                .outcome
+                .map(ports::AnswerOutcome::try_from)
+                .transpose()?,
+        };
         if !result.is_empty() {
             for event in result {
                 state.project(&mut tx, &event).await?;
@@ -151,7 +152,7 @@ impl<T: Projection> Store<T> {
                 .bind(actor)
                 .bind(key)
                 .bind(body)
-                .bind(&response)
+                .bind(serde_json::to_value(&response)?)
                 .bind(operation(body)?)
                 .execute(&mut *tx)
                 .await?;

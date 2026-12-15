@@ -1,0 +1,104 @@
+[
+  {
+    "kind": "OfferChanged",
+    "product": "grapes",
+    "published": true
+  },
+  {
+    "kind": "BasketChanged",
+    "customer": "customer-1"
+  },
+  {
+    "kind": "OrderPlaced",
+    "order": "order-1",
+    "customer": "customer-1",
+    "lines": {
+      "grapes": {
+        "unit": "kg",
+        "name": "Grapes",
+        "price": "4.50",
+        "requested": "750",
+        "advance": false
+      }
+    }
+  },
+  {
+    "kind": "AssignmentChanged",
+    "order": "order-1"
+  },
+  {
+    "kind": "ExcessWeightMeasured",
+    "order": "order-1",
+    "line": "grapes",
+    "version": 1,
+    "quantity": "810"
+  },
+  {
+    "kind": "WithdrawalRequested",
+    "order": "order-1",
+    "line": "grapes",
+    "version": 1
+  },
+  {
+    "kind": "WeightProposalOpened",
+    "order": "order-1",
+    "line": "grapes",
+    "version": 1,
+    "customer": "customer-1",
+    "deadline": 610000
+  },
+  {
+    "kind": "WeightProposalResolved",
+    "order": "order-1",
+    "line": "grapes",
+    "version": 1,
+    "customer": "customer-1",
+    "outcome": "Approved"
+  },
+  {
+    "kind": "LineChanged",
+    "order": "order-1",
+    "line": "grapes",
+    "packed": {
+      "quantity": "810",
+      "version": 1,
+      "reason": ""
+    }
+  },
+  {
+    "kind": "ProgressChanged",
+    "order": "order-1",
+    "customer": "customer-1"
+  },
+  {
+    "kind": "PickingSubmitted",
+    "order": "order-1",
+    "revision": 1,
+    "lines": {
+      "grapes": {
+        "quantity": "810",
+        "version": 1,
+        "reason": ""
+      }
+    }
+  },
+  {
+    "kind": "PickingCorrectionRequested",
+    "order": "order-1",
+    "revision": 1,
+    "line": "grapes"
+  },
+  {
+    "kind": "OrderReadyForPickup",
+    "order": "order-1",
+    "revision": 1,
+    "customer": "customer-1",
+    "total": "3.65"
+  },
+  {
+    "kind": "OrderUnfulfilled",
+    "order": "order-1",
+    "revision": 1,
+    "customer": "customer-1"
+  }
+]

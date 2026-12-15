@@ -1,7 +1,15 @@
 //! Pin only the domain's decision instant inside the normal transaction. No HTTP clock override.
-use fulfillment::{Action, Command};
+use fulfillment::{
+    Command,
+    queries::{ListPreparations, QueueRead},
+};
+use messages::DecisionTime;
 use messages::{Event, Outcome};
-use ports::{Input, Repository, Transition};
+use ports::Input;
+use sales::{
+    OrderWrite,
+    queries::{GetProposal, GetShop, ProposalKey, ShopReads},
+};
 use std::time::Duration;
 use uuid::Uuid;
 
@@ -40,65 +48,94 @@ async fn serialized_deadline_matrix() -> anyhow::Result<()> {
                 &key(),
             )
             .await?
-            .unwrap()["id"]
-            .as_str()
             .unwrap()
-            .to_owned();
-        let command = |action, version, quantity: i64| Command {
-            action,
-            version,
+            .id
+            .to_string();
+        let command = |version, quantity: i64| Command::Measure {
             order: order.clone(),
+            version,
             line: "grapes".into(),
             quantity: quantity.into(),
             reason: String::new(),
         };
+        let status = || async {
+            Ok::<_, anyhow::Error>(
+                picking
+                    .0
+                    .list_preparations(ListPreparations {
+                        picker: &actor,
+                        now: DecisionTime(0),
+                    })
+                    .await?
+                    .tasks
+                    .into_iter()
+                    .find(|t| t.id == order),
+            )
+        };
         for _ in 0..150 {
-            if picking.0.read().await?.1.tasks.contains_key(&order) {
+            if status().await?.is_some() {
                 break;
             }
             tokio::time::sleep(Duration::from_millis(80)).await;
         }
         picking
-            .execute(&actor, command(Action::Claim, 0, 0), &key())
+            .execute(
+                &actor,
+                Command::Claim {
+                    order: order.clone(),
+                    version: 0,
+                },
+                &key(),
+            )
             .await?
             .unwrap();
         picking
-            .execute(&actor, command(Action::Measure, 1, 810), &key())
+            .execute(&actor, command(1, 810), &key())
             .await?
             .unwrap();
+        let target = ProposalKey::new(order.clone(), "grapes".into(), 1);
         for _ in 0..150 {
-            if sales.proposal(&order, "grapes", 1).await?.is_some() {
+            if sales
+                .get_proposal(GetProposal { target: &target })
+                .await?
+                .is_some()
+            {
                 break;
             }
             tokio::time::sleep(Duration::from_millis(80)).await;
         }
-        let deadline = sales.proposal(&order, "grapes", 1).await?.unwrap().deadline;
+        let deadline = sales
+            .get_proposal(GetProposal { target: &target })
+            .await?
+            .unwrap()
+            .deadline;
         sales
             .0
-            .change(Input::Clock, |state, _, _| {
-                let changes = if withdrawal {
-                    state.react(
-                        Event::WithdrawalRequested {
+            .update_order(Input::Clock, &order, |state, _| {
+                let now = DecisionTime(deadline + delta);
+                if withdrawal {
+                    sales::react(
+                        state,
+                        sales::integration::translate(Event::WithdrawalRequested {
                             order: order.clone(),
                             line: "grapes".into(),
                             version: 1,
-                        },
-                        deadline + delta,
+                        })
+                        .unwrap(),
+                        now,
                     )
                 } else {
-                    state.command(
-                        &actor,
-                        sales::Command::Answer {
-                            order: order.clone(),
-                            line: "grapes".into(),
-                            version: 1,
-                            approve: true,
-                        },
-                        deadline + delta,
-                        "test",
-                    )
-                };
-                Transition::new(changes)
+                    let sales::Intent::Answer(cmd) = sales::Command::Answer {
+                        order: order.clone(),
+                        line: "grapes".into(),
+                        version: 1,
+                        approve: true,
+                    }
+                    .intent() else {
+                        unreachable!()
+                    };
+                    sales::answer(state, &actor, cmd, now)
+                }
             })
             .await?
             .unwrap();
@@ -108,12 +145,16 @@ async fn serialized_deadline_matrix() -> anyhow::Result<()> {
             Outcome::Expired
         };
         assert_eq!(
-            sales.proposal(&order, "grapes", 1).await?.unwrap().outcome,
+            sales
+                .get_proposal(GetProposal { target: &target })
+                .await?
+                .unwrap()
+                .outcome,
             Some(expected)
         );
-        sales.expire(&order, "grapes", 1).await?;
+        sales.expire(target).await?;
         for _ in 0..150 {
-            if picking.0.read().await?.1.tasks[&order].version == 3 {
+            if status().await?.unwrap().version == 3 {
                 break;
             }
             tokio::time::sleep(Duration::from_millis(80)).await;
@@ -121,13 +162,13 @@ async fn serialized_deadline_matrix() -> anyhow::Result<()> {
         let mut version = 3;
         if delta < 0 {
             picking
-                .execute(&actor, command(Action::Measure, version, 810), &key())
+                .execute(&actor, command(version, 810), &key())
                 .await?
                 .unwrap();
             version += 1;
         } else {
             assert_eq!(
-                picking.0.read().await?.1.tasks[&order].items["grapes"]
+                status().await?.unwrap().work.unwrap().items["grapes"]
                     .packed
                     .as_ref()
                     .unwrap()
@@ -136,19 +177,33 @@ async fn serialized_deadline_matrix() -> anyhow::Result<()> {
             );
         }
         picking
-            .execute(&actor, command(Action::Submit, version, 0), &key())
+            .execute(
+                &actor,
+                Command::Submit {
+                    order: order.clone(),
+                    version,
+                },
+                &key(),
+            )
             .await?
             .unwrap();
         for _ in 0..150 {
-            if picking.0.read().await?.1.tasks[&order].done {
+            if status().await?.is_none() {
                 break;
             }
             tokio::time::sleep(Duration::from_millis(80)).await;
         }
-        assert!(picking.0.read().await?.1.tasks[&order].done);
-        let state = sales.0.read().await?.1;
+        assert!(status().await?.is_none());
+        let state = sales.get_shop(GetShop { customer: &actor }).await?;
         assert_eq!(
-            format!("{:.2}", state.orders[&order].total.as_ref().unwrap()),
+            state
+                .orders
+                .iter()
+                .find(|o| o.id == order)
+                .unwrap()
+                .total
+                .as_deref()
+                .unwrap(),
             if delta < 0 { "3.65" } else { "0.00" }
         );
         println!("offset_ms={delta} withdrawal={withdrawal} result={expected:?}");

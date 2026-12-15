@@ -4,7 +4,7 @@ title: "Observe consent"
 description: "Triggered by WeightProposalOpened or WeightProposalResolved."
 tags: [shared, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:39:57Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "R-006"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Shared"
 
 ## Trigger
 
-WeightProposalOpened or WeightProposalResolved.
+Published integration event IE-007 · WeightProposalOpened v1 or IE-008 · WeightProposalResolved v1.
 
 ## Effect
 
@@ -29,3 +29,6 @@ Replay of a previously settled opening needs no wait. A late signal never determ
 - [EV-008 · WeightProposalResolved](../events/ev-008-weightproposalresolved.md)
 - [FR-009 · Recover live views](../requirements/fr-009-recover-live-views.md)
 - [QA-003 · Recovery and isolation](../quality/qa-003-recovery-and-isolation.md)
+- [IE-007 · WeightProposalOpened v1](../integration-events/ie-007-weightproposalopened-v1.md)
+- [IE-008 · WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md)
+- [QRY-004 · GetProposal](../queries/qry-004-getproposal.md)

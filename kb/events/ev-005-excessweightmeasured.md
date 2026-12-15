@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "ExcessWeightMeasured"
 description: "A picker froze a pack beyond the authorized limit."
 tags: [fulfillment, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-005"
 x-spec-owner: "Fulfillment"
-x-spec-event: "ExcessWeightMeasured"
-x-spec-subject: "shop.fulfillment"
 ---
 # EV-005 · ExcessWeightMeasured
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.fulfillment"
 
 A picker froze a pack beyond the authorized limit. Open consent for this exact quantity and version, unless the matching withdrawal arrived first.
 
-## Contract
+## Publication
 
-Version 1 on shop.fulfillment. Payload fields after kind are ‘order’, ‘line’, ‘version’, ‘quantity’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -28,3 +26,5 @@ Version 1 on shop.fulfillment. Payload fields after kind are ‘order’, ‘lin
 - [R-002 · Open or withdraw a proposal](../reactions/r-002-open-or-withdraw-a-proposal.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [UC-010 · Record a pack](../operations/uc-010-record-a-pack.md)
+- [IE-005 · ExcessWeightMeasured v1](../integration-events/ie-005-excessweightmeasured-v1.md)
+- [WF-015 · Record Pack](../workflows/wf-015-record-pack.md)

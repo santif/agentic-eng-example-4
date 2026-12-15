@@ -4,7 +4,7 @@ title: "Use the customer API"
 description: "Customer client · Use the customer API."
 tags: [shared, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:18:04Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-015"
 x-spec-owner: "Shared"
 ---
@@ -29,3 +29,4 @@ Reject browser cookies alone, ID tokens, expired credentials and staff operation
 - [FR-007 · Protect customer and staff access](../requirements/fr-007-protect-customer-and-staff-access.md)
 - [FR-011 · Use the customer API](../requirements/fr-011-use-the-customer-api.md)
 - [FR-008 · Authorize limited excess](../requirements/fr-008-authorize-limited-excess.md)
+- [QRY-001 · GetShop](../queries/qry-001-getshop.md)

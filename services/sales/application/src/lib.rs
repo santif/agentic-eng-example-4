@@ -1,137 +1,169 @@
-//! Typed use cases. Only the repository port may obtain state, time and effects.
+//! Public workflows and the narrow capabilities needed to run each one.
+mod commands;
+pub mod integration;
+pub mod queries;
 use anyhow::Result;
+pub use commands::{Command, Intent};
 use messages::*;
 use ports::{Envelope, Input, ResultBody};
-pub use sales_domain::*;
-use serde_json::{Value, json};
-pub trait Repository: ports::Repository<Sales> {
-    fn due_rows(&self) -> impl Future<Output = Result<Vec<(String, String, i64)>>> + Send;
-}
+use sales_domain::{Basket, Fact, Offer, Order, workflows::*};
+
 pub struct Service<R>(pub R);
-impl<R: Repository> Service<R> {
+pub trait CatalogueWrite: Sync {
+    fn edit_offer(
+        &self,
+        input: Input<'_>,
+        product: &str,
+        decide: impl FnOnce(Option<Offer>, &str) -> messages::Decision<Change<(String, Offer)>> + Send,
+    ) -> impl Future<Output = ResultBody> + Send;
+}
+pub trait BasketWrite: Sync {
+    fn update_basket(
+        &self,
+        input: Input<'_>,
+        customer: &str,
+        decide: impl FnOnce(
+            Basket,
+            &dyn OfferLookup,
+            DecisionTime,
+            &str,
+        ) -> messages::Decision<Change<Checkout>>
+        + Send,
+    ) -> impl Future<Output = ResultBody> + Send;
+}
+pub struct OrderChange {
+    pub order: Order,
+    pub facts: Vec<Fact>,
+    pub receipt: Option<Outcome>,
+}
+impl From<Change<Order>> for OrderChange {
+    fn from(change: Change<Order>) -> Self {
+        Self {
+            order: change.next,
+            facts: change.facts,
+            receipt: None,
+        }
+    }
+}
+pub trait OrderWrite: Sync {
+    fn update_order(
+        &self,
+        input: Input<'_>,
+        id: &str,
+        decide: impl FnOnce(Option<Order>, DecisionTime) -> Decision<Option<OrderChange>> + Send,
+    ) -> impl Future<Output = ResultBody> + Send;
+}
+
+impl<R: CatalogueWrite + BasketWrite + OrderWrite> Service<R> {
     pub async fn execute(&self, actor: &str, cmd: Command, key: &str) -> ResultBody {
-        let input = Input::User {
+        let request = ports::Command {
             actor,
             key,
-            body: serde_json::to_value(&cmd)?,
+            data: cmd,
         };
-        self.0
-            .change(input, |s, now, id| {
-                let mut transition = ports::Transition::new(s.command(actor, cmd, now, id));
-                if let Ok(events) = &transition.events {
-                    transition.outcome = events.iter().find_map(|e| match e {
-                        Event::WeightProposalResolved { outcome, .. } => Some(*outcome),
-                        _ => None,
-                    });
-                }
-                transition
-            })
-            .await
+        let input = request.input()?;
+        match request.data.intent() {
+            Intent::Catalogue(edit) => {
+                let product = edit.product.clone();
+                self.0
+                    .edit_offer(input, &product, move |old, id| {
+                        edit_offer(old, edit, id).map_err(integration::refusal)
+                    })
+                    .await
+            }
+            Intent::Basket(command) => {
+                self.0
+                    .update_basket(input, actor, move |basket, catalogue, now, id| {
+                        change_basket(basket, catalogue, actor, command, now, id)
+                            .map_err(integration::refusal)
+                    })
+                    .await
+            }
+            commands::Intent::Answer(cmd) => {
+                let id = cmd.target.order.0.clone();
+                self.0
+                    .update_order(input, &id, move |order, now| answer(order, actor, cmd, now))
+                    .await
+            }
+        }
     }
+}
+pub fn answer(
+    order: Option<Order>,
+    actor: &str,
+    cmd: AnswerWeightProposal,
+    now: DecisionTime,
+) -> Decision<Option<OrderChange>> {
+    let Answered {
+        order,
+        fact,
+        outcome,
+    } = answer_weight_proposal(order, actor, cmd, now)
+        .map_err(|e| integration::refusal(e.into()))?;
+    Ok(Some(OrderChange {
+        order,
+        facts: vec![fact],
+        receipt: Some(outcome),
+    }))
+}
+pub fn react(
+    order: Option<Order>,
+    cmd: PreparationCommand,
+    now: DecisionTime,
+) -> Decision<Option<OrderChange>> {
+    let order = order.ok_or(Refusal::MissingOrder)?;
+    Ok(Some(
+        apply_preparation(order, cmd, now)
+            .map_err(integration::refusal)?
+            .into(),
+    ))
+}
+impl<R: OrderWrite> Service<R> {
     pub async fn receive(&self, envelope: &Envelope) -> Result<()> {
+        envelope.validate()?;
+        let Some(command) = integration::translate(envelope.event.clone()) else {
+            return Ok(());
+        };
+        let id = command.order_id().to_owned();
         self.0
-            .change(
+            .update_order(
                 Input::Message {
                     consumer: "sales",
                     envelope,
                 },
-                |s, now, _| ports::Transition::new(s.react(envelope.event.clone(), now)),
+                &id,
+                move |order, now| react(order, command, now),
             )
             .await?
-            .map_err(|reason| anyhow::anyhow!("{reason}"))?;
+            .map_err(|e| anyhow::anyhow!("{e}"))?;
         Ok(())
     }
-    pub async fn expire(&self, id: &str, line: &str, version: u64) -> Result<()> {
+    pub async fn expire(&self, target: ProposalKey) -> Result<()> {
+        let id = target.order.0.clone();
         self.0
-            .change(Input::Clock, |s, now, _| {
-                ports::Transition::new(Ok(s.expire(id, line, version, now)))
+            .update_order(Input::Clock, &id, move |order, now| {
+                Ok(order.map(|o| expire_weight_proposal(o, target, now).into()))
             })
             .await?
-            .map_err(|reason| anyhow::anyhow!("{reason}"))?;
+            .map_err(|e| anyhow::anyhow!("{e}"))?;
         Ok(())
     }
+}
+impl<R: queries::Deadlines> Service<R> {
+    pub async fn get_proposal(
+        &self,
+        query: queries::GetProposal<'_>,
+    ) -> Result<Option<queries::ProposalView>> {
+        self.0.get_proposal(query).await
+    }
+}
+impl<R: OrderWrite + queries::Deadlines> Service<R> {
     pub async fn due(&self) -> Result<usize> {
-        let rows = self.0.due_rows().await?;
-        for (id, line, version) in &rows {
-            self.expire(id, line, *version as u64).await?
+        let targets = self.0.list_due_proposals(queries::ListDueProposals).await?;
+        let count = targets.len();
+        for target in targets {
+            self.expire(target).await?
         }
-        Ok(rows.len())
-    }
-    pub async fn proposal(&self, id: &str, line: &str, v: u64) -> Result<Option<Proposal>> {
-        Ok(self
-            .0
-            .read()
-            .await?
-            .1
-            .orders
-            .get(id)
-            .and_then(|o| o.proposals.get(&key(line, v)).cloned()))
-    }
-    pub async fn view(&self, actor: &str, merchant: bool) -> Result<Value> {
-        let (_, mut s) = self.0.read().await?;
-        if merchant {
-            return Ok(json!({"offers":s.offers}));
-        }
-        for offer in s.offers.values_mut() {
-            offer.previous = None
-        }
-        let b = s.baskets.remove(actor).unwrap_or_default();
-        let mut changed = false;
-        let mut basket = Vec::new();
-        let mut estimate = Decimal::from(0);
-        for (id, t) in &b.lines {
-            let offer = s.offers.get(id).filter(|o| o.published);
-            let stale =
-                !offer.is_some_and(|o| o.unit == t.unit && o.price == t.price && o.name == t.name);
-            changed |= stale;
-            let cost = amount(t, &t.requested);
-            estimate += &cost;
-            let max = maximum(t);
-            basket.push(
-                json!({"id":id,"terms":t,"cost":format!("{cost:.2}"),"maximum":format!("{max:.2}"),"changed":stale,"offer":offer}),
-            )
-        }
-        let mut orders = Vec::new();
-        for (id, o) in s.orders.iter().filter(|(_, o)| o.customer == actor) {
-            let sum = o.estimate();
-            let mut items = Vec::new();
-            for (line, t) in &o.lines {
-                let actual = o.packed.get(line);
-                let cost = o.estimated_line(line, t);
-                let proposal = o
-                    .proposals
-                    .values()
-                    .filter(|p| p.line == *line)
-                    .max_by_key(|p| p.version)
-                    .map(|p| {
-                        let proposed = amount(t, &p.quantity);
-                        json!({
-                            "info":p,
-                            "proposed":format!("{proposed:.2}"),
-                            "difference":format!("{:.2}",&proposed-amount(t,&t.requested)),
-                            "omitted":format!("{:.2}",(&sum-&cost).with_scale(2)),
-                            "accepted":format!("{:.2}",&sum-&cost+&proposed)
-                        })
-                    });
-                items.push(
-                    json!({"id":line,"terms":t,"packed":actual,"amount":format!("{cost:.2}"),"maximum":format!("{:.2}",maximum(t)),"proposal":proposal}),
-                )
-            }
-            let status = if o.total.is_none() && o.revision > 0 {
-                "Delayed · checking packed items"
-            } else if o.total.is_none() {
-                "Preparing"
-            } else if o.packed.values().all(|p| p.quantity == 0) {
-                "Unfulfilled"
-            } else {
-                "Ready for pickup"
-            };
-            orders.push((o.placed,json!({"id":id,"placed":o.placed,"status":status,"total":o.total.as_ref().map(|v|format!("{v:.2}")),"estimate":format!("{sum:.2}"),"items":items,"history":o.proposals})))
-        }
-        orders.sort_by_key(|(at, _)| std::cmp::Reverse(*at));
-        s.offers.retain(|_, o| o.published);
-        Ok(
-            json!({"offers":s.offers,"basket":basket,"has_weight":b.lines.values().any(|line|line.unit==Unit::Kg),"version":b.version,"changed":changed,"estimate":format!("{estimate:.2}"),"orders":orders.into_iter().map(|(_,o)|o).collect::<Vec<_>>()}),
-        )
+        Ok(count)
     }
 }

@@ -4,7 +4,7 @@ title: "Admit a preparation"
 description: "Triggered by OrderPlaced."
 tags: [fulfillment, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "R-001"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Fulfillment"
 
 ## Trigger
 
-OrderPlaced.
+Published integration event IE-003 · OrderPlaced v1.
 
 ## Effect
 
@@ -32,3 +32,7 @@ One order ID creates at most one preparation. An existing assignment and its pro
 - [FR-003 · Assign preparation](../requirements/fr-003-assign-preparation.md)
 - [FR-010 · Replay safely](../requirements/fr-010-replay-safely.md)
 - [UC-001 · Place order](../operations/uc-001-place-order.md)
+- [IE-003 · OrderPlaced v1](../integration-events/ie-003-orderplaced-v1.md)
+- [IE-004 · AssignmentChanged v1](../integration-events/ie-004-assignmentchanged-v1.md)
+- [CMD-011 · StartPreparation](../commands/cmd-011-startpreparation.md)
+- [WF-011 · Start Preparation](../workflows/wf-011-start-preparation.md)

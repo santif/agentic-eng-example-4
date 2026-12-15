@@ -4,7 +4,7 @@ title: "Fulfillment"
 description: "Physical authority from queue admission through packing confirmation."
 tags: [fulfillment, contexts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "CTX-002"
 x-spec-owner: "Fulfillment"
 ---
@@ -35,3 +35,4 @@ Work starts from a committed placement. An excess reading requests a decision fr
 - [R-001 · Admit a preparation](../reactions/r-001-admit-a-preparation.md)
 - [R-003 · Apply a decision](../reactions/r-003-apply-a-decision.md)
 - [R-005 · Apply commercial confirmation](../reactions/r-005-apply-commercial-confirmation.md)
+- [ADR-010 · Domain-driven functional modeling](../decisions/adr-010-domain-driven-functional-modeling.md)

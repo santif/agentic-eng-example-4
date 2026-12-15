@@ -4,7 +4,7 @@ title: "Assignment"
 description: "Exclusive authority to edit a preparation at a known version."
 tags: [fulfillment, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-009"
 x-spec-owner: "Fulfillment"
 ---
@@ -17,3 +17,4 @@ Authority belongs to a picker subject. Each accepted edit and matching decision 
 - [BR-002 · Exclusive assignment](../rules/br-002-exclusive-assignment.md)
 - [CTX-002 · Fulfillment](../contexts/ctx-002-fulfillment.md)
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
+- [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)

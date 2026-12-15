@@ -1,5 +1,5 @@
 //! Exercise the production pure functions with exactly one sanctioned sample.
-use fulfillment_domain::{Fulfillment, needs_consent};
+use fulfillment_domain::{needs_consent, workflows::start_preparation};
 use messages::*;
 use sales_domain::{amount, deadline};
 fn main() {
@@ -20,18 +20,7 @@ fn main() {
             deadline(value.parse().unwrap(), 600000, Outcome::Approved)
         ),
         "AC-002" => {
-            let mut state = Fulfillment::default();
-            state
-                .react(
-                    Event::OrderPlaced {
-                        order: "o".into(),
-                        customer: "c".into(),
-                        lines: Lines::from([("g".into(), terms)]),
-                    },
-                    0,
-                )
-                .unwrap();
-            let task = state.tasks.get_mut("o").unwrap();
+            let mut task = start_preparation(Lines::from([("g".into(), terms)]), DecisionTime(0));
             task.picker = Some("a".into());
             if task.eligible(value.parse().unwrap()) {
                 "eligible"

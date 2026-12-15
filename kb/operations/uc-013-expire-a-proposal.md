@@ -4,7 +4,7 @@ title: "Expire a proposal"
 description: "Scheduler or operator · Expire a proposal."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-013"
 x-spec-owner: "Sales"
 ---
@@ -28,3 +28,5 @@ Future, superseded and decided proposals are no-ops. Concurrent runs cannot emit
 - [FR-005 · Decide an excess](../requirements/fr-005-decide-an-excess.md)
 - [FR-012 · Recover overdue decisions](../requirements/fr-012-recover-overdue-decisions.md)
 - [R-007 · Sweep deadlines](../reactions/r-007-sweep-deadlines.md)
+- [CMD-006 · ExpireWeightProposal](../commands/cmd-006-expireweightproposal.md)
+- [WF-006 · Expire Weight Proposal](../workflows/wf-006-expire-weight-proposal.md)

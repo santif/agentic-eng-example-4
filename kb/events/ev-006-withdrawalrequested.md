@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "WithdrawalRequested"
 description: "The assignee asked to cancel a frozen version."
 tags: [fulfillment, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-006"
 x-spec-owner: "Fulfillment"
-x-spec-event: "WithdrawalRequested"
-x-spec-subject: "shop.fulfillment"
 ---
 # EV-006 · WithdrawalRequested
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.fulfillment"
 
 The assignee asked to cancel a frozen version. Resolve against the same Sales deadline and first-answer rule. Keep the pack frozen pending the reply.
 
-## Contract
+## Publication
 
-Version 1 on shop.fulfillment. Payload fields after kind are ‘order’, ‘line’, ‘version’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -26,3 +24,5 @@ Version 1 on shop.fulfillment. Payload fields after kind are ‘order’, ‘lin
 - [R-002 · Open or withdraw a proposal](../reactions/r-002-open-or-withdraw-a-proposal.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [UC-011 · Withdraw a pack](../operations/uc-011-withdraw-a-pack.md)
+- [IE-006 · WithdrawalRequested v1](../integration-events/ie-006-withdrawalrequested-v1.md)
+- [WF-017 · Withdraw Pack](../workflows/wf-017-withdraw-pack.md)

@@ -4,7 +4,7 @@ title: "Estimate"
 description: "A provisional sum while lines can still change."
 tags: [sales, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-005"
 x-spec-owner: "Sales"
 ---
@@ -17,3 +17,4 @@ Use recorded quantities for settled lines and requested quantities for the remai
 - [BR-005 · Settlement](../rules/br-005-settlement.md)
 - [CTX-001 · Sales](../contexts/ctx-001-sales.md)
 - [UC-004 · Read order](../operations/uc-004-read-order.md)
+- [VO-001 · Money](../values/vo-001-money.md)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 with tempfile.TemporaryDirectory(dir="target") as temp:
     root = Path(temp)
-    for folder in ("contracts", "kb/events", "services", "app/src", "app/resources/js"):
+    for folder in ("contracts", "kb/integration-events", "services", "app/src", "app/resources/js"):
         shutil.copytree(folder, root / folder)
     (root / "tests").mkdir()
     shutil.copy("tests/contracts.mjs", root / "tests")
@@ -20,6 +20,7 @@ with tempfile.TemporaryDirectory(dir="target") as temp:
     clean = run()
     assert clean.returncode == 0, clean.stderr
     probes = {
+        "event-examples": ('"requested": "750"', '"requested": 750'),
         "openapi": ('"invalid_key"', '"unexpected_error"'),
         "examples": ('"advance": true', '"advance": "on"'),
         "events.schema": ('"OfferChanged"', '"UnknownEvent"'),
@@ -36,4 +37,4 @@ with tempfile.TemporaryDirectory(dir="target") as temp:
             assert run().returncode != 0, name
         finally:
             f.write_text(src)
-    print("All six contract mutations were detected")
+    print("All seven contract mutations were detected")

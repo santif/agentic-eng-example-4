@@ -4,7 +4,7 @@ title: "Edit an offer"
 description: "Merchandiser · Edit an offer."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-006"
 x-spec-owner: "Sales"
 ---
@@ -28,3 +28,6 @@ Reject malformed input, then invalid_offer for a blank or oversized name or nonp
 - [EV-001 · OfferChanged](../events/ev-001-offerchanged.md)
 - [FR-001 · Manage catalogue](../requirements/fr-001-manage-catalogue.md)
 - [UX-002 · Catalogue editor](../design/ux-002-catalogue-editor.md)
+- [CMD-001 · EditOffer](../commands/cmd-001-editoffer.md)
+- [WF-001 · Edit Offer](../workflows/wf-001-edit-offer.md)
+- [QRY-002 · ListOffers](../queries/qry-002-listoffers.md)

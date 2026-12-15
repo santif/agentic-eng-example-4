@@ -9,3 +9,4 @@
 - [ADR-007 · Session-bound live updates](adr-007-session-bound-live-updates.md) - Revoked clients may keep a socket open. UI data may change after assignment loss.
 - [ADR-008 · Server-rendered workspaces](adr-008-server-rendered-workspaces.md) - Shopping, editing and packing need different interaction patterns but share commercial rules.
 - [ADR-009 · Independent evidence](adr-009-independent-evidence.md) - An author cannot award human approval to an implementation or a generated specification.
+- [ADR-010 · Domain-driven functional modeling](adr-010-domain-driven-functional-modeling.md) - Compose local workflows and keep read and write models separate.

@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "OrderUnfulfilled"
 description: "Sales confirmed that every line was omitted."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-014"
 x-spec-owner: "Sales"
-x-spec-event: "OrderUnfulfilled"
-x-spec-subject: "shop.sales"
 ---
 # EV-014 · OrderUnfulfilled
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.sales"
 
 Sales confirmed that every line was omitted. Close the matching preparation. The final amount is zero and no pickup is ready.
 
-## Contract
+## Publication
 
-Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘revision’, ‘customer’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -27,3 +25,5 @@ Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘revision�
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
 - [R-005 · Apply commercial confirmation](../reactions/r-005-apply-commercial-confirmation.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
+- [IE-014 · OrderUnfulfilled v1](../integration-events/ie-014-orderunfulfilled-v1.md)
+- [WF-010 · Confirm Order](../workflows/wf-010-confirm-order.md)

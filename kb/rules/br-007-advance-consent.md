@@ -4,7 +4,7 @@ title: "Advance consent"
 description: "Explicit checkout consent raises each weighed limit independently."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:18:04Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-007"
 x-spec-owner: "Sales"
 ---
@@ -41,3 +41,7 @@ Whole grams offered against 750 g with advance permission.
 - [UC-005 · Choose flexibility](../operations/uc-005-choose-flexibility.md)
 - [R-002 · Open or withdraw a proposal](../reactions/r-002-open-or-withdraw-a-proposal.md)
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
+- [AGG-002 · Customer basket](../aggregates/agg-002-customer-basket.md)
+- [WF-004 · Place Order](../workflows/wf-004-place-order.md)
+- [WF-007 · Open Weight Proposal](../workflows/wf-007-open-weight-proposal.md)
+- [WF-015 · Record Pack](../workflows/wf-015-record-pack.md)

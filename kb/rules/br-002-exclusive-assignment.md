@@ -4,7 +4,7 @@ title: "Exclusive assignment"
 description: "The current version and assignee authorize a picker action."
 tags: [fulfillment, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-002"
 x-spec-owner: "Fulfillment"
 ---
@@ -36,3 +36,8 @@ Unpaused idle milliseconds on an assigned open task.
 - [R-003 · Apply a decision](../reactions/r-003-apply-a-decision.md)
 - [UC-002 · Claim preparation](../operations/uc-002-claim-preparation.md)
 - [UC-009 · Change assignment](../operations/uc-009-change-assignment.md)
+- [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [SM-004 · Preparation lifecycle](../states/sm-004-preparation-lifecycle.md)
+- [WF-012 · Claim Preparation](../workflows/wf-012-claim-preparation.md)
+- [WF-013 · Take Over Preparation](../workflows/wf-013-take-over-preparation.md)
+- [WF-014 · Release Preparation](../workflows/wf-014-release-preparation.md)

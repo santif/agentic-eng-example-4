@@ -4,7 +4,7 @@ title: "Submit preparation"
 description: "Picker · Submit preparation."
 tags: [fulfillment, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-014"
 x-spec-owner: "Fulfillment"
 ---
@@ -27,3 +27,5 @@ Refuse unfinished when any line remains open. Refuse stale_task after submission
 - [EV-011 · PickingSubmitted](../events/ev-011-pickingsubmitted.md)
 - [FR-006 · Confirm pickup outcome](../requirements/fr-006-confirm-pickup-outcome.md)
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
+- [CMD-018 · SubmitPreparation](../commands/cmd-018-submitpreparation.md)
+- [WF-018 · Submit Preparation](../workflows/wf-018-submit-preparation.md)

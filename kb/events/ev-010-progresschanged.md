@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "ProgressChanged"
 description: "Sales accepted an updated line result."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-010"
 x-spec-owner: "Sales"
-x-spec-event: "ProgressChanged"
-x-spec-subject: "shop.sales"
 ---
 # EV-010 · ProgressChanged
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.sales"
 
 Sales accepted an updated line result. The owner rereads estimated progress. A final receipt may still be pending.
 
-## Contract
+## Publication
 
-Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘customer’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -26,3 +24,6 @@ Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘customer�
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [UC-004 · Read order](../operations/uc-004-read-order.md)
+- [IE-010 · ProgressChanged v1](../integration-events/ie-010-progresschanged-v1.md)
+- [WF-009 · Record Progress](../workflows/wf-009-record-progress.md)
+- [WF-010 · Confirm Order](../workflows/wf-010-confirm-order.md)

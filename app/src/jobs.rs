@@ -1,4 +1,5 @@
 use crate::{sales_service, services};
+use sales::queries::{GetProposal, ProposalKey};
 async fn observations() -> anyhow::Result<&'static support::observation::Observations> {
     static REGISTRY: tokio::sync::OnceCell<support::observation::Observations> =
         tokio::sync::OnceCell::const_new();
@@ -125,11 +126,12 @@ fn token(order: &str, line: &str, v: u64) -> String {
 #[workflow]
 impl ObserveWeightProposal {
     async fn handle(self, run: &Run) -> laravel::Result<String> {
+        let target = ProposalKey::new(self.order.clone(), self.line.clone(), self.version);
         let open: bool = run
             .step("check opening", async {
                 let sales = sales_service().await?;
                 let open = sales
-                    .proposal(&self.order, &self.line, self.version)
+                    .get_proposal(GetProposal { target: &target })
                     .await?
                     .is_some_and(|p| p.outcome.is_none());
                 Ok(open)
@@ -146,14 +148,14 @@ impl ObserveWeightProposal {
         }
         run.step("read commercial result", async {
             let sales = sales_service().await?;
-            sales.expire(&self.order, &self.line, self.version).await?;
+            sales.expire(target.clone()).await?;
             if cfg!(debug_assertions)
                 && std::env::var("STOP_AFTER_WORKFLOW_EFFECT").as_deref() == Ok(self.order.as_str())
             {
                 std::process::exit(77);
             }
             let result = sales
-                .proposal(&self.order, &self.line, self.version)
+                .get_proposal(GetProposal { target: &target })
                 .await?
                 .and_then(|p| p.outcome);
             Ok(format!("{result:?}"))

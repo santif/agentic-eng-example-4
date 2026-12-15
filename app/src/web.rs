@@ -3,8 +3,10 @@ use crate::{
     identity::{self, User},
     now, services,
 };
+use fulfillment::queries::{ListPreparations, QueueRead};
 use laravel::auth::Auth;
 use laravel::{auth::Authenticate, prelude::*};
+use sales::queries::{GetShop, ListMyOrders, ListOffers, ShopReads};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
@@ -66,16 +68,33 @@ async fn home(auth: Auth<User>, r: Request) -> laravel::Result<Response> {
     }
     let s = services().await?;
     let mut data = if role == "picker" {
-        s.fulfillment.view(&u.sub, now()).await?
+        json!(
+            s.fulfillment
+                .list_preparations(ListPreparations {
+                    picker: &u.sub,
+                    now: messages::DecisionTime(now())
+                })
+                .await?
+        )
+    } else if role == "merchant" {
+        json!(s.sales.list_offers(ListOffers).await?)
+    } else if params.get("tab").is_some_and(|tab| tab == "orders") {
+        json!({"orders":s.sales.list_my_orders(ListMyOrders { customer: &u.sub }).await?})
     } else {
-        s.sales.view(&u.sub, role == "merchant").await?
+        json!(s.sales.get_shop(GetShop { customer: &u.sub }).await?)
     };
     display_numbers(&mut data);
     Ok(view("shop",json!({"role":role,"roles":u.roles,"name":u.name,"data":data,"csrf":r.session()?.token(),"handle":u.handle,
  "reverb":env("REVERB_APP_KEY"),"tab":params.get("tab").map_or("market",String::as_str),"now":now().to_string()})).into_response())
 }
 async fn shop(Authenticated(u): Authenticated<User>) -> laravel::Result<Json<Value>> {
-    Ok(Json(services().await?.sales.view(&u.sub, false).await?))
+    Ok(Json(json!(
+        services()
+            .await?
+            .sales
+            .get_shop(GetShop { customer: &u.sub })
+            .await?
+    )))
 }
 fn error(code: StatusCode, why: &str) -> Response {
     (code, Json(json!({"error":why}))).into_response()
@@ -173,13 +192,7 @@ async fn execute(u: &User, r: Request, api: bool) -> laravel::Result<Response> {
         s.sales.execute(&u.sub, cmd, key).await?
     };
     Ok(match outcome {
-        Ok(mut value) if api || r.wants_json() => {
-            // Stored command replays can carry an internal outbox position.
-            if let Some(fields) = value.as_object_mut() {
-                fields.remove("revision");
-            }
-            Json(value).into_response()
-        }
+        Ok(receipt) if api || r.wants_json() => Json(receipt).into_response(),
         Ok(_) => Redirect::to(match action.as_str() {
             "place" | "answer" => "/?role=customer&tab=orders",
             "offer" => "/?role=merchant",

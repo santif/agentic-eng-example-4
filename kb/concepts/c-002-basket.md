@@ -4,7 +4,7 @@ title: "Basket"
 description: "A single editable selection owned by one customer."
 tags: [sales, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-002"
 x-spec-owner: "Sales"
 ---
@@ -17,3 +17,4 @@ At most one line exists per product. Editing sets the whole desired quantity. Ze
 - [BR-001 · Agreed terms](../rules/br-001-agreed-terms.md)
 - [CTX-001 · Sales](../contexts/ctx-001-sales.md)
 - [UC-007 · Set a basket quantity](../operations/uc-007-set-a-basket-quantity.md)
+- [AGG-002 · Customer basket](../aggregates/agg-002-customer-basket.md)

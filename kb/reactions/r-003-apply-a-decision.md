@@ -4,7 +4,7 @@ title: "Apply a decision"
 description: "Triggered by WeightProposalResolved."
 tags: [fulfillment, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "R-003"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Fulfillment"
 
 ## Trigger
 
-WeightProposalResolved.
+Published integration event IE-008 · WeightProposalResolved v1.
 
 ## Effect
 
@@ -32,3 +32,8 @@ Ignore a mismatched or already applied decision. A late result cannot unlock a r
 - [EV-009 · LineChanged](../events/ev-009-linechanged.md)
 - [FR-004 · Supply actual quantities](../requirements/fr-004-supply-actual-quantities.md)
 - [FR-005 · Decide an excess](../requirements/fr-005-decide-an-excess.md)
+- [IE-004 · AssignmentChanged v1](../integration-events/ie-004-assignmentchanged-v1.md)
+- [IE-008 · WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md)
+- [IE-009 · LineChanged v1](../integration-events/ie-009-linechanged-v1.md)
+- [CMD-019 · ApplyWeightDecision](../commands/cmd-019-applyweightdecision.md)
+- [WF-019 · Apply Weight Decision](../workflows/wf-019-apply-weight-decision.md)

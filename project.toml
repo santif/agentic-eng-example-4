@@ -9,9 +9,15 @@ contracts_root = "contracts"
 services_root = "services"
 kit_root = "kit"
 evidence_map = "tests/trace.json"
-pure_dependencies = ["messages","serde","serde_json","bigdecimal"]
+pure_dependencies = ["shop-kernel","bigdecimal"]
+application_dependencies = ["messages", "serde_json", "serde"]
 reserved_words = ["Sales","Fulfillment","The Shop","grapes","avocado"]
 tests_root = "tests"
+[project.shared_dependencies]
+kernel = ["bigdecimal", "serde"]
+messages = ["shop-kernel", "serde", "serde_json"]
+ports = ["messages", "anyhow", "serde", "serde_json", "uuid"]
+
 [contexts.sales]
 code = "SAL"
 schema = "sales"

@@ -4,7 +4,7 @@ title: "Validate progress and submission"
 description: "Triggered by LineChanged or PickingSubmitted."
 tags: [sales, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:18:04Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "R-004"
 x-spec-owner: "Sales"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Sales"
 
 ## Trigger
 
-LineChanged or PickingSubmitted.
+Published integration event IE-009 · LineChanged v1 or IE-011 · PickingSubmitted v1.
 
 ## Effect
 
@@ -37,3 +37,13 @@ Ignore old line versions, stale submissions and updates after settlement. Do not
 - [UC-014 · Submit preparation](../operations/uc-014-submit-preparation.md)
 - [BR-007 · Advance consent](../rules/br-007-advance-consent.md)
 - [BR-003 · Pack suitability](../rules/br-003-pack-suitability.md)
+- [IE-009 · LineChanged v1](../integration-events/ie-009-linechanged-v1.md)
+- [IE-010 · ProgressChanged v1](../integration-events/ie-010-progresschanged-v1.md)
+- [IE-011 · PickingSubmitted v1](../integration-events/ie-011-pickingsubmitted-v1.md)
+- [IE-012 · PickingCorrectionRequested v1](../integration-events/ie-012-pickingcorrectionrequested-v1.md)
+- [IE-013 · OrderReadyForPickup v1](../integration-events/ie-013-orderreadyforpickup-v1.md)
+- [IE-014 · OrderUnfulfilled v1](../integration-events/ie-014-orderunfulfilled-v1.md)
+- [CMD-009 · RecordProgress](../commands/cmd-009-recordprogress.md)
+- [WF-009 · Record Progress](../workflows/wf-009-record-progress.md)
+- [CMD-010 · ConfirmOrder](../commands/cmd-010-confirmorder.md)
+- [WF-010 · Confirm Order](../workflows/wf-010-confirm-order.md)

@@ -178,7 +178,8 @@
                       },
                       "product": {
                         "type": "string",
-                        "minLength": 1
+                        "minLength": 1,
+                        "pattern": "\\S"
                       },
                       "version": {
                         "type": "integer",
@@ -252,11 +253,13 @@
                       },
                       "order": {
                         "type": "string",
-                        "minLength": 1
+                        "minLength": 1,
+                        "pattern": "\\S"
                       },
                       "line": {
                         "type": "string",
-                        "minLength": 1
+                        "minLength": 1,
+                        "pattern": "\\S"
                       },
                       "version": {
                         "type": "integer",

@@ -9,3 +9,4 @@ sales-domain={path="../domain"}
 anyhow="1"
 messages={path="../../messages"}
 ports={path="../../ports"}
+serde={version="1",features=["derive"]}

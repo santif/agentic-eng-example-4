@@ -4,7 +4,7 @@ title: "Refresh terms"
 description: "Customer · Refresh terms."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-008"
 x-spec-owner: "Sales"
 ---
@@ -27,3 +27,5 @@ Reject basket_changed first. For each line reject unavailable before unit_change
 - [BR-001 · Agreed terms](../rules/br-001-agreed-terms.md)
 - [EV-002 · BasketChanged](../events/ev-002-basketchanged.md)
 - [FR-002 · Place a pickup order](../requirements/fr-002-place-a-pickup-order.md)
+- [CMD-003 · RefreshTerms](../commands/cmd-003-refreshterms.md)
+- [WF-003 · Refresh Terms](../workflows/wf-003-refresh-terms.md)

@@ -34,6 +34,7 @@ check: assets okf-check trace contracts-check decisions
 	cargo test --workspace --locked
 	python3 tests/drift.py
 	python3 tests/contract-drift.py
+	@if test -f tests/evolution-fixture.py; then python3 tests/evolution-fixture.py --check; fi
 	node_modules/.bin/prettier --check app/public/assets/shop.css app/resources/js/*.js infra/*.mjs tests/*.mjs package.json
 	$(MAKE) extract-check
 up: configure build
@@ -131,5 +132,5 @@ kb-status:
 	cargo run --quiet --locked -p specctl -- kb status
 handoff:
 	CARGO_NET_OFFLINE=true $(MAKE) okf-check trace decisions
-	cargo test --locked --offline -p messages -p sales-domain -p fulfillment-domain -p decision-examples
+	cargo test --locked --offline -p shop-kernel -p ports -p messages -p sales-domain -p fulfillment-domain -p sales -p fulfillment -p sales-infra -p fulfillment-infra -p decision-examples
 	python3 tests/drift.py

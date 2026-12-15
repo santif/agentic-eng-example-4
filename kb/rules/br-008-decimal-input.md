@@ -4,7 +4,7 @@ title: "Decimal input"
 description: "Use mathematical value when accepting amounts."
 tags: [shared, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-008"
 x-spec-owner: "Shared"
 ---
@@ -40,3 +40,5 @@ Bounded decimal text supplied as a quantity.
 - [FR-002 · Place a pickup order](../requirements/fr-002-place-a-pickup-order.md)
 - [FR-011 · Use the customer API](../requirements/fr-011-use-the-customer-api.md)
 - [UC-007 · Set a basket quantity](../operations/uc-007-set-a-basket-quantity.md)
+- [VO-001 · Money](../values/vo-001-money.md)
+- [WF-002 · Set Basket Quantity](../workflows/wf-002-set-basket-quantity.md)

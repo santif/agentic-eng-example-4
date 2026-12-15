@@ -1,5 +1,6 @@
 """Create a disposable, test-first exercise. Never export credentials, runtime data or the solution script."""
 
+import sys
 import shutil
 import tempfile
 from pathlib import Path
@@ -43,38 +44,36 @@ for name in (
     "compose.yaml",
 ):
     shutil.copy(name, dest)
-for context in ("sales", "fulfillment"):
-    path = dest / "services" / context / "domain/src/lib.rs"
-    body = path.read_text()
-    cap = "(if t.advance { 105 } else { 100 })"
-    if context == "sales":
-        body = body.replace(
-            "q * 100 <= &t.requested * percent", "q <= &t.requested"
-        ).replace("let percent =", "let _percent =")
-        body = body.replace("amount(t, &most)", "amount(t, &t.requested)").replace(
-            "let most =", "let _most ="
-        )
-    else:
-        assert cap in body
-    body = (
-        body.replace(cap, "100")
-        .replace("t.advance = advance && t.unit == Unit::Kg", "t.advance = false")
-        .replace("Place { version, advance } =>", "Place { version, advance: _ } =>")
-    )
-    path.write_text(body)
+
+
+def patch(relative, before, after, expected=1):
+    path = dest / relative
+    text = path.read_text()
+    if text.count(before) != expected:
+        raise ValueError(f"Exercise drift in {relative}: {before!r}")
+    path.write_text(text.replace(before, after))
+
+
+pricing = "services/sales/domain/src/lib.rs"
+patch(pricing, "q * 100 <= &t.requested * percent", "q <= &t.requested")
+patch(pricing, "let percent =", "let _percent =")
+patch(pricing, "amount(t, &most)", "amount(t, &t.requested)")
+patch(pricing, "let most =", "let _most =")
+patch("services/fulfillment/domain/src/lib.rs", "(if t.advance { 105 } else { 100 })", "100")
+checkout = "services/sales/domain/src/workflows/basket.rs"
+patch(checkout, "t.advance = advance && t.unit == Unit::Kg", "t.advance = false")
+patch(checkout, "    advance: bool,\n    placed:", "    _advance: bool,\n    placed:")
+presenter = "services/sales/application/src/queries.rs"
+patch(presenter, 'maximum: format!("{:.2}", maximum(&terms)),',
+      'maximum: format!("{:.2}", amount(&terms, &terms.requested)),', 2)
+patch(presenter, "amount, estimate_line, maximum", "amount, estimate_line")
 market = dest / "app/resources/views/market.html"
-market.write_text(
-    "".join(
-        line
-        for line in market.read_text().splitlines(keepends=True)
-        if "5%" not in line
-    )
-)
-presenter = dest / "services/sales/application/src/lib.rs"
-text = presenter.read_text()
-start = text.index("let max =")
-end = text.index("basket.push(", start)
-presenter.write_text(
-    text[:start] + "let max = cost.clone();\n            " + text[end:]
-)
-print(dest)
+lines = market.read_text().splitlines(keepends=True)
+if sum("5%" in line for line in lines) != 2:
+    raise ValueError("The market consent controls changed")
+market.write_text("".join(line for line in lines if "5%" not in line))
+if sys.argv[1:] == ["--check"]:
+    shutil.rmtree(dest)
+    print("Evolution exercise patches matched the current implementation")
+else:
+    print(dest)

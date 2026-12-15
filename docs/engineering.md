@@ -29,6 +29,8 @@ Six Laravel Rust skeleton skills live under `app/.agents/skills` with the upstre
 
 Run `make impact ID=FR-008` to find checkout, the two decision sites, price presentation, the view, wire state and acceptance. Use `make impact ID='services/sales/domain/src/lib.rs#maximum'` for a named symbol, or pass a whole path for a broader search. The index under `target/` includes forward and reverse lookup. It covers mapped dependencies, so inspect unmapped callers before reducing a test selection.
 
+The evidence digest includes SQL migrations and Rust modules under `services/`, including subdirectories named `storage`. The manifest excludes generated runtime files under `app/storage`. The drift tests verify both cases.
+
 The offline gate is `make handoff` after dependencies have been fetched. The full gate adds schema and UI checks, application tests and independent toolkit extraction. Run `make okf-upstream` for the checksum-pinned reference checker. It needs uv, sha256sum and a cached or downloadable checker and PyYAML. All validation runs locally.
 
 The four pickup scenarios and three workspace scenarios have [bindings](../tests/scenarios.json) to browser suites. The checker verifies the normalized scenario text and suite names. For example, `python3 tests/scenarios.py 'A customer chooses flexibility for this order only'` runs the evolution suite on a disposable stack. It selects a suite by scenario name. Assertions are implemented in Playwright. On a meaning change, inspect the assertions before updating a scenario digest.
@@ -51,5 +53,5 @@ The resulting changes to the workflow were concrete.
 
 - FR-008 now retrieves both domain implementations, the wire type, the Sales presenter and both views directly. Symbol lookup narrows searches for the allowance and maximum. The reader must still consider unmapped callers.
 - AC-005 checks both contexts and the $3.54 maximum for a 750 g line. An isolated replay detected a missing allowance at 751 g and passed all 34 calculations once the implementation was restored. This replay used an existing implementation. It was not a second independent implementation.
-- Consent defaults to ask-first for old stored terms. The current producer emits an explicit preference. A declined or expired pack omits the line, withdrawal allows a new proposal, and permission applies only to weighed lines. These choices are visible in [BR-007](../kb/rules/br-007-advance-consent.md).
+- Checkout defaults to ask-first. Every stored order line and published placement carries an explicit preference. A declined or expired pack omits the line, withdrawal allows a new proposal, and permission applies only to weighed lines. These choices are visible in [BR-007](../kb/rules/br-007-advance-consent.md).
 - Browser assertions check both sides of the 787.5 g boundary and verify the default on a new order. Browser acceptance, the deterministic computation and editorial approval have distinct records.

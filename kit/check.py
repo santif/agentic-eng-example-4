@@ -48,10 +48,11 @@ def digest(project):
         )
         if Path(f).exists()
     )
+    generated = [Path(p) for p in project.get("generated_directories", [])]
     for f in sorted(files):
         if (
             "target" in f.parts
-            or "storage" in f.parts
+            or any(f.is_relative_to(folder) for folder in generated)
             or "__pycache__" in f.parts
             or f.name.startswith((".env", "bundle."))
         ):

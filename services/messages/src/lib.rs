@@ -235,13 +235,17 @@ mod tests {
         }
     }
     #[test]
-    fn terms_recorded_without_a_preference_ask_first() {
-        let old = r#"{"name":"Grapes","unit":"kg","price":"4.50","requested":"750"}"#;
-        let terms: Terms = serde_json::from_str(old).unwrap();
-        assert!(!terms.advance);
-        let wire = serde_json::to_value(&terms).unwrap();
-        assert_eq!(wire["advance"], false);
-        let invalid = old.replace('}', r#","advance":"on"}"#);
-        assert!(serde_json::from_str::<Terms>(&invalid).is_err());
+    fn recorded_terms_require_an_explicit_preference() {
+        let mut input =
+            serde_json::json!({"name":"Grapes","unit":"kg","price":"4.50","requested":"750"});
+        assert!(serde_json::from_value::<Terms>(input.clone()).is_err());
+        input["advance"] = false.into();
+        assert!(
+            !serde_json::from_value::<Terms>(input.clone())
+                .unwrap()
+                .advance
+        );
+        input["advance"] = "on".into();
+        assert!(serde_json::from_value::<Terms>(input).is_err());
     }
 }

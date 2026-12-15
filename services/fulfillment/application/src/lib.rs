@@ -24,11 +24,7 @@ impl<R: PreparationWrite> Service<R> {
             key,
             data: cmd,
         };
-        let input = Input::User {
-            actor: request.actor,
-            key: request.key,
-            body: request.data.canonical(),
-        };
+        let input = request.input()?;
         let intent = PickerCommand::from(request.data);
         let id = intent.order.0.clone();
         self.0

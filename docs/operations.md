@@ -52,6 +52,10 @@ The [recovery suite](../tests/recovery.mjs) checks the actual diagnostic output 
 
 ## Migrations and retention
 
-`infra/run shop:prepare` applies each adapter's idempotent SQL and seeds absent state. Framework queue and workflow tables use the framework schema builders. A technical table stores a unique key for each observed opening and backfills known runs on upgrade. Run this command before processing deliveries with a new build. No domain table is managed by the framework ORM.
+Use an empty database for this development schema. On a new checkout, `make up` provisions the stack. If local volumes contain the previous document schema, keep them separate or run `make reset` **only when all local demo data can be discarded**. This stops the processes, deletes the project's Compose volumes and starts a clean stack, including the identity provider and broker. There is no upgrade or dual-read path.
+
+`infra/run shop:prepare` applies each adapter's idempotent SQL and seeds missing catalogue entries. Framework queue and workflow tables use the framework schema builders. A technical table stores a unique key for each observed opening. Run preparation before processing deliveries. Each business adapter owns its tables and queries.
+
+On a disposable stack, `make test-storage` compares each role's installed schema with [the contract](../contracts/storage.json), checks the envelope identities and expiry index, races two retries, exercises row locking across orders and forces a transaction rollback. It also reloads a withdrawal that arrived before its measurement and a correction with a previous pack. The tests create sample business data.
 
 When enabled, the observer schedules recovery every minute and daily pruning of completed workflow history using the framework's default 24-hour window. Its opening keys survive pruning. Retain those keys for as long as original events may be replayed. The example keeps commercial records, inboxes, retry history and opening keys until a disposable reset. Plan archiving, data retention and restore procedures before using this design for a long-lived store.

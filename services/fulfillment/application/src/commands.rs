@@ -45,18 +45,6 @@ pub enum Command {
         reason: String,
     },
 }
-impl Command {
-    /// Preserve key replay for forms stored by the first release.
-    pub fn canonical(&self) -> serde_json::Value {
-        let mut value = serde_json::to_value(self).expect("serializable form");
-        for (name, v) in [("line", ""), ("quantity", "0"), ("reason", "")] {
-            if value.get(name).is_none() {
-                value[name] = v.into()
-            }
-        }
-        value
-    }
-}
 impl From<Command> for PickerCommand {
     fn from(command: Command) -> Self {
         use Action::*;

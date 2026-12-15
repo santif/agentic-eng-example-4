@@ -19,12 +19,29 @@ PostgreSQL holds Sales and Fulfillment in separate schemas and the framework and
 
 ## From checkout to picking
 
-1. Web validates the actor, input and operation. Sales locks its own state, checks the canonical command and reads the database clock. The pure decision consumes an explicit timestamp. A refusal rolls back. A successful placement commits its state, command result and `OrderPlaced` envelope together.
+1. Web validates the actor, input and operation. Sales checks for command replay, locks the customer's basket and relevant offers, then reads the database clock. The pure decision consumes an explicit timestamp. A refusal rolls back. A successful placement commits its state, command result and `OrderPlaced` envelope together.
 2. The integration worker claims an available row for five seconds with a lease token and a skip-locked query. It publishes to `shop.sales` or `shop.fulfillment` using the stable event ID and marks the row published only after broker confirmation. A lost confirmation can cause redelivery.
 3. A replica serving the Fulfillment durable subscription applies the event. The inbox key, new preparation and its outgoing events commit together. Acknowledge the message only afterwards. Replicas share consumer names. Live delivery, workflow observation and the inverse business direction have independent positions.
 4. Subsequent messages freeze, resolve and settle each line. Withdrawal can arrive before measurement. Sales remembers that terminal version without a measurement or deadline. It cannot reopen, and the customer never sees a fictitious zero-gram proposal. Fulfillment submits a revision with a complete packed snapshot. Sales checks the quantities against frozen terms and issues a correction or finalizes pickup. Late messages cannot reopen the final receipt.
 
-The two service crates share wire types and a generic SQLx adapter. Each has its own schema, credentials, migration and history. Each holds one JSONB state document per store context, plus relational inbox, command and outbox tables and typed projections. PostgreSQL NUMERIC stores offer prices, excess measurements and receipt totals. The pure domain and API preserve exact decimal values as strings. This serializes writes inside a context, simplifies race tests and limits throughput and history size. Partition by aggregate with explicit version checks before increasing store size.
+## Relational persistence
+
+Each context owns its SQL, credentials and schema. The [storage contract](../contracts/storage.json) records every table, primary key, column type and nullable field. The two adapters share [transaction handling](../services/support/src/lib.rs) and [column conversions](../services/support/src/columns.rs). The domain sees ordinary values and explicit states.
+
+| Owner | Relations | Consistency boundary |
+| --- | --- | --- |
+| [Sales](../services/sales/infra/migrations/001.sql) | `offers`, `baskets`, `basket_lines` | Lock one offer for an edit or one customer basket for a change. A checkout reads the referenced offers under shared locks in product order. Different baskets can read the same offer concurrently. |
+| Sales | `orders`, `order_lines`, `reported_packs`, `proposals` | Freeze terms when placing the order. Lock the order to decide an answer, withdrawal, expiry or settlement. A partial index on the pending proposals serves the scheduler. |
+| [Fulfillment](../services/fulfillment/infra/migrations/001.sql) | `preparations`, `preparation_lines`, `measurements`, `replaced_packs` | Lock one preparation. Serialize creation by order ID even when the row is absent. Preserve previous packs for corrections and excess readings by version. |
+| [Each context separately](../services/support/src/schema.sql) | `commands`, `inbox`, `outbox`, `publication_clock`, `failures`, `retries`, `rejected_deliveries` | Commit command or inbox identity, business effects and outbound events in the same transaction. |
+
+Prices, amounts and quantities use exact PostgreSQL `numeric` with checks for fractional digits. A value with excess precision fails a check before any rounding could change consent. SQLx converts to decimal values and the adapter restores two decimal places on prices. Reads spanning several statements use a read-only repeatable snapshot.
+
+For an authenticated command, a transaction lock covers the context, actor, operation and key before checking for an existing receipt. Compare the SHA-256 digest of the full normalized command, including defaults and expected version. Equivalent inputs such as `"450"` and `450` replay one receipt. Store its ID, time and optional outcome in separate columns.
+
+Only `outbox.envelope` and `failures.envelope` use JSONB. They carry the versioned event for delivery and replay. Undecodable broker messages retain their original bytes. Business queries read typed columns directly.
+
+Transactions that emit events increment a per-context publication counter after the aggregate writes. This short final lock keeps the revision order consistent with commit order. Otherwise a live client could observe a higher revision first and suppress an update that committed later. Work on unrelated roots can proceed while one order is waiting on a row lock.
 
 ## Time and background work
 
@@ -56,11 +73,11 @@ Scott Wlaschin's *Domain Modeling Made Functional* describes bounded contexts, w
 | Transactions, snapshots, projections and query SQL | [Sales](../services/sales/infra/src/lib.rs) and [Fulfillment](../services/fulfillment/infra/src/lib.rs) own separate adapters and migrations. They reuse [transaction plumbing](../services/support/src/lib.rs). |
 | HTTP, authorization, scheduling, queueing and live audiences | The Laravel application composes services and adapters. The [delivery interface](../services/support/src/delivery.rs) exposes leases, metrics and replay without handing a SQL pool to a request handler. |
 
-Separate read and write models use the same business database with a schema per context. Sales filters baskets and orders by customer in [the read adapter](../services/sales/infra/src/reads.rs). [Picker reads](../services/fulfillment/infra/src/reads.rs) expose work details only to the assignee. Reads never expire proposals or advance a version. The aggregate passed to a decision is smaller than the current persistence unit. Moving to independent rows requires explicit rules for consistent checkout, command replay and event ordering.
+Separate read and write models use the same business database with a schema per context. Sales filters baskets and orders by customer in [the read adapter](../services/sales/infra/src/reads.rs). [Picker reads](../services/fulfillment/infra/src/reads.rs) expose work details only to the assignee. Reads never expire proposals or advance a version.
 
-### Compatibility at the boundaries
+### Boundary contracts
 
-- [Order snapshots](../services/sales/infra/src/storage.rs) and [preparation snapshots](../services/fulfillment/infra/src/storage.rs) keep the existing JSON format. Within a decision, an order, proposal, preparation or pack has one state at a time. A correction preserves the previous pack in preparation history and reopens only the flagged line. Sales shows a delay until the next valid submission.
-- [Picker forms](../services/fulfillment/application/src/commands.rs) accept only fields for the requested action. Missing quantities and unrelated fields such as a line on a claim return 422. A zero quantity requests omission and still needs a valid reason. The original canonical form remains the identity for idempotent replay. The internal picker view omits unused storage metadata.
+- The [Sales adapter](../services/sales/infra/src/storage.rs) and [Fulfillment adapter](../services/fulfillment/infra/src/storage.rs) construct a single valid state for each order, proposal, preparation and pack. A correction preserves the previous pack in preparation history and reopens only the flagged line. Sales shows a delay until the next valid submission.
+- [Picker forms](../services/fulfillment/application/src/commands.rs) accept only fields for the requested action. Missing quantities and unrelated fields such as a line on a claim return 422. A zero quantity requests omission and still needs a valid reason. Only the fields of that action participate in the replay digest. The internal picker view omits unused storage metadata.
 - [Version 1 payloads](../services/messages/src/v1.rs) have explicit conversions and [examples](../contracts/event-examples.json). Delivery checks the subject and producer. Consumers validate version, producer and payload before ignoring an unrelated event without an inbox write. A repeated placement of the same order leaves the existing preparation and claim intact and emits no second assignment.
 - Delivery retains raw bytes and sequence numbers on decoding failure. A transient failure after decoding retries before isolation. Remove a failed or rejected record only after a successful targeted replay.

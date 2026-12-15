@@ -6,6 +6,8 @@ To explore [domain-driven functional modeling](docs/architecture.md#domain-drive
 
 ## Start locally
 
+Start with an empty development database. The [relational schema](docs/architecture.md#relational-persistence) replaces the earlier document store. See [reset and retention](docs/operations.md#migrations-and-retention) before reusing a checkout with existing volumes.
+
 For the upstream OKF check also install uv and sha256sum. Use Linux with Docker Engine, Docker Compose, Rust stable 1.99 or later with Clippy and rustfmt, Node.js 22 or later, npm, Python 3.11+, OpenSSL, curl, Bash, Make and PostgreSQL client tools. Rust dependencies need a C toolchain, pkg-config and OpenSSL development headers. The first build downloads dependencies and container images. Playwright downloads a headless Chromium build for browser tests.
 
 ```sh
@@ -51,7 +53,7 @@ Use separate browser profiles or isolated contexts for concurrent identities. Al
 | `make test-races`, `make test-access` | Interrupt workers, test replay, clock precedence and identity loss |
 | `make test-inline` | Revalidate authority directly with the queue stopped and check logout after restart |
 | `make test-reconnect` | Restart Reverb four times and verify automatic recovery in five open browser sessions |
-| `make test-storage` | Check installed PostgreSQL keys, types, event identities and projection values |
+| `make test-storage` | Compare the installed schema, race retries, check order locks and rollback, then reload withdrawals and corrections |
 | `make test-api` | Test the public PKCE client, refresh revocation and actual token expiration |
 | `make verify-live` | Run both modes and the complete live suite, ending with the baseline |
 | `make stop`, `make down` | Stop host processes or stop the entire stack while preserving data |

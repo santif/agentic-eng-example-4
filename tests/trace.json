@@ -95,7 +95,7 @@
       "a_pack_beyond_the_allowance_waits_for_its_own_answer",
       "both_contexts_draw_the_same_line_at_every_gram",
       "maximum_charge_stops_at_the_greatest_whole_gram",
-      "terms_recorded_without_a_preference_ask_first"
+      "recorded_terms_require_an_explicit_preference"
     ]
   },
   "AC-006": {
@@ -222,7 +222,15 @@
       "tests/drift.py",
       "services/kernel/Cargo.toml",
       "services/messages/Cargo.toml",
-      "services/ports/Cargo.toml"
+      "services/ports/Cargo.toml",
+      "services/sales/infra/tests/transactions.rs",
+      "tests/contracts.mjs",
+      "services/support/src/columns.rs",
+      "services/sales/infra/migrations/001.sql",
+      "services/sales/infra/src/reads.rs",
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/fulfillment/infra/src/reads.rs",
+      "services/fulfillment/infra/src/storage/tests.rs"
     ],
     "links": [
       "CTX-001",
@@ -232,8 +240,8 @@
     ],
     "owner": "Shared",
     "tests": [
-      "stored_orders_feed_both_models_without_changing_the_snapshot",
-      "legacy_flags_round_trip_through_a_single_pack_state"
+      "order_columns_require_a_consistent_stage_and_total",
+      "pack_columns_round_trip_every_line_state"
     ]
   },
   "ADR-007": {
@@ -479,7 +487,7 @@
     "owner": "Sales",
     "tests": [
       "answer_returns_only_the_committed_decision",
-      "withdrawn_before_opening_is_never_a_customer_measurement"
+      "withdrawal_without_measurement_has_no_price_or_deadline"
     ]
   },
   "BR-005": {
@@ -656,7 +664,7 @@
       "a_pack_beyond_the_allowance_waits_for_its_own_answer",
       "both_contexts_draw_the_same_line_at_every_gram",
       "maximum_charge_stops_at_the_greatest_whole_gram",
-      "terms_recorded_without_a_preference_ask_first"
+      "recorded_terms_require_an_explicit_preference"
     ]
   },
   "BR-008": {
@@ -739,7 +747,8 @@
       "services/fulfillment/infra/migrations/001.sql",
       "tests/decisions/tests/operations.rs",
       "services/fulfillment/application/tests/input.rs",
-      "contracts/openapi.json"
+      "contracts/openapi.json",
+      "services/sales/infra/tests/transactions.rs"
     ],
     "test": "intent_keys_are_scoped",
     "links": [
@@ -766,10 +775,9 @@
     "owner": "Shared",
     "tests": [
       "translated_commands_preserve_an_existing_claim",
-      "replay_does_not_expose_legacy_outbox_positions",
+      "receipts_admit_only_customer_answer_outcomes",
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity",
-      "receipts_admit_only_customer_answer_outcomes"
+      "picker_commands_use_only_their_own_fields"
     ]
   },
   "C-001": {
@@ -1684,7 +1692,7 @@
       "a_pack_beyond_the_allowance_waits_for_its_own_answer",
       "both_contexts_draw_the_same_line_at_every_gram",
       "maximum_charge_stops_at_the_greatest_whole_gram",
-      "terms_recorded_without_a_preference_ask_first"
+      "recorded_terms_require_an_explicit_preference"
     ]
   },
   "FR-009": {
@@ -1828,7 +1836,13 @@
       "services/fulfillment/infra/src/lib.rs",
       "services/fulfillment/infra/migrations/001.sql",
       "services/support/src/delivery.rs",
-      "app/tests/deadlines.rs"
+      "app/tests/deadlines.rs",
+      "services/sales/infra/tests/transactions.rs",
+      "contracts/storage.json",
+      "tests/contracts.mjs",
+      "services/support/src/schema.sql",
+      "services/support/src/columns.rs",
+      "services/fulfillment/infra/src/storage/tests.rs"
     ],
     "links": [
       "ADR-002",
@@ -2243,7 +2257,7 @@
       "a_pack_beyond_the_allowance_waits_for_its_own_answer",
       "both_contexts_draw_the_same_line_at_every_gram",
       "maximum_charge_stops_at_the_greatest_whole_gram",
-      "terms_recorded_without_a_preference_ask_first"
+      "recorded_terms_require_an_explicit_preference"
     ]
   },
   "UC-006": {
@@ -2443,7 +2457,7 @@
     ],
     "owner": "Shared",
     "tests": [
-      "replay_does_not_expose_legacy_outbox_positions"
+      "receipts_admit_only_customer_answer_outcomes"
     ]
   },
   "UC-016": {
@@ -2958,7 +2972,11 @@
       "kit/check.py",
       "services/kernel/Cargo.toml",
       "services/messages/Cargo.toml",
-      "services/ports/Cargo.toml"
+      "services/ports/Cargo.toml",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/infra/migrations/001.sql",
+      "services/fulfillment/infra/src/storage.rs",
+      "services/fulfillment/infra/migrations/001.sql"
     ],
     "links": [
       "ADR-001",
@@ -2983,7 +3001,9 @@
   "AGG-001": {
     "evidence": [
       "services/sales/domain/src/workflows/catalogue.rs",
-      "services/sales/infra/src/lib.rs"
+      "services/sales/infra/src/lib.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "C-001",
@@ -2996,7 +3016,10 @@
   "AGG-002": {
     "evidence": [
       "services/sales/domain/src/workflows/basket.rs",
-      "services/sales/infra/src/lib.rs"
+      "services/sales/infra/src/lib.rs",
+      "services/sales/infra/tests/transactions.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "C-002",
@@ -3015,7 +3038,10 @@
       "services/sales/infra/src/lib.rs",
       "services/sales/domain/src/workflows/basket.rs",
       "services/sales/domain/src/workflows/answer.rs",
-      "services/sales/domain/src/workflows/preparation.rs"
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/infra/tests/transactions.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "C-004",
@@ -3040,7 +3066,10 @@
       "services/fulfillment/domain/src/workflows/mod.rs",
       "services/fulfillment/infra/src/lib.rs",
       "services/fulfillment/domain/src/workflows/reactions.rs",
-      "services/fulfillment/domain/src/workflows/packing.rs"
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/fulfillment/infra/src/storage.rs",
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/fulfillment/infra/src/storage/tests.rs"
     ],
     "links": [
       "C-008",
@@ -3070,7 +3099,8 @@
       "services/sales/domain/src/workflows/preparation.rs",
       "services/sales/domain/src/orders.rs",
       "services/sales/infra/src/storage.rs",
-      "services/sales/application/src/queries.rs"
+      "services/sales/application/src/queries.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "AGG-003",
@@ -3084,15 +3114,16 @@
     ],
     "owner": "Sales",
     "tests": [
-      "stored_orders_feed_both_models_without_changing_the_snapshot",
-      "withdrawn_before_opening_is_never_a_customer_measurement"
+      "order_columns_require_a_consistent_stage_and_total",
+      "withdrawal_without_measurement_has_no_price_or_deadline"
     ]
   },
   "SM-002": {
     "evidence": [
       "services/sales/domain/src/orders.rs",
       "services/sales/domain/src/workflows/preparation.rs",
-      "services/sales/infra/src/storage.rs"
+      "services/sales/infra/src/storage.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "AGG-003",
@@ -3102,7 +3133,7 @@
     ],
     "owner": "Sales",
     "tests": [
-      "stored_orders_feed_both_models_without_changing_the_snapshot"
+      "order_columns_require_a_consistent_stage_and_total"
     ]
   },
   "SM-003": {
@@ -3112,7 +3143,9 @@
       "services/fulfillment/domain/src/workflows/reactions.rs",
       "services/fulfillment/domain/src/workflows/mod.rs",
       "services/fulfillment/infra/src/storage.rs",
-      "tests/decisions/tests/assignment.rs"
+      "tests/decisions/tests/assignment.rs",
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/fulfillment/infra/src/storage/tests.rs"
     ],
     "links": [
       "AGG-004",
@@ -3125,7 +3158,7 @@
     ],
     "owner": "Fulfillment",
     "tests": [
-      "legacy_flags_round_trip_through_a_single_pack_state",
+      "pack_columns_round_trip_every_line_state",
       "existing_line_state_takes_precedence_over_quantity_bounds"
     ]
   },
@@ -3133,7 +3166,9 @@
     "evidence": [
       "services/fulfillment/domain/src/workflows/mod.rs",
       "services/fulfillment/domain/src/workflows/reactions.rs",
-      "services/fulfillment/infra/src/storage.rs"
+      "services/fulfillment/infra/src/storage.rs",
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/fulfillment/infra/src/storage/tests.rs"
     ],
     "links": [
       "AGG-004",
@@ -3146,7 +3181,7 @@
     ],
     "owner": "Fulfillment",
     "tests": [
-      "legacy_flags_round_trip_through_a_single_pack_state"
+      "pack_columns_round_trip_every_line_state"
     ]
   },
   "VO-001": {
@@ -3405,7 +3440,8 @@
       "services/sales/application/src/integration.rs",
       "services/sales/infra/src/lib.rs",
       "tests/decisions/tests/consent.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/sales/infra/src/storage.rs"
     ],
     "links": [
       "CMD-004",
@@ -3458,7 +3494,8 @@
       "tests/decisions/tests/operations.rs",
       "services/ports/src/lib.rs",
       "services/support/src/lib.rs",
-      "contracts/openapi.json"
+      "contracts/openapi.json",
+      "services/sales/infra/src/storage.rs"
     ],
     "links": [
       "CMD-005",
@@ -3499,7 +3536,8 @@
       "services/sales/application/src/integration.rs",
       "services/sales/infra/src/lib.rs",
       "tests/decisions/tests/consent.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/sales/infra/src/storage.rs"
     ],
     "links": [
       "CMD-006",
@@ -3570,7 +3608,7 @@
     ],
     "owner": "Sales",
     "tests": [
-      "withdrawn_before_opening_is_never_a_customer_measurement",
+      "withdrawal_without_measurement_has_no_price_or_deadline",
       "withdrawals_require_a_weighed_line_and_positive_version",
       "withdrawal_before_opening_survives_redelivery"
     ]
@@ -3602,7 +3640,7 @@
       "services/sales/domain/src/workflows/preparation.rs#withdraw_proposal"
     ],
     "tests": [
-      "withdrawn_before_opening_is_never_a_customer_measurement",
+      "withdrawal_without_measurement_has_no_price_or_deadline",
       "withdrawals_require_a_weighed_line_and_positive_version",
       "withdrawal_before_opening_survives_redelivery"
     ]
@@ -3709,7 +3747,8 @@
       "tests/recovery.mjs",
       "tests/decisions/tests/operations.rs",
       "services/ports/src/lib.rs",
-      "services/messages/src/v1.rs"
+      "services/messages/src/v1.rs",
+      "services/fulfillment/infra/src/storage.rs"
     ],
     "links": [
       "CMD-011",
@@ -3746,7 +3785,7 @@
     "owner": "Fulfillment",
     "tests": [
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity",
+      "picker_commands_use_only_their_own_fields",
       "reject_blank_targets_before_dispatch"
     ]
   },
@@ -3785,7 +3824,7 @@
     "owner": "Fulfillment",
     "tests": [
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity"
+      "picker_commands_use_only_their_own_fields"
     ]
   },
   "WF-013": {
@@ -3823,7 +3862,7 @@
     "owner": "Fulfillment",
     "tests": [
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity"
+      "picker_commands_use_only_their_own_fields"
     ]
   },
   "WF-014": {
@@ -3861,7 +3900,7 @@
     "owner": "Fulfillment",
     "tests": [
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity"
+      "picker_commands_use_only_their_own_fields"
     ]
   },
   "WF-015": {
@@ -3871,7 +3910,8 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/fulfillment/infra/src/storage.rs"
     ],
     "links": [
       "CMD-015",
@@ -3908,7 +3948,7 @@
     "owner": "Fulfillment",
     "tests": [
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity"
+      "picker_commands_use_only_their_own_fields"
     ]
   },
   "WF-016": {
@@ -3952,7 +3992,7 @@
     "owner": "Fulfillment",
     "tests": [
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity",
+      "picker_commands_use_only_their_own_fields",
       "reject_blank_targets_before_dispatch"
     ]
   },
@@ -3993,7 +4033,7 @@
     "owner": "Fulfillment",
     "tests": [
       "reject_ambiguous_picker_intent",
-      "picker_payloads_keep_the_original_command_identity"
+      "picker_commands_use_only_their_own_fields"
     ]
   },
   "WF-018": {
@@ -4074,7 +4114,9 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/fulfillment/infra/src/storage.rs",
+      "services/fulfillment/infra/src/storage/tests.rs"
     ],
     "links": [
       "CMD-020",
@@ -4131,7 +4173,8 @@
       "services/sales/infra/src/reads.rs",
       "app/src/web.rs",
       "tests/journey.mjs",
-      "tests/decisions/tests/operations.rs"
+      "tests/decisions/tests/operations.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "UC-015",
@@ -4154,7 +4197,8 @@
       "services/sales/application/src/queries.rs",
       "services/sales/infra/src/reads.rs",
       "app/src/web.rs",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "UC-006",
@@ -4175,7 +4219,8 @@
       "services/sales/domain/src/workflows/answer.rs",
       "services/sales/domain/src/orders.rs",
       "services/sales/infra/src/storage.rs",
-      "tests/decisions/tests/operations.rs"
+      "tests/decisions/tests/operations.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "UC-004",
@@ -4192,9 +4237,9 @@
       "services/sales/infra/src/reads.rs#list_my_orders"
     ],
     "tests": [
-      "stored_orders_feed_both_models_without_changing_the_snapshot",
+      "order_columns_require_a_consistent_stage_and_total",
       "customer_orders_and_shop_use_the_same_latest_visible_measurement",
-      "withdrawn_before_opening_is_never_a_customer_measurement"
+      "withdrawal_without_measurement_has_no_price_or_deadline"
     ]
   },
   "QRY-004": {
@@ -4202,7 +4247,8 @@
       "services/sales/application/src/queries.rs",
       "services/sales/infra/src/reads.rs",
       "app/src/jobs.rs",
-      "tests/workflow.mjs"
+      "tests/workflow.mjs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "R-006",
@@ -4221,7 +4267,8 @@
       "services/sales/infra/src/reads.rs",
       "app/src/jobs.rs",
       "tests/workflow.mjs",
-      "services/sales/domain/src/workflows/answer.rs"
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/infra/migrations/001.sql"
     ],
     "links": [
       "R-007",
@@ -4239,7 +4286,8 @@
       "services/fulfillment/infra/src/reads.rs",
       "app/src/web.rs",
       "tests/journey.mjs",
-      "services/fulfillment/infra/src/storage.rs"
+      "services/fulfillment/infra/src/storage.rs",
+      "services/fulfillment/infra/migrations/001.sql"
     ],
     "links": [
       "UC-002",
@@ -4252,7 +4300,7 @@
       "services/fulfillment/infra/src/reads.rs#list_preparations"
     ],
     "tests": [
-      "legacy_flags_round_trip_through_a_single_pack_state"
+      "pack_columns_round_trip_every_line_state"
     ]
   }
 }

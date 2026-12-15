@@ -4,7 +4,7 @@ title: "Context-owned persistence"
 description: "Local recovery needs transactionally consistent decisions, projections and event history."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T01:07:34Z" }
 x-spec-id: "ADR-006"
 x-spec-owner: "Shared"
 ---
@@ -16,15 +16,19 @@ Local recovery needs transactionally consistent decisions, projections and event
 
 ## Decision
 
-Use isolated schemas, credentials and migrations. Persist a JSONB state document per context and relational prices, measurements, due candidates and receipts. Serialize writers with a database lock.
+Each context owns a PostgreSQL schema, role, migration and SQLx adapter. Map aggregate state to typed columns, including frozen terms, exact decimal quantities and amounts, measurement versions and lifecycle states. Use relational primary keys, local foreign keys and constraints. Separate reads compose a consistent snapshot with access predicates in SQL.
+
+Lock the affected root before taking decision time. Checkout locks the customer's basket and reads all affected offers under shared locks in product order. Persist the new order, basket change, command receipt and outgoing events together. Reactions commit the inbox key with their effects. Serialize concurrent requests for the same command key, including the first request. Store a SHA-256 digest of the normalized input and individual receipt fields.
+
+Keep JSONB only for event envelopes on the outbox and failed delivery records. These retain the message needed for publication or replay. Unreadable deliveries retain their original bytes. The business tables are the authority for queries and decisions.
 
 ## Alternative considered
 
-An ORM would introduce framework types into the service boundary. Per-aggregate repositories would reduce contention at the cost of additional consistency protocols.
+A context-wide document put unrelated writes behind the same lock and forced clients to reconstruct database constraints. An ORM would introduce framework types into the service boundary.
 
 ## Consequences and review trigger
 
-The single row constrains throughput and document growth. Move to versioned aggregate rows before scaling history. Never grant cross-schema reads.
+Independent roots can make progress concurrently. A per-context publication counter briefly serializes the final outbox inserts in commit order. Measure contention there and the size of order histories before increasing traffic. Never grant cross-schema reads. This development example installs a clean schema and has no data conversion path.
 
 ## Related concepts
 

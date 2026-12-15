@@ -3,7 +3,7 @@ use super::*;
 
 #[derive(Clone, Copy)]
 pub struct Delivery<'a>(&'a PgPool);
-impl<T> Store<T> {
+impl Store {
     pub fn delivery(&self) -> Delivery<'_> {
         Delivery(&self.pool)
     }
@@ -16,16 +16,19 @@ impl Delivery<'_> {
         confirm(self.0, lease, id).await
     }
     pub async fn inspect(&self) -> Result<Value> {
-        Ok(sqlx::query_scalar(
-            "SELECT jsonb_build_object('pending',count(*),
-           'oldest_seconds', extract(epoch FROM clock_timestamp()-min(created_at)),
-           'abandoned', count(*) FILTER (WHERE until_at<clock_timestamp()),
-           'failures', (SELECT count(*) FROM failures),
-           'rejected', (SELECT count(*) FROM rejected_deliveries))
-           FROM outbox WHERE published_at IS NULL",
+        let (pending, oldest, abandoned, failures, rejected): (i64, Option<f64>, i64, i64, i64) =
+            sqlx::query_as(
+                "SELECT count(*), extract(epoch FROM clock_timestamp()-min(created_at))::float8,
+             count(*) FILTER (WHERE until_at<clock_timestamp()),
+             (SELECT count(*) FROM failures), (SELECT count(*) FROM rejected_deliveries)
+             FROM outbox WHERE published_at IS NULL",
+            )
+            .fetch_one(self.0)
+            .await?;
+        Ok(
+            json!({"pending":pending,"oldest_seconds":oldest,"abandoned":abandoned,
+             "failures":failures,"rejected":rejected}),
         )
-        .fetch_one(self.0)
-        .await?)
     }
     pub async fn reject(
         &self,

@@ -66,6 +66,7 @@ test-evolution: dependencies
 	node tests/evolution.mjs
 test-storage: dependencies
 	node tests/storage.mjs
+	source infra/env.sh test && cargo test --locked -p sales-infra -p fulfillment-infra -- --ignored
 test-reconnect: dependencies
 	node tests/reconnect.mjs
 test-inline: dependencies

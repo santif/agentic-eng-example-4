@@ -134,6 +134,7 @@ try {
   await shop.locator("#basket-grapes").waitFor();
   const editor = mira.locator("#product-grapes");
   const original = await editor.locator("[name=price]").inputValue();
+  assert.match(original, /^\d+\.\d{2}$/);
   const next = original === "4.50" ? "4.80" : "4.50";
   await editor.locator("[name=price]").fill(next);
   const edit = await submit(mira, editor.locator("button"));

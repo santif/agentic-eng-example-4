@@ -89,29 +89,6 @@ pub enum Input<'a> {
     Clock,
 }
 
-pub struct Transition {
-    pub events: Decision<Vec<Event>>,
-    pub outcome: Option<messages::Outcome>,
-}
-impl Transition {
-    pub fn new(events: Decision<Vec<Event>>) -> Self {
-        Self {
-            events,
-            outcome: None,
-        }
-    }
-}
-
-#[test]
-fn replay_does_not_expose_legacy_outbox_positions() {
-    let old = serde_json::json!({"id":Uuid::nil(),"at":17,"revision":42});
-    let receipt: Receipt = serde_json::from_value(old).unwrap();
-    assert_eq!(
-        serde_json::to_value(receipt).unwrap(),
-        serde_json::json!({"id":Uuid::nil(),"at":17})
-    );
-}
-
 #[test]
 fn receipts_admit_only_customer_answer_outcomes() {
     for name in ["Approved", "Declined", "Expired", "Withdrawn"] {

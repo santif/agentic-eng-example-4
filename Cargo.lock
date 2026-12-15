@@ -1436,11 +1436,9 @@ dependencies = [
  "fulfillment",
  "fulfillment-domain",
  "messages",
- "ports",
- "serde",
- "serde_json",
  "sqlx",
  "support",
+ "tokio",
 ]
 
 [[package]]
@@ -4339,10 +4337,9 @@ dependencies = [
  "ports",
  "sales",
  "sales-domain",
- "serde",
- "serde_json",
  "sqlx",
  "support",
+ "tokio",
 ]
 
 [[package]]
@@ -5068,10 +5065,8 @@ name = "support"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "bigdecimal",
  "messages",
  "ports",
- "serde",
  "serde_json",
  "sqlx",
  "uuid",

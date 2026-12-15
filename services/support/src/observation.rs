@@ -20,11 +20,6 @@ impl Observations {
         )
         .execute(&self.0)
         .await?;
-        // Backfill existing observer records on upgrade. They may predate the durable ledger.
-        sqlx::query("INSERT INTO observed_openings(token)
-            SELECT concat('proposal.', input::jsonb->>'order', '.', input::jsonb->>'line', '.', input::jsonb->>'version')
-            FROM workflow_runs WHERE workflow LIKE '%ObserveWeightProposal' ON CONFLICT DO NOTHING")
-            .execute(&self.0).await?;
         Ok(())
     }
     pub async fn start_once<F, Fut>(&self, key: &str, create: F) -> Result<()>

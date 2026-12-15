@@ -72,7 +72,7 @@ For a sense of ongoing ownership, the application carries about 475 lines of ide
 
 ## Remaining costs and limits
 
-- A single JSONB state row serializes writes inside each context. Historical orders grow with it. Use per-aggregate storage and pagination for a larger workload.
+- Writes lock one business root and the offers needed at checkout. A short per-context publication lock orders outgoing revisions. Measure its contention and paginate customer histories before increasing traffic.
 - The web and worker roles each hold both business credentials. Schema grants prevent accidental cross-schema queries through one connection. They do not isolate a compromised process holding both credentials.
 - Per-session live authorization costs Redis and HTTP calls. Budget for connections, rate limits and multi-node routing before scaling the local Reverb design.
 - Identity reconciliation and scheduled expiry both need the scheduler. If it is absent, unconfirmed sessions lose access within the freshness window and unattended expiry waits for catch-up. A late response cannot extend consent. Use supervised processes and independent liveness alarms for a deployed service.

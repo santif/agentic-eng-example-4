@@ -82,9 +82,15 @@ const eventCount = (name, id) =>
     ),
   );
 function task(id) {
-  return JSON.parse(
-    db("fulfillment", `select document->'tasks'->'${id}' from state`) || "null",
+  const result = db(
+    "fulfillment",
+    `SELECT p.version, p.phase, l.pack_state, coalesce(l.reason,'')
+    FROM preparations p LEFT JOIN preparation_lines l
+      ON l.order_id=p.order_id AND l.product='grapes' WHERE p.order_id='${id}'`,
   );
+  if (!result) return null;
+  const [version, phase, pack, reason] = result.split("|");
+  return { version: Number(version), done: phase === "done", pack, reason };
 }
 const observed = (id) =>
   db(
@@ -140,7 +146,7 @@ async function shortage() {
   );
   db(
     "fulfillment",
-    `update state set document=jsonb_set(document,'{tasks,${id},touched}','0')`,
+    `update preparations set touched_at=0 where order_id='${id}'`,
   );
   await a.reload();
   const takeover = a.locator(selector);
@@ -319,7 +325,7 @@ const asserts = async () => {
   );
   if (pilot) await waitFor(() => observed(id) === "waiting", "durable wait");
   await doWork("withdraw", { line: "grapes" });
-  await waitFor(() => !task(id).items.grapes.frozen, "withdrawal");
+  await waitFor(() => task(id).pack === "available", "withdrawal");
   if (pilot)
     await waitFor(() => observed(id) === "completed", "withdrawal wake");
   await doWork("measure", { ...pack, quantity: 820 });
@@ -334,7 +340,7 @@ const asserts = async () => {
   // Accelerate only this fixture's clock boundary, keeping the two stored representations consistent.
   db(
     "sales",
-    `begin; update state set document=jsonb_set(document,'{orders,${id},proposals,grapes:2,deadline}',to_jsonb(1::bigint));update pending set deadline=1 where order_id='${id}' and version=2;commit;`,
+    `update proposals set deadline=1 where order_id='${id}' and product='grapes' and version=2`,
   );
   if (pilot) {
     // Advance the technical wake separately, then submit the signal before the worker restarts.
@@ -352,10 +358,7 @@ const asserts = async () => {
     approve: true,
   });
   assert.equal(late.outcome, "Expired");
-  await waitFor(
-    () => task(id).items.grapes.packed?.reason === "Expired",
-    "late approval refused",
-  );
+  await waitFor(() => task(id).reason === "Expired", "late approval refused");
   execFileSync("infra/run", ["sales:expire-proposals"]);
   assert.equal(eventCount("WeightProposalResolved", id), 2);
   await doWork("submit");
@@ -467,7 +470,7 @@ const asserts = async () => {
   const start = Date.now();
   db(
     "sales",
-    `begin; update state set document=jsonb_set(document,'{orders,${silent},proposals,grapes:1,deadline}',to_jsonb(1::bigint));update pending set deadline=1 where order_id='${silent}' and version=1;commit;`,
+    `update proposals set deadline=1 where order_id='${silent}' and product='grapes' and version=1`,
   );
   assert.match(inspect(), /^oldest_overdue_ms=[1-9]/m);
   const recoveryStart = Date.now();
@@ -479,7 +482,7 @@ const asserts = async () => {
   ];
   const launched = Promise.allSettled(runners);
   await waitFor(
-    () => task(silent).items.grapes.packed?.reason === "Expired",
+    () => task(silent).reason === "Expired",
     "unattended scheduled expiry",
   );
   metrics.scheduledMs = Date.now() - start;

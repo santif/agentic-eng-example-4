@@ -1,5 +1,7 @@
 # Rules
 
+**What determines the outcome?** State the conditions, units and result. When several checks can fail, say which takes precedence. For a threshold, say whether equality qualifies and show the nearest valid examples on either side.
+
 - [BR-001 · Agreed terms](br-001-agreed-terms.md) - Compare the entire displayed offer at placement.
 - [BR-002 · Exclusive assignment](br-002-exclusive-assignment.md) - The current version and assignee authorize a picker action.
 - [BR-003 · Pack suitability](br-003-pack-suitability.md) - Only a suitable pack or an explained omission can settle a line.

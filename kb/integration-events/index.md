@@ -1,5 +1,7 @@
 # Integration Events
 
+**What can another area rely on receiving?** Identify the publisher, version and meaning of the message. Explain delivery, compatibility and duplicate handling. Keep the exact field definitions in the contract and the receiving action in reactions.
+
 - [IE-001 · OfferChanged v1](ie-001-offerchanged-v1.md) - Versioned OfferChanged payload for subscribers.
 - [IE-002 · BasketChanged v1](ie-002-basketchanged-v1.md) - Versioned BasketChanged payload for subscribers.
 - [IE-003 · OrderPlaced v1](ie-003-orderplaced-v1.md) - Versioned OrderPlaced payload for subscribers.

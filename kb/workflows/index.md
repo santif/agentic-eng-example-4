@@ -1,5 +1,7 @@
 # Workflows
 
+**How does the owner carry out the process from request to result?** Follow the steps in order, including the decisions, possible refusals, state changes and facts produced. Show where this part ends and what continues elsewhere.
+
 - [WF-001 · Edit Offer](wf-001-edit-offer.md) - Check the name and price.
 - [WF-002 · Set Basket Quantity](wf-002-set-basket-quantity.md) - Reject stale versions.
 - [WF-003 · Refresh Terms](wf-003-refresh-terms.md) - Require the same version, available offers and unchanged units.

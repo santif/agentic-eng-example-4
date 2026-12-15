@@ -1,5 +1,7 @@
 # Reactions
 
+**What should happen in response?** State the trigger, the area that responds and the effect it owns. Explain when a repeated, late or unexpected trigger changes nothing. Link to the operation that performs the work.
+
 - [R-001 · Admit a preparation](r-001-admit-a-preparation.md) - Triggered by OrderPlaced.
 - [R-002 · Open or withdraw a proposal](r-002-open-or-withdraw-a-proposal.md) - Triggered by ExcessWeightMeasured or WithdrawalRequested.
 - [R-003 · Apply a decision](r-003-apply-a-decision.md) - Triggered by WeightProposalResolved.

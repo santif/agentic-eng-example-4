@@ -1,5 +1,7 @@
 # Decisions
 
+**Why was this approach chosen?** Describe the problem, the selected approach and the alternatives actually considered. Explain the consequences and what would justify revisiting the decision. Keep unresolved suggestions separate from decisions.
+
 - [ADR-001 · One public application](adr-001-one-public-application.md) - Three roles share identity and terminology. The customer API must agree with web checkout.
 - [ADR-002 · Transactional integration](adr-002-transactional-integration.md) - A successful checkout must survive worker, network and broker failure.
 - [ADR-003 · Delegated identity](adr-003-delegated-identity.md) - Customers and staff need one login, optional multiple roles and independent client credentials.

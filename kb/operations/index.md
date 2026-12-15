@@ -1,5 +1,7 @@
 # Operations
 
+**How does someone accomplish one task?** Walk through the actor’s starting point, the information they provide, the successful result and possible refusals. Explain what is preserved after a refusal. Leave internal processing to workflows.
+
 - [UC-001 · Place order](uc-001-place-order.md) - Customer · Place order.
 - [UC-002 · Claim preparation](uc-002-claim-preparation.md) - Picker · Claim preparation.
 - [UC-003 · Answer proposal](uc-003-answer-proposal.md) - Customer · Answer proposal.

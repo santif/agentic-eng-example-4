@@ -1,5 +1,7 @@
 # Commands
 
+**Who may request this change?** Name the intent, who can initiate it and what information identifies the target. State the authority, version or retry conditions that apply. Leave the decision itself to the workflow.
+
 - [CMD-001 · EditOffer](cmd-001-editoffer.md) - Merchant supplies an offer reference, version, name, unit, price and visibility.
 - [CMD-002 · SetBasketQuantity](cmd-002-setbasketquantity.md) - Customer selects a product, expected basket version and whole quantity.
 - [CMD-003 · RefreshTerms](cmd-003-refreshterms.md) - Customer supplies the current basket version.

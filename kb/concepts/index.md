@@ -1,5 +1,7 @@
 # Concepts
 
+**What does this term mean here?** Define one term using the words of the people who use it. Use a familiar situation to distinguish it from a nearby term when needed. Link to the rules and operations that use it.
+
 - [C-001 · Offer](c-001-offer.md) - A product currently offered by the store under explicit terms.
 - [C-002 · Basket](c-002-basket.md) - A single editable selection owned by one customer.
 - [C-003 · Agreed terms](c-003-agreed-terms.md) - The price basis copied into a placed order.

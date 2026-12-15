@@ -1,16 +1,19 @@
 ---
 name: flow
-description: "Route a change from an intent to the smallest governed slice."
+description: "Choose a path for a question, documentation edit, behavior audit, assisted human review, approved change or defect. Find the smallest relevant set of evidence."
 ---
 
 # Flow
 
-Read the local project manifest. Generate the trace index. Retrieve the affected identifiers, owners, contracts, rules, scenarios and tests. State affected files and unresolved choices. Use the knowledge track for changes to meaning, implementation for verified defects and independent acceptance for observed behavior. Obtain explicit owner agreement for a new product decision. Keep version control and publication subject to the user's directions.
+Read the host instructions, project manifest and knowledge index. Identify the user's goal, the version in scope and the person or area responsible. Use the host trace and impact commands by ID or evidence path when available. Follow direct neighbors first. A missing link can hide a caller or a whole capability. Check relevant entry points independently.
 
-Run the host trace command and query the index by ID or changed path. Read direct neighbors first. Record affected owners, conflicting expectations, decision points and proposed evidence. Ask the owner only about unresolved meaning or authority.
+Choose the path that matches the requested outcome. Load sibling skills from this kit as needed.
 
-- Use knowledge and contracts for approved changes of meaning.
-- Use implementation for a reproducible failure of an agreed example.
-- Use evidence for structural drift or deterministic checks. Use acceptance separately for observable behavior.
+- **Find an answer.** Use the directory question to find the primary definition. Follow the rule, operation, workflow or query to the relevant evidence. Explain the answer in the reader's language with a concrete case, sources and any uncertainty.
+- **Describe the system as it runs.** Use [knowledge-audit](../knowledge-audit/SKILL.md) to compare actual behavior and definitions both ways, then [knowledge](../knowledge/SKILL.md) to write authorized corrections. Preserve the product, implementation and evidence.
+- **Write or reorganize knowledge.** Use [knowledge](../knowledge/SKILL.md) for the document type, reader and meaning. Check the result with [knowledge-audit](../knowledge-audit/SKILL.md).
+- **Help a person review.** Use [knowledge-review](../knowledge-review/SKILL.md) for a guided discussion of exact revisions, including corrections and partial decisions.
+- **Change behavior.** Confirm unresolved product or architecture choices with the owner. Use knowledge and [contracts](../contracts/SKILL.md) for agreed changes. For a defect, reproduce a failing agreed example first. Use [implementation](../implementation/SKILL.md) for the fix and adapters.
+- **Establish evidence.** Use [evidence](../evidence/SKILL.md) for structural checks and reproducible results. Use [acceptance](../acceptance/SKILL.md) for independent observation on an authorized disposable system. Keep editorial judgment and human approval separate.
 
-At handoff state the starting scope, elapsed time, files changed, failed checks, interventions, reruns and unresolved human decisions. Keep the smallest useful change and preserve unrelated work.
+For changes, report scope, duration, affected files, evidence, failed checks and reruns, interventions and decisions still open. Preserve unrelated work. Respect the user's authorization for publication and version control.

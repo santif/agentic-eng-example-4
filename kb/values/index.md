@@ -1,5 +1,7 @@
 # Values
 
+**What counts as a valid value?** Explain the meaning, units, valid range and equality rules. Where representation matters, show which inputs are equivalent and which are rejected.
+
 - [VO-001 · Money](vo-001-money.md) - A unit price must be positive, at most 1,000,000 USD and exactly representable at two fractional digits.
 - [VO-002 · Weight](vo-002-weight.md) - A measured weight is a positive whole number of grams, up to 1,000,000.
 - [VO-003 · Piece count](vo-003-piece-count.md) - A count is a positive whole number up to 1,000,000.

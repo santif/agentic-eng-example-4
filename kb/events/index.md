@@ -1,5 +1,7 @@
 # Events
 
+**What happened within this area of the business?** Describe a completed fact in the past tense. State who established it, when it becomes true and what it means. Link to its published form when one exists.
+
 - [EV-001 · OfferChanged](ev-001-offerchanged.md) - A product was created or its terms or publication changed.
 - [EV-002 · BasketChanged](ev-002-basketchanged.md) - A customer set a quantity or refreshed terms.
 - [EV-003 · OrderPlaced](ev-003-orderplaced.md) - Sales accepted a versioned basket and fixed its terms.

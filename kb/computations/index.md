@@ -1,5 +1,7 @@
 # Computations
 
+**How can someone reproduce this result?** Connect exact inputs and expected outputs to the rule, executable calculation and independent check. Say what the evidence establishes and where its scope ends.
+
 - [AC-001 · Consent deadline](ac-001-consent-deadline.md) - Milliseconds from opening until an approval.
 - [AC-002 · Takeover eligibility](ac-002-takeover-eligibility.md) - Unpaused idle milliseconds on an assigned open task.
 - [AC-003 · Pack decision](ac-003-pack-decision.md) - Whole grams offered against 750 g without advance permission.

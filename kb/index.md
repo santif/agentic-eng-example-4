@@ -8,6 +8,8 @@ description: "A local produce market for pickup orders."
 
 One store in USD. A customer selects products and a picker reports the actual pack. Sales owns the decision to charge for extra weight. The journey ends with a confirmed commercial result. Payments, delivery, substitutions, inventory reservations, a notification inbox and physical handover are outside this example.
 
+Choose the section that answers your question. Each directory opens with a short guide to what belongs there. Define each fact once and link to it wherever it matters.
+
 # Explore the market
 
 - [Contexts](contexts/index.md) - Business ownership and interfaces.

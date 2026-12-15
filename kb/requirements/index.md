@@ -1,5 +1,7 @@
 # Requirements
 
+**What must a person be able to accomplish?** Identify the actor, the goal and the observable result. Give acceptance conditions a reader can check, including what the person sees when an important condition fails.
+
 - [FR-001 · Manage catalogue](fr-001-manage-catalogue.md) - A merchandiser controls publication and commercial terms.
 - [FR-002 · Place a pickup order](fr-002-place-a-pickup-order.md) - A customer converts a reviewed basket into a commercial order.
 - [FR-003 · Assign preparation](fr-003-assign-preparation.md) - One authorized picker at a time can edit an order.

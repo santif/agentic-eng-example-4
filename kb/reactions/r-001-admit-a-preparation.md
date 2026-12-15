@@ -1,10 +1,10 @@
 ---
 type: Reaction
 title: "Admit a preparation"
-description: "Triggered by OrderPlaced."
+description: "Fulfillment opens one unassigned preparation for each placed order."
 tags: [fulfillment, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:11:18Z" }
 x-spec-id: "R-001"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,15 +12,17 @@ x-spec-owner: "Fulfillment"
 
 ## Trigger
 
-Published integration event IE-003 · OrderPlaced v1.
+The Fulfillment subscription receives [OrderPlaced v1](../integration-events/ie-003-orderplaced-v1.md) on `shop.sales`.
 
 ## Effect
 
-Create an unassigned preparation with the frozen commercial lines. Emit AssignmentChanged after the state exists.
+If the order has no preparation yet, Fulfillment [starts one](../workflows/wf-011-start-preparation.md) with the order's lines and their agreed terms, including the advance permission on each kg line. The new preparation has no picker, every line is available, and its version and revision are 0. Its time in the queue starts when Fulfillment handles the message, not when the order was placed. In the same transaction Fulfillment records [AssignmentChanged](../events/ev-004-assignmentchanged.md), so pickers see the new work in the queue.
 
-## Delays and duplicates
+## Repeated, late and invalid messages
 
-One order ID creates at most one preparation. An existing assignment and its progress survive redelivery.
+- A redelivery of the same event is recorded once and applied once.
+- Any further OrderPlaced for an order that already has a preparation changes nothing and records no fact. A claim, packed lines and outstanding decisions survive.
+- A malformed placement never creates a preparation. A message without `advance` on a line is set aside at once. Other invalid content, such as `advance` on a piece line, is tried up to five times and then parked for `delivery:retry`.
 
 ## Related concepts
 
@@ -36,3 +38,4 @@ One order ID creates at most one preparation. An existing assignment and its pro
 - [IE-004 · AssignmentChanged v1](../integration-events/ie-004-assignmentchanged-v1.md)
 - [CMD-011 · StartPreparation](../commands/cmd-011-startpreparation.md)
 - [WF-011 · Start Preparation](../workflows/wf-011-start-preparation.md)
+- [R-010 · Deliver a published fact](r-010-deliver-a-published-fact.md)

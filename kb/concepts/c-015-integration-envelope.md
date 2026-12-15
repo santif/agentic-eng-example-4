@@ -1,18 +1,18 @@
 ---
 type: Domain Concept
 title: "Integration envelope"
-description: "A versioned fact that can arrive more than once."
+description: "The information that travels with a published fact so a recipient can identify and interpret it."
 tags: [shared, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T01:50:48Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 x-spec-id: "C-015"
 x-spec-owner: "Shared"
 ---
 # C-015 · Integration envelope
 
-The envelope accepts one contract identifier, 1. Reject an unknown identifier before handling the payload. The identifier describes the message format. A measurement version identifies a particular pack, and the source revision orders live updates.
+The envelope identifies the message format, publisher, publication, source revision and time of the change. The supported contract is version 1. A different format or a source that does not own the event fails validation. Correlation connects a chain of work to its origin. For work triggered by another event, the cause identifies that preceding publication.
 
-A stable event ID identifies a publication. Source and revision identify the committed change. Correlation follows the original operation and cause points to the preceding event. Multiple facts may share one revision. Deduplicate by event ID per consumer.
+Several facts can share a source revision. A redelivery retains its own event ID. Each business consumer uses that ID to recognize work already committed. A measurement version identifies a particular pack. A live update uses a separate sequence scoped to the login and source.
 
 ## Related concepts
 
@@ -49,3 +49,4 @@ A stable event ID identifies a publication. Source and revision identify the com
 - [IE-012 · PickingCorrectionRequested v1](../integration-events/ie-012-pickingcorrectionrequested-v1.md)
 - [IE-013 · OrderReadyForPickup v1](../integration-events/ie-013-orderreadyforpickup-v1.md)
 - [IE-014 · OrderUnfulfilled v1](../integration-events/ie-014-orderunfulfilled-v1.md)
+- [R-010 · Deliver a published fact](../reactions/r-010-deliver-a-published-fact.md)

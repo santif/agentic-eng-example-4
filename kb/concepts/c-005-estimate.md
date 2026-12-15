@@ -1,16 +1,18 @@
 ---
 type: Domain Concept
 title: "Estimate"
-description: "A provisional sum while lines can still change."
+description: "The amount the customer currently expects to pay while the order can still change."
 tags: [sales, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:57:01Z" }
 x-spec-id: "C-005"
 x-spec-owner: "Sales"
 ---
 # C-005 · Estimate
 
-Use recorded quantities for settled lines and requested quantities for the remainder. Show the effect of this pack against the same other lines for both approve and omit. A later shortage on another line can still change either projection.
+The estimate starts with the quantities requested. For an item still awaiting packing, accepting a heavier pack immediately counts its approved weight. Declining it or letting the proposal expire counts zero. A withdrawn request leaves the requested quantity in the estimate. Once the picker reports a pack or an omission, that result takes precedence.
+
+When the customer considers a pack, both possible totals use the same estimate for all other items. A later shortage can change either total.
 
 ## Related concepts
 

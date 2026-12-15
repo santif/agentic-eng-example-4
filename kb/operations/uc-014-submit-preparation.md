@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Submit preparation"
-description: "Picker · Submit preparation."
+description: "Send a complete preparation to Sales for confirmation."
 tags: [fulfillment, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:14:41Z" }
 x-spec-id: "UC-014"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Actor and inputs
 
-Picker. Assigned preparation, latest version and a settled result for every line.
+The assigned picker checks the current preparation. Every product must be packed or omitted.
 
 ## Successful path
 
-Advance the submission revision and send a complete snapshot. Lock edits until Sales accepts or flags a line. A corrected revision preserves past attempts.
+Choose Finish picking. The store sends the full result and locks the work while Sales checks it. A correction reopens the flagged item. Correct it and submit the whole preparation again. Confirmation removes the work from the queue.
 
 ## Refusal and ordering
 
-Refuse unfinished when any line remains open. Refuse stale_task after submission. An outdated response cannot close the task.
+An unanswered proposal or an approved weight still awaiting recording leaves the preparation unfinished. A new submission from an old view is refused. Retrying a previously accepted request with its original key returns its acknowledgment. A reply to an earlier submission cannot close a newer one.
 
 ## Related concepts
 
@@ -29,3 +29,4 @@ Refuse unfinished when any line remains open. Refuse stale_task after submission
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
 - [CMD-018 · SubmitPreparation](../commands/cmd-018-submitpreparation.md)
 - [WF-018 · Submit Preparation](../workflows/wf-018-submit-preparation.md)
+- [BR-009 · Idempotent intent](../rules/br-009-idempotent-intent.md)

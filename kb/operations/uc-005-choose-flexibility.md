@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Choose flexibility"
-description: "Customer · Choose flexibility."
+description: "Allow a limited increase on weighed products for one purchase."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-005"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Actor and inputs
 
-Customer. A reviewed basket containing one or more weighed products.
+The customer reviews a basket containing at least one product sold by weight.
 
 ## Successful path
 
-Offer a single optional choice at checkout. Apply the cap separately to each weighed line. Show the maximum rounded amount for each. Never apply permission to later orders.
+Review the maximum amount beside each weighed item. Select the optional 5% allowance at checkout and place the order. One choice applies to each weighed item separately. The next purchase starts with the option off.
 
 ## Refusal and ordering
 
-Missing means ask first. Above the exact cap ask for a new decision. A choice cannot change already agreed lines.
+Leaving the choice off means any increase requires a proposal. Even with consent, a heavier pack beyond that item's limit requires a decision. The choice cannot increase a piece count or amend an order already placed.
 
 ## Related concepts
 

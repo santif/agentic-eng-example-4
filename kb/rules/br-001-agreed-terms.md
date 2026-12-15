@@ -1,20 +1,22 @@
 ---
 type: Business Rule
 title: "Agreed terms"
-description: "Compare the entire displayed offer at placement."
+description: "Placement requires published products whose name, unit and price still match the basket."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:48:47Z" }
 x-spec-id: "BR-001"
 x-spec-owner: "Sales"
 ---
 # BR-001 · Agreed terms
 
-Validate basket revision first, then reject an empty basket. For each product require publication and identical name, unit and price. A version change alone is immaterial. Refresh prices and names explicitly. If the unit changed, remove and reselect the product. A failed attempt preserves all lines. A successful order owns a snapshot.
+Check the basket version before checking for an empty basket. For each product in key order, check availability before comparing its name, sale unit and price. A changed offer version alone does not block checkout. Rejection preserves the basket. Success fixes the terms on the order and clears the selection.
+
+A refresh accepts current names and prices for all products together. It fails if a product is unavailable or its unit has changed. In that case the shopper can remove the product and select it again. Setting a positive quantity for a published product also takes its current terms, including its current unit.
 
 ## Example
 
-A renamed product with the same price requires reconfirmation because the shopper must know what they are ordering.
+An avocado changes from $2.00 to $2.20 and back to $2.00 before checkout. If it is still published with the same name and unit, the customer can order it without refreshing.
 
 ## Related concepts
 

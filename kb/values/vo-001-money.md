@@ -1,10 +1,10 @@
 ---
 type: Value Object
 title: "Money"
-description: "A unit price must be positive, at most 1,000,000 USD and exactly representable at two fractional digits."
+description: "A unit price is a positive amount in US dollars, exact to cents, up to $1,000,000."
 tags: [shared, values]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "VO-001"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,9 @@ x-spec-owner: "Shared"
 
 ## Meaning and construction
 
-A unit price must be positive, at most 1,000,000 USD and exactly representable at two fractional digits. Calculations preserve decimal precision until the line is rounded half up.
+A price is the rate per piece or per kilogram. Equivalent inputs such as 4.5 and 4.50 represent $4.50. A rate of 4.501 is invalid. The store keeps full precision when extending the rate to a quantity, then rounds the product amount to cents with half cents rounded up.
+
+A valid positive rate can yield a zero line amount after rounding. For example, one gram at $4.50 per kilogram costs $0.0045 before rounding.
 
 ## Related concepts
 

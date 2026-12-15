@@ -1,16 +1,18 @@
 ---
 type: Domain Concept
 title: "Offer"
-description: "A product currently offered by the store under explicit terms."
+description: "A product and the terms under which the store offers it for sale."
 tags: [sales, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:47:47Z" }
 x-spec-id: "C-001"
 x-spec-owner: "Sales"
 ---
 # C-001 · Offer
 
-The product ID survives withdrawal and republication. The terms are the displayed name, unit and USD price. Each edit advances a version, including a return to an earlier price. Only published offers can enter a basket.
+An offer gives a product a name, a unit of sale and a price in US dollars. A merchandiser can keep it unpublished, publish it, withdraw it and publish it again under the same product identity. Customers can add only published products to a basket.
+
+Each save counts as an edit, even when it restores a previous price. The editor shows the price from the preceding save. A customer's order keeps the terms agreed at checkout.
 
 ## Related concepts
 

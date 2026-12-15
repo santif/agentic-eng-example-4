@@ -1,10 +1,10 @@
 ---
 type: Architecture Decision Record
 title: "Transactional integration"
-description: "A successful checkout must survive worker, network and broker failure."
+description: "Each area persists outgoing messages with the change and recognizes repeated deliveries."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T01:50:48Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 x-spec-id: "ADR-002"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Shared"
 
 ## Context
 
-A successful checkout must survive worker, network and broker failure.
+An accepted checkout must survive a worker crash or a broker outage. Sending an order twice must still create only one preparation.
 
 ## Decision
 
@@ -28,7 +28,7 @@ Publishing directly or dispatching a Laravel job after commit leaves a loss wind
 
 Changes to shared values can affect published fields. Check the event examples and both contexts together. Reconsider separate message types if a subscriber needs a different representation or an independent release cycle.
 
-Accept temporary lag and duplicates. Lease claims expire and each business consumer deduplicates independently. Keep broker retention, quarantined failures and replay operationally visible.
+Consumers can lag behind the publisher and receive duplicates. A publication lease lasts five seconds. Each business consumer records delivery independently. Keep broker retention, quarantined failures and replay operationally visible.
 
 ## Related concepts
 
@@ -40,3 +40,4 @@ Accept temporary lag and duplicates. Lease claims expire and each business consu
 - [QA-003 · Recovery and isolation](../quality/qa-003-recovery-and-isolation.md)
 - [UC-016 · Recover a delivery](../operations/uc-016-recover-a-delivery.md)
 - [ADR-010 · Domain-driven functional modeling](adr-010-domain-driven-functional-modeling.md)
+- [R-010 · Deliver a published fact](../reactions/r-010-deliver-a-published-fact.md)

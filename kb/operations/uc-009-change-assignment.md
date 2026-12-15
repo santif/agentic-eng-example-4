@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Change assignment"
-description: "Picker · Change assignment."
+description: "Release work for another picker or take over an inactive preparation."
 tags: [fulfillment, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:57:01Z" }
 x-spec-id: "UC-009"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Actor and inputs
 
-Picker. Current task version. Release requires ownership. Takeover requires another assignee and 15 eligible idle minutes.
+The assigned picker can release the work. A different picker can request takeover after at least 15 minutes of eligible inactivity. Both use the current view.
 
 ## Successful path
 
-Release to the common queue or explicitly confirm a takeover. Change the assignment and advance the version. Preserve previous packing and pending work.
+Release makes the work available to claim. Confirming an eligible takeover transfers it directly. The new picker sees the completed items and pending decisions. Time spent waiting for a customer decision does not count toward inactivity.
 
 ## Refusal and ordering
 
-Reject stale_task before not_assigned on release or already_claimed on early takeover. No timer transfers control.
+No timer automatically reassigns work. The queue can still offer takeover after fifteen idle minutes on a submitted task. Confirming it fails because the work is locked until Sales replies. A closed or changed task cannot be transferred either. Only the assignee can release it. An early takeover, or takeover by the existing assignee, is refused.
 
 ## Related concepts
 

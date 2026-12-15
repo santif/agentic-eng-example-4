@@ -1,23 +1,24 @@
 ---
 type: Business Rule
 title: "First resolution"
-description: "A proposal settles once under the Sales clock."
+description: "The first valid resolution settles a specific weight proposal once."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:48:47Z" }
 x-spec-id: "BR-004"
 x-spec-owner: "Sales"
 ---
 # BR-004 · First resolution
 
-Order, line and measurement version identify the decision. Count 600,000 ms from opening. At or beyond the deadline expiry wins, even over approval or withdrawal. Before it the first serialized valid decision wins. Decline and expiry omit. Withdrawal permits another pack. Remember an early withdrawal even when the matching observation arrives later.
+One decision applies to one order, product and measurement attempt. The ten minutes start when Sales opens the proposal. Sales checks the time when it has exclusive access to decide on the order. Before the deadline the first valid answer or withdrawal wins. At the deadline or later, expiry wins even if the customer chose approval or the picker requested withdrawal.
+
+Decline and expiry omit the item. A successful withdrawal allows another attempt. If withdrawal reaches Sales before the measurement, Sales records it so the delayed measurement cannot open a proposal.
 
 ## Example
 
-An approval committed at the final millisecond stands after the deadline. A scheduler outage never extends the decision window.
+A decision taken one millisecond before the deadline stands. Clicking before the deadline is insufficient if Sales can only decide at the deadline. A delayed expiry check never extends the window.
 
 # Examples
-
 Milliseconds from opening until an approval.
 
 | Input | Result |

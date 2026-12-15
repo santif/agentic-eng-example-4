@@ -1,10 +1,10 @@
 ---
 type: Reaction
 title: "Observe consent"
-description: "Triggered by WeightProposalOpened or WeightProposalResolved."
+description: "In the pilot, a durable workflow waits on each open proposal and asks Sales to expire it at its deadline."
 tags: [shared, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:12:53Z" }
 x-spec-id: "R-006"
 x-spec-owner: "Shared"
 ---
@@ -12,15 +12,16 @@ x-spec-owner: "Shared"
 
 ## Trigger
 
-Published integration event IE-007 · WeightProposalOpened v1 or IE-008 · WeightProposalResolved v1.
+[WeightProposalOpened v1](../integration-events/ie-007-weightproposalopened-v1.md) or [WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md) arrives on the `observe` subscription to `shop.sales`. The subscription runs only when `PILOT=on`, which is off by default.
 
 ## Effect
 
-When enabled, start one observer for the order, line and version. Claim a private signal, reread Sales, wait for remaining time and recheck on wake. A wake can request expiry only.
+- **Opening:** the app starts one observer workflow for the order, line and version. It retains an opening identifier beyond the framework's uniqueness and pruning windows. A duplicate or replayed opening therefore never starts a second observer. The observer [reads the proposal from Sales](../queries/qry-004-getproposal.md). If the proposal is still pending and the original deadline is still ahead, it waits for a resolution signal or for that deadline, whichever comes first. A late start never extends the wait. On waking, it asks Sales to run the [expiry check](../decisions/adr-004-scheduled-expiry-and-durable-waits.md). That check records Expired only if the proposal is still pending and the Sales clock has reached the deadline. The observer then reads the outcome.
+- **Resolution:** the app sends a private signal to the observer waiting on that version. If no observer is waiting, nothing happens.
 
-## Delays and duplicates
+## Limits
 
-Replay of a previously settled opening needs no wait. A late signal never determines the commercial result. The scheduled scan stays active. Remember observed openings beyond completion so duplicate events cannot restart an observer after its active uniqueness lock has expired.
+The observer can only trigger expiry. It never approves, declines or withdraws, and a late signal cannot change the commercial result. The deadline sweep runs every second in both modes. In pilot mode the scheduler also runs observer recovery every minute and pruning daily. Expiry therefore never depends on this workflow.
 
 ## Related concepts
 
@@ -32,3 +33,8 @@ Replay of a previously settled opening needs no wait. A late signal never determ
 - [IE-007 · WeightProposalOpened v1](../integration-events/ie-007-weightproposalopened-v1.md)
 - [IE-008 · WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md)
 - [QRY-004 · GetProposal](../queries/qry-004-getproposal.md)
+- [WF-006 · Expire Weight Proposal](../workflows/wf-006-expire-weight-proposal.md)
+- [UC-013 · Expire a proposal](../operations/uc-013-expire-a-proposal.md)
+- [R-007 · Sweep deadlines](r-007-sweep-deadlines.md)
+- [FR-012 · Recover overdue decisions](../requirements/fr-012-recover-overdue-decisions.md)
+- [R-010 · Deliver a published fact](r-010-deliver-a-published-fact.md)

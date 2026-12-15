@@ -1,10 +1,10 @@
 ---
 type: Integration Event
 title: "OrderUnfulfilled v1"
-description: "Versioned OrderUnfulfilled payload for subscribers."
+description: "Sales announces that a confirmed order has nothing to collect and lets Fulfillment close the preparation."
 tags: [sales, integration-events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:10:19Z" }
 x-spec-id: "IE-014"
 x-spec-owner: "Sales"
 x-spec-event: "OrderUnfulfilled"
@@ -12,13 +12,26 @@ x-spec-subject: "shop.sales"
 ---
 # IE-014 · OrderUnfulfilled v1
 
-## Payload and delivery
+## Payload
 
-Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘revision’, ‘customer’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+Contract 1 on `shop.sales`, published by Sales from [EV-014](../events/ev-014-orderunfulfilled.md).
 
-## Boundary
+- ‘order’ — the order ID, not blank.
+- ‘revision’ — the submitted revision that Sales confirmed, at least 1.
+- ‘customer’ — the subject ID of the order's owner, not blank.
 
-Sales translates its local OrderUnfulfilled fact at commit. The relay publishes the stored envelope after commit. A redelivery keeps the same identity. Subscription handlers translate the payload into local vocabulary or discard irrelevant facts.
+There is no amount field, because nothing is charged.
+
+## Who receives it
+
+- Fulfillment ([R-005](../reactions/r-005-apply-commercial-confirmation.md)) closes the preparation through [CMD-021](../commands/cmd-021-closepreparation.md) and [WF-021](../workflows/wf-021-close-preparation.md).
+- The live feed ([R-008](../reactions/r-008-refresh-authorized-views.md)) sends a hint to picker sessions and the customer's sessions.
+
+## Delivery and duplicates
+
+Fulfillment ignores the result unless the preparation is submitted at exactly this revision.
+
+See [delivery and retries](../reactions/r-010-deliver-a-published-fact.md) for publication, duplicate handling and recovery.
 
 ## Related concepts
 
@@ -29,3 +42,4 @@ Sales translates its local OrderUnfulfilled fact at commit. The relay publishes 
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [CMD-021 · ClosePreparation](../commands/cmd-021-closepreparation.md)
 - [WF-021 · Close Preparation](../workflows/wf-021-close-preparation.md)
+- [R-010 · Deliver a published fact](../reactions/r-010-deliver-a-published-fact.md)

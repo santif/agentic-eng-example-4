@@ -1,10 +1,10 @@
 ---
 type: Attested Computation
 title: "Canonical whole quantity"
-description: "Bounded decimal text supplied as a quantity."
+description: "Equivalent whole quantities produce one spelling and out-of-range or fractional values are rejected."
 tags: [shared, computations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:55:13Z" }
 runtime: python
 parameters: [{"name": "value", "type": "string", "required": true}]
 computation: "/references/ac-006.py"
@@ -17,11 +17,11 @@ x-spec-owner: "Shared"
 
 ## Binding
 
-Bounded decimal text supplied as a quantity. Bind the string parameter value to one input in the linked rule table. Keep the exact spelling. Execute the declared program with Python in isolated mode. Compare its standard output with both the expected result and the domain decision.
+Use each literal string in BR-008 without rewriting it. The reference reads the decimal and requires a whole number from zero through 1,000,000. For example, `0450.00` and `45e1` both give `450`. The strings `450.1`, `1000001` and `-1` give `reject`.
 
 ## Evidence
 
-The executor records the program digest, argument and result. The verifier reconstructs the artifact and repeats the calculation against the unchanged bundle. The project separately binds all files, the compiled decision runner and the verified examples. This is local reproducibility, with human approval recorded independently.
+Compare the reference with the production decimal parser at zero decimal places. The executor accepts only listed strings. The comparison does not cover arbitrary syntax, size limits, every exponent or whether a particular operation accepts zero.
 
 ## Related concepts
 

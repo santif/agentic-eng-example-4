@@ -1,23 +1,24 @@
 ---
 type: Business Rule
 title: "Advance consent"
-description: "Explicit checkout consent raises each weighed limit independently."
+description: "An optional checkout choice authorizes up to 5% extra on each weighed item in that order."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:48:47Z" }
 x-spec-id: "BR-007"
 x-spec-owner: "Sales"
 ---
 # BR-007 · Advance consent
 
-Absent consent requires approval for any excess. At checkout copy the preference into each kilogram line only. With permission, pack when actual times 100 is at most requested times 105. Never round the cap up. Show the maximum charge for the greatest whole gram allowed. Cap the displayed maximum at the largest valid input of 1,000,000 grams. Larger eligible packs follow the ordinary proposal path. A decline or expiry omits the line. A withdrawal permits a new pack within the original allowance. On piece-only orders the flag has no effect.
+Without advance consent, every pack above the requested weight needs a decision. With consent, compare each pack separately with 105% of its requested weight. Equality qualifies. Never round the limit up or transfer unused allowance to another item. The choice has no effect on pieces or future orders.
+
+Show the amount for the greatest whole gram allowed, capped at 1,000,000 g. A valid pack above the agreed limit needs a separate decision. Decline or expiry omits the item. After a successful withdrawal the original allowance still applies to a replacement.
 
 ## Example
 
-For 750 g, 787.5 g is the exact cap. A 787 g pack costs $3.54 at $4.50 per kilogram. A 788 g pack still requires a decision.
+For 750 g the exact limit is 787.5 g. At $4.50 per kilogram, 787 g costs $3.54. A pack of 788 g needs a decision. For 800 g, exactly 840 g qualifies and 841 g needs a decision.
 
 # Examples
-
 Whole grams offered against 750 g with advance permission.
 
 | Input | Result |

@@ -1,26 +1,26 @@
 ---
 type: Workflow
 title: "Close Preparation"
-description: "Close the matching submitted revision."
+description: "Close preparation after Sales confirms the current submission."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
 x-spec-id: "WF-021"
 x-spec-owner: "Fulfillment"
 ---
 # WF-021 · Close Preparation
 
-## Input
+## Trigger and state
 
-Sales confirms pickup or an unfulfilled order for a revision.
+Sales has confirmed a ready or unfulfilled order. Both outcomes identify the order and submission revision.
 
-## Decision and ordering
+## Process
 
-Close the matching submitted revision. Ignore late confirmations after correction or closure. Remove closed work from the active queue.
+1. Fail delivery as `missing_order` if there is no preparation.
+2. Ignore the reply unless the preparation is submitted at the named revision. A reopened or closed preparation stays as it is.
+3. Mark the matching submission done, advance the preparation version and record `AssignmentChanged`. Keep the recorded items and assignment.
 
-## Output
-
-Mark the preparation done and publish `AssignmentChanged` once. Preserve its packs and revision for history. A final result for another revision leaves the active task unchanged.
+The order leaves the active queue. A reply for revision 1 arriving while revision 2 is submitted cannot end the work.
 
 ## Related concepts
 

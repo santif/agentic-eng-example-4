@@ -4,7 +4,7 @@ title: "Proposal identity"
 description: "Order, product line and measurement version identify one decision."
 tags: [shared, values]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "VO-004"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Shared"
 
 ## Meaning and construction
 
-Order, product line and measurement version identify one decision. Replacing a pack does not transfer the previous approval.
+The order reference, product reference and positive measurement version together identify one attempt. Version 2 of the same product on another order is unrelated. Reweighing after withdrawal gives the replacement its own version even when the weight is identical.
 
 ## Related concepts
 

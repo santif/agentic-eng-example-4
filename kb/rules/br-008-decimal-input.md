@@ -1,23 +1,24 @@
 ---
 type: Business Rule
 title: "Decimal input"
-description: "Use mathematical value when accepting amounts."
+description: "Quantities are whole units and prices must be exactly representable in cents."
 tags: [shared, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:12:53Z" }
 x-spec-id: "BR-008"
 x-spec-owner: "Shared"
 ---
 # BR-008 · Decimal input
 
-Accept a JSON number or decimal text. Reject empty values, whitespace, nondecimal tokens, inputs longer than 40 bytes, exponents outside minus twelve through twelve and values outside zero through one million. Normalize before enforcing whole quantities or at most two significant fractional digits for prices. Rates must be positive. Never use binary floating point for money.
+The input reader accepts a number or decimal text. The decimal spelling must fit in 40 bytes. It can contain only ASCII digits, a decimal point, signs and an exponent marker (`e` or `E`). Whitespace is invalid. The exponent, when present, must be an integer from −12 through 12. After normalization the value must be from zero through 1,000,000. Quantities allow no fractional part and prices allow at most two fractional digits.
+
+A product price must be positive. A quantity of zero removes a basket item or requests an omission in preparation. Keep decimal precision when comparing quantities and calculating amounts.
 
 ## Example
 
-The texts 450, 450.0 and 0450.00 describe the same whole quantity. A half gram is invalid.
+450, 450.0 and 0450.00 as text describe the same count. A half gram is invalid. A price of 4.500 is valid, while 4.501 is too precise.
 
 # Examples
-
 Bounded decimal text supplied as a quantity.
 
 | Input | Result |

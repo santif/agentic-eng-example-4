@@ -1,16 +1,18 @@
 ---
 type: Domain Concept
 title: "Decimal quantity"
-description: "An exact business value independent of spelling."
+description: "A quantity or rate whose value stays the same across equivalent decimal spellings."
 tags: [shared, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:47:47Z" }
 x-spec-id: "C-016"
 x-spec-owner: "Shared"
 ---
 # C-016 · Decimal quantity
 
-Quantities are whole mathematical units. Prices are positive USD rates to at most two fractional places after normalization. Preserve decimal precision for arithmetic, normalize equivalent spellings before comparing retries and round only monetary lines.
+A quantity of 450, 450.0 or 45e1 means the same 450 whole units. Half a gram or half a piece is invalid. A unit price is a positive dollar amount with at most two fractional digits after trailing zeroes are removed.
+
+An item priced by weight can cost a fraction of a cent before rounding. The store rounds each line amount once and adds the rounded amounts.
 
 ## Related concepts
 

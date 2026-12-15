@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Claim preparation"
-description: "Picker · Claim preparation."
+description: "Take responsibility for an available preparation."
 tags: [fulfillment, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-002"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Actor and inputs
 
-Picker. Unclaimed open preparation, order reference and visible task version.
+A picker selects an available order in the queue using the current view of that work.
 
 ## Successful path
 
-The first valid claimant becomes the sole assignee. Others retain a summary. A returning assignee can resume without a second claim.
+Claim the order to see the items, including any work already done. A picker returning to an assigned order can continue without claiming it again.
 
 ## Refusal and ordering
 
-Check not_found, stale_task and then already_claimed. Never reveal the assigned work to a competing claimant.
+A missing task is refused first. A submitted, closed or changed task requires a fresh view. Otherwise the first valid claimant wins. Other pickers see the summary.
 
 ## Related concepts
 

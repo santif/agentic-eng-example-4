@@ -1,10 +1,10 @@
 ---
 type: Architecture Decision Record
 title: "Exact units and consent"
-description: "A pack can differ from the request and produce a half-cent tie."
+description: "Exact decimal comparisons preserve weight limits and each line rounds half up to cents."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:57:01Z" }
 x-spec-id: "ADR-005"
 x-spec-owner: "Shared"
 ---
@@ -16,7 +16,7 @@ A pack can differ from the request and produce a half-cent tie.
 
 ## Decision
 
-Use BigDecimal for terms, exact threshold comparisons and half-up rounding per line. Store NUMERIC projections. Default to explicit ten-minute consent above the request and a 90 percent floor. Offer an opt-in five percent allowance.
+Use BigDecimal for terms, exact threshold comparisons and half-up rounding per line. Store NUMERIC projections. For weighed items use a 90 percent floor. Allow five percent extra only when chosen at checkout. Above the authorized weight, give the customer ten minutes to decide.
 
 ## Alternative considered
 

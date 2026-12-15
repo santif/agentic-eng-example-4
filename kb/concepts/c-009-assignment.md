@@ -1,16 +1,18 @@
 ---
 type: Domain Concept
 title: "Assignment"
-description: "Exclusive authority to edit a preparation at a known version."
+description: "One picker's responsibility for a preparation."
 tags: [fulfillment, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:12:53Z" }
 x-spec-id: "C-009"
 x-spec-owner: "Fulfillment"
 ---
 # C-009 · Assignment
 
-Authority belongs to a picker subject. Each accepted edit and matching decision advances the task version. Only deliberate takeover after the idle threshold transfers ownership. Stale versions cannot write even if a picker later regains ownership.
+Only the assigned picker can see the items and record work. While the work is open for picking or correction, the assignee can release it or another picker can take over after enough inactive time. Waiting for a weight decision pauses that time.
+
+An earlier view of the work can become outdated when a picker acts or a decision arrives. Even if the same picker later takes the work again, that earlier view cannot be used to change it.
 
 ## Related concepts
 
@@ -18,3 +20,4 @@ Authority belongs to a picker subject. Each accepted edit and matching decision 
 - [CTX-002 · Fulfillment](../contexts/ctx-002-fulfillment.md)
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [C-008 · Preparation](c-008-preparation.md)

@@ -1,10 +1,10 @@
 ---
 type: Interaction Design
 title: "Picking workspace"
-description: "Make the next physical action and authority clear on a tablet."
+description: "Make order ownership, next physical packing steps and waiting states unmistakable on a tablet."
 tags: [fulfillment, design]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:39:57Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:03:27Z" }
 x-spec-id: "UX-003"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,11 +12,20 @@ x-spec-owner: "Fulfillment"
 
 ## Interaction
 
-Make the next physical action and authority clear on a tablet.
+Picking shows a summary and queue age for each active order. A picker can claim available work or confirm a takeover when offered. The assigned picker sees item details and a remaining count. An empty queue says All caught up.
+
+- For an open item, record the actual quantity or open Omit item and confirm a reason such as Damaged.
+- A request for extra weight shows the waiting quantity and a withdrawal option. A pending withdrawal hides that option. Other open items remain editable.
+- An approved weight is fixed. Choose Pack approved weight or omit the item. Packed and omitted items show the result.
+- Release work leaves progress for the next picker. Finish picking becomes available once all items are settled. Submitted work waits for confirmation. A correction flags the item to revisit.
+
+## Recovery and accessibility
+
+A refused quantity returns focus to the field. A draft on another editable item can survive a successful change. Another picker can see a takeover option after a long wait for confirmation, but a submitted task refuses the request.
 
 ## Review scenario
 
-Show queue age and summary before claim. Keep units and primary action visible after claim. Distinguish frozen, withdrawal requested, approved and omitted. Other lines remain usable. Provide deliberate controls for release, takeover and omission. Show pending confirmation until Sales responds. Show remaining lines and disable completion until every line has a pack or omission. Preserve edits to the next line while the preceding one saves. Return keyboard focus to a refused quantity. A released task can indicate prior progress without disclosing its contents before claim.
+Use two picker sessions on a tablet. Claim with one, try 674 g for a 750 g request and check focus and feedback. Ask about 810 g and record another item while waiting. Release and reclaim the work. Confirm that the previous picker loses item details. Finish the order after resolving the waiting item.
 
 ## Related concepts
 

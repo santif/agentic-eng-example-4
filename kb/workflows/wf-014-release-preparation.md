@@ -1,26 +1,26 @@
 ---
 type: Workflow
 title: "Release Preparation"
-description: "Check assignment and version."
+description: "The assigned picker releases work without losing progress or outstanding decisions."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "WF-014"
 x-spec-owner: "Fulfillment"
 ---
 # WF-014 · Release Preparation
 
-## Input
+## Trigger and state
 
-The current picker supplies a preparation and version.
+The assigned picker requests release for a particular preparation version. A [matching retry](../rules/br-009-idempotent-intent.md) returns the previous acknowledgment even after reassignment.
 
-## Decision and ordering
+## Process
 
-Check assignment and version. Remove the assignment while preserving settled lines and unresolved measurements for the next picker.
+1. Refuse missing work as `not_found`. Refuse a changed version, submitted phase or closed phase as `stale_task`.
+2. Refuse anyone other than the assignee as `not_assigned`. This includes a new release of already unassigned work.
+3. Clear the assignee. Keep the current phase, submission revision and all item states. Advance the preparation version and reset the activity time. An outstanding wait keeps the clock paused. Record `AssignmentChanged`.
 
-## Output
-
-Leave the task unassigned at the next version and emit `AssignmentChanged`. An outstanding request still belongs to its original measurement version. Only the current picker may release the task.
+The queue offers the preparation for another claim. A weight decision received before the next claim can still update the waiting item.
 
 ## Related concepts
 
@@ -29,3 +29,4 @@ Leave the task unassigned at the next version and emit `AssignmentChanged`. An o
 - [BR-002 · Exclusive assignment](../rules/br-002-exclusive-assignment.md)
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [BR-009 · Idempotent intent](../rules/br-009-idempotent-intent.md)

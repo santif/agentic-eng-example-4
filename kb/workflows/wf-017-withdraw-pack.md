@@ -1,26 +1,27 @@
 ---
 type: Workflow
 title: "Withdraw Pack"
-description: "Require a pending measurement."
+description: "Ask Sales to withdraw a pack while the picker waits for an answer."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "WF-017"
 x-spec-owner: "Fulfillment"
 ---
 # WF-017 · Withdraw Pack
 
-## Input
+## Trigger and state
 
-Assigned picker identifies the pending line on the current preparation version.
+The picker selects an item to withdraw. A [matching retry](../rules/br-009-idempotent-intent.md) returns the existing acknowledgment. For a new request Fulfillment identifies the current measurement.
 
-## Decision and ordering
+## Process
 
-Require a pending measurement. Mark it withdrawing and request withdrawal for that exact version. Wait for Sales to decide the race.
+1. Check existence (`not_found`), editable phase and version (`stale_task`), assignment (`not_assigned`) and product membership (`missing_line`).
+2. Require an item awaiting an answer. Return `not_waiting` for any other state, including a withdrawal already in progress.
+3. Mark the item as withdrawing. Keep the weight and measurement version fixed. Record `WithdrawalRequested` for that attempt.
+4. Advance the preparation version and restart the activity interval with the clock paused. Record `AssignmentChanged`.
 
-## Output
-
-Keep the reserved weight in the withdrawing state and emit `WithdrawalRequested` and `AssignmentChanged`. The task version advances while the measurement version stays fixed. A second withdrawal is refused while waiting for Sales.
+The picker waits for Sales. If approval won first, that exact pack remains approved. Only a confirmed withdrawal makes the item available for a replacement.
 
 ## Related concepts
 
@@ -31,3 +32,4 @@ Keep the reserved weight in the withdrawing state and emit `WithdrawalRequested`
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
 - [EV-006 · WithdrawalRequested](../events/ev-006-withdrawalrequested.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [BR-009 · Idempotent intent](../rules/br-009-idempotent-intent.md)

@@ -1,10 +1,10 @@
 ---
 type: Functional Requirement
 title: "Decide an excess"
-description: "The owner can decide whether to pay for an exact heavier pack."
+description: "Only the customer who placed the order can decide within ten minutes whether to pay for an exact heavier pack."
 tags: [sales, requirements]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:01:18Z" }
 x-spec-id: "FR-005"
 x-spec-owner: "Sales"
 ---
@@ -12,11 +12,18 @@ x-spec-owner: "Sales"
 
 ## Required behavior
 
-The owner can decide whether to pay for an exact heavier pack.
+Only the customer who placed the order can decide whether to pay for a particular heavier pack. Sales allows ten minutes from opening the question.
 
 ## Acceptance
 
-Show proposed weight, price, increase, projected totals and time left. Another shopper cannot decide. Withdrawal, decline, approval and expiry compete for a single result. A replacement requires a new evaluation.
+- The customer sees the weight, line price, additional cost, estimated totals for both choices and time remaining. Another customer cannot access the order or answer.
+- The first valid answer or withdrawal before the deadline settles that pack. At or after the deadline, an unresolved question expires even if the customer tries to approve.
+- Approval updates the estimate immediately. Decline or expiry counts the item as zero. A successful withdrawal permits a new pack with its own decision if needed.
+- An answer to one pack never authorizes its replacement.
+
+## Example
+
+For 750 g of grapes at $4.50 per kg and a $2.00 avocado, 810 g would add $0.27. The customer sees $5.65 if accepted and $2.00 if omitted. An approval decided one millisecond before the deadline counts. At the deadline the answer returns Expired.
 
 ## Related concepts
 

@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Place order"
-description: "Customer · Place order."
+description: "Turn a reviewed basket into an order for pickup."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:14:41Z" }
 x-spec-id: "UC-001"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Actor and inputs
 
-Customer. A nonempty reviewed basket, its current version, a new intent key and optional flexibility.
+The customer reviews a nonempty basket, including any choice about extra weight. The request identifies the basket version and this checkout attempt.
 
 ## Successful path
 
-Confirm current terms for every product. Freeze the lines, empty the basket and return the order reference. Show preparing while picking starts asynchronously.
+Place the order. Sales records the agreed terms, clears the basket and returns the order reference. The browser opens the orders tab. The order can already say Preparing while the store is still adding it to the picking queue.
 
 ## Refusal and ordering
 
-Check basket_changed before empty_basket, then unavailable before terms_changed per product. Keep every requested quantity on failure.
+An outdated basket takes precedence over an empty one. Sales checks each product for availability and then changed terms. A refusal leaves the selection intact. After a lost reply, repeat the original request with its original key.
 
 ## Related concepts
 
@@ -32,3 +32,4 @@ Check basket_changed before empty_basket, then unavailable before terms_changed 
 - [UC-005 · Choose flexibility](uc-005-choose-flexibility.md)
 - [CMD-004 · PlaceOrder](../commands/cmd-004-placeorder.md)
 - [WF-004 · Place Order](../workflows/wf-004-place-order.md)
+- [C-017 · Command acknowledgment](../concepts/c-017-command-acknowledgment.md)

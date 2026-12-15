@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Read order"
-description: "Customer · Read order."
+description: "See the current estimate, pending choices and confirmed amount for an order."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 x-spec-id: "UC-004"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Actor and inputs
 
-Customer. Authenticated owner opens order history on any device.
+A customer opens Orders under the same account, including from another device.
 
 ## Successful path
 
-Return newest first with current estimates, latest decision per line and final outcome. The API also carries proposal history. Distinguish pending, preparing, unfulfilled and ready. An approved weight changes the estimate immediately. Declined and expired lines contribute zero. A recorded pack or omission supersedes that estimate. Only a confirmed submission produces a final amount.
+Read orders newest first. The four order labels are `Preparing`, `Delayed · checking packed items`, `Ready for pickup` and `Unfulfilled`. A pending decision belongs to an item. A pending choice shows the particular pack, deadline, price difference and estimated totals for accepting or omitting it. An accepted weight affects the estimate immediately. A reported pack or omission takes precedence. While Sales checks a correction, the order shows a delay. Confirmation shows the final amount and either readiness for pickup or an unfulfilled order.
 
 ## Refusal and ordering
 
-Exclude other accounts. Reauthenticate on loss of authority. Reconcile on re-entry even if live updates were missed.
+Only the customer's own orders appear. Return to the page to read current information after a missed update. Sign in again if access has ended.
 
 ## Related concepts
 
@@ -32,3 +32,4 @@ Exclude other accounts. Reauthenticate on loss of authority. Reconcile on re-ent
 - [UX-004 · Consent and receipt](../design/ux-004-consent-and-receipt.md)
 - [FR-008 · Authorize limited excess](../requirements/fr-008-authorize-limited-excess.md)
 - [QRY-003 · ListMyOrders](../queries/qry-003-listmyorders.md)
+- [SM-002 · Commercial status](../states/sm-002-commercial-status.md)

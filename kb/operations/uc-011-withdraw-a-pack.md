@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Withdraw a pack"
-description: "Picker · Withdraw a pack."
+description: "Ask to withdraw a pending pack so another can be weighed."
 tags: [fulfillment, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-011"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Actor and inputs
 
-Picker. Assigned preparation and a pending measurement without a prior withdrawal request.
+The assigned picker selects a pack that still awaits the customer's decision.
 
 ## Successful path
 
-Request cancellation of the frozen version. Keep it frozen until Sales answers. Only a withdrawn resolution permits another measurement.
+Choose Withdraw request. The original pack stays fixed while Sales considers the request. Once Sales confirms withdrawal the picker can weigh another pack.
 
 ## Refusal and ordering
 
-Refuse not_waiting when approved, already withdrawing or not frozen. Approval may have won before withdrawal reaches Sales.
+An item with no pending measurement, including one already awaiting withdrawal, cannot be withdrawn. A customer answer may have won first. At the deadline expiry wins. Follow the result shown before trying to replace the pack.
 
 ## Related concepts
 

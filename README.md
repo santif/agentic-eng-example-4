@@ -2,6 +2,8 @@
 
 A local produce market built with **Laravel Rust 0.3.0**. One application serves shopping, catalogue management, picking and a customer API. Place an order, pick an actual pack and ask the customer to approve a price difference on another device. Sales and Fulfillment own their rules and transactions.
 
+Start in the [knowledge base](kb/index.md) to see who owns each part of an order. Use the [review guide](docs/kb-review.md) for a guided reading or the [portable kit](kit/README.md) to reuse the writing and review conventions.
+
 To explore [domain-driven functional modeling](docs/architecture.md#domain-driven-functional-modeling), follow a [customer’s answer](kb/workflows/wf-005-answer-weight-proposal.md) from a command to an integration event and a picker update. Run `make impact ID=WF-005` to locate the code and its tests.
 
 ## Start locally

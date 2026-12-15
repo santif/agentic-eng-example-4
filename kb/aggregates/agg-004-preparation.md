@@ -1,10 +1,10 @@
 ---
 type: Aggregate
 title: "Preparation"
-description: "A preparation owns its assignment, lease accounting, pack states and submission revision."
+description: "A single preparation coordinates who can work, which items are complete and what Sales is checking."
 tags: [fulfillment, aggregates]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "AGG-004"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,9 @@ x-spec-owner: "Fulfillment"
 
 ## Consistency boundary
 
-A preparation owns its assignment, lease accounting, pack states and submission revision. Commands check the version before acting on a line.
+One order has at most one preparation. The assignee, inactivity clock, item states and outstanding submission belong together. Each accepted picker action and each applicable reply from Sales advances the preparation version. Competing edits must use the current version.
+
+Each item counts its own measurement attempts. A submission has a separate revision for the complete set of results. An answer about an older measurement cannot authorize a new pack, and an earlier submission's confirmation cannot close a later one.
 
 ## Related concepts
 

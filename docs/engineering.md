@@ -39,9 +39,16 @@ The four pickup scenarios and three workspace scenarios have [bindings](../tests
 
 ## Human verification
 
+Use the [assisted review guide](kb-review.md) and [review skill](../kit/skills/knowledge-review/SKILL.md). Explain each entry in the reviewer's language. Share exact files, contrary cases and the evidence for each finding. A readability question or a suggestion to change wording leaves the decision open.
+
 `make kb-status` groups editorial state by type. Draft means that the content is available for use and review. It carries no human verification. `make review-packet` verifies the deterministic receipt and prepares the design review after the real journeys. Follow the [acceptance guide](acceptance.md).
 
-Only after the named reviewer approves the exact file digest, run `cargo run --locked -p specctl -- kb stamp human:IDENTIFIER PATH SHA256` with that person's actual identifier and reviewed SHA-256. The command checks the preimage, writes the verification stamp and binds the resulting content. The trace check detects subsequent edits. Return the document to draft and clear both verification and review digest before making a new revision. This records a local approval and provides no cryptographic proof of authorship. Recompute receipts after changes.
+1. Present the complete Markdown file and its `sha256sum PATH` result, including front matter, body, links and line endings. A change to any of them needs a new reading.
+2. Only after the named reviewer approves that exact revision, run `cargo run --locked -p specctl -- kb stamp human:IDENTIFIER PATH SHA256` with the person's actual identifier and the displayed digest. The tool rereads the file and refuses a different input.
+3. The tool sets the status to stable, records the reviewer and time, then computes a second SHA-256 on that stamped text. It inserts the result in `x-spec-reviewed-sha256`. Run `make trace` to recompute the second hash with only that line removed. The complete stamped file has its own distinct hash. This local binding cannot authenticate the reviewer.
+4. Keep the decision, reviewer, time, input digest and stamped binding in the authorized progress record. Before editing, clear both verification and review digest, restore draft status and update generation metadata. Present the complete new revision again, including any changed neighbors. Recompute evidence receipts after changes.
+
+In this host, use `[ID · Title](relative-path)` once per relationship in the related list and an ordinary descriptive link in the body. Mirror relationships and evidence paths in [the map](../tests/trace.json). Regenerate the directory's description verbatim from each changed entry. Keep agent instructions outside the OKF file inventory.
 
 ## What the checkout exercise exposed
 

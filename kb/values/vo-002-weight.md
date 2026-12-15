@@ -4,7 +4,7 @@ title: "Weight"
 description: "A measured weight is a positive whole number of grams, up to 1,000,000."
 tags: [shared, values]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:57:01Z" }
 x-spec-id: "VO-002"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,9 @@ x-spec-owner: "Shared"
 
 ## Meaning and construction
 
-A measured weight is a positive whole number of grams, up to 1,000,000. Zero with a reason represents omission. A quoted 450 and a numeric 450 have equal meaning.
+Customers request whole grams and pickers weigh in the same unit, even when the rate is per kilogram. `450`, `"450.0"` and `"45e1"` denote the same weight. A measured weight starts at 1 g and ends at 1,000,000 g inclusive. A fraction of a gram is invalid.
+
+Zero is a separate instruction to remove a selection or omit an item. The packing rules determine which otherwise valid weights can be supplied.
 
 ## Related concepts
 

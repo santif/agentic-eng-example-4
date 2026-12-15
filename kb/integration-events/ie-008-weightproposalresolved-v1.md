@@ -1,10 +1,10 @@
 ---
 type: Integration Event
 title: "WeightProposalResolved v1"
-description: "Versioned WeightProposalResolved payload for subscribers."
+description: "Sales tells Fulfillment the final outcome for one measured pack."
 tags: [sales, integration-events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:15:04Z" }
 x-spec-id: "IE-008"
 x-spec-owner: "Sales"
 x-spec-event: "WeightProposalResolved"
@@ -12,13 +12,27 @@ x-spec-subject: "shop.sales"
 ---
 # IE-008 · WeightProposalResolved v1
 
-## Payload and delivery
+## Payload
 
-Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘line’, ‘version’, ‘customer’, ‘outcome’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+Contract 1 on `shop.sales`, published by Sales from [EV-008](../events/ev-008-weightproposalresolved.md).
 
-## Boundary
+- ‘order’, ‘line’, ‘version’ — the measured pack, not blank, with a version of at least 1.
+- ‘customer’ — the subject ID of the order's owner, not blank.
+- ‘outcome’ — `Approved`, `Declined`, `Expired` or `Withdrawn`. Each resolved attempt has one final outcome. Delivery can repeat.
 
-Sales translates its local WeightProposalResolved fact at commit. The relay publishes the stored envelope after commit. A redelivery keeps the same identity. Subscription handlers translate the payload into local vocabulary or discard irrelevant facts.
+A `Withdrawn` outcome can arrive without any earlier WeightProposalOpened, when the withdrawal reached Sales before the measurement did.
+
+## Who receives it
+
+- Fulfillment ([R-003](../reactions/r-003-apply-a-decision.md)) applies the outcome to the matching waiting pack through [CMD-019](../commands/cmd-019-applyweightdecision.md) and [WF-019](../workflows/wf-019-apply-weight-decision.md).
+- The live feed ([R-008](../reactions/r-008-refresh-authorized-views.md)) sends a hint to picker sessions and the customer's sessions.
+- When `PILOT=on`, the observer ([R-006](../reactions/r-006-observe-consent.md)) wakes the wait for that version, if one exists.
+
+## Delivery and duplicates
+
+Fulfillment ignores an outcome when the line is no longer waiting or now has a different version.
+
+See [delivery and retries](../reactions/r-010-deliver-a-published-fact.md) for publication, duplicate handling and recovery.
 
 ## Related concepts
 
@@ -31,3 +45,4 @@ Sales translates its local WeightProposalResolved fact at commit. The relay publ
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [CMD-019 · ApplyWeightDecision](../commands/cmd-019-applyweightdecision.md)
 - [WF-019 · Apply Weight Decision](../workflows/wf-019-apply-weight-decision.md)
+- [R-010 · Deliver a published fact](../reactions/r-010-deliver-a-published-fact.md)

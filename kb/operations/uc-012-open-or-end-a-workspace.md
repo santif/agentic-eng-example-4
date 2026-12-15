@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Open or end a workspace"
-description: "Account holder · Open or end a workspace."
+description: "Sign in, choose a permitted workspace and end a browser login."
 tags: [shared, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 x-spec-id: "UC-012"
 x-spec-owner: "Shared"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Shared"
 
 ## Actor and inputs
 
-Account holder. A browser follows the store sign-in redirect and completes issuer authentication.
+A person follows the store's sign-in link and authenticates with the identity provider.
 
 ## Successful path
 
-Start a fresh server session. Select any authorized workspace. End the local login before redirecting to issuer logout. Invalidate related tabs and leave unrelated sessions active.
+By default the store opens the first role the person holds in this order — customer, merchant, picker. A person with several roles can switch between them. Signing out ends local access for all tabs sharing the login before redirecting to the provider. Separate logins remain independent unless covered by a wider revocation.
 
 ## Refusal and ordering
 
-Reject mismatched state, nonce or claims. Deny unauthorized workspaces. An invalid logout callback cannot revoke an unrelated login.
+An invalid sign-in response cannot establish a login. An unavailable role shows an access error and a way back. When a login ends, sign in again to resume. Invalid provider logout messages do not end other people's sessions.
 
 ## Related concepts
 
@@ -29,3 +29,5 @@ Reject mismatched state, nonce or claims. Deny unauthorized workspaces. An inval
 - [C-013 · Principal](../concepts/c-013-principal.md)
 - [FR-007 · Protect customer and staff access](../requirements/fr-007-protect-customer-and-staff-access.md)
 - [QA-002 · Authority freshness](../quality/qa-002-authority-freshness.md)
+- [BR-010 · Login and credential lifetime](../rules/br-010-login-and-credential-lifetime.md)
+- [R-011 · Apply provider logout](../reactions/r-011-apply-provider-logout.md)

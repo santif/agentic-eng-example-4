@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Edit an offer"
-description: "Merchandiser · Edit an offer."
+description: "Create, publish, change or withdraw a product."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-006"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Actor and inputs
 
-Merchandiser. Name, sale unit, decimal price, visibility and expected version. An empty product ID and version zero create a product.
+A merchandiser supplies a product name, sale unit, dollar rate and visibility. An existing offer also carries the version shown to the editor.
 
 ## Successful path
 
-Trim the name, update the terms and increment the version. Preserve the previous rate for the editor. Publish a change even when withdrawing.
+Create the product as a draft or publish it immediately. On a later save, the store trims the name, retains the previous price and updates the offer. Withdrawing the product removes it from the market while preserving existing orders.
 
 ## Refusal and ordering
 
-Reject malformed input, then invalid_offer for a blank or oversized name or nonpositive rate. On offer_changed preserve the draft and show current terms.
+Malformed input is refused before a save. A nonpositive rate or a trimmed name that is empty or longer than 80 bytes is invalid. A competing save makes the displayed version stale. The editor retains the draft so the merchandiser can compare and reload.
 
 ## Related concepts
 

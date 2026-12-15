@@ -1,24 +1,32 @@
 ---
 type: Authoring Policy
 title: "Authoring and evidence"
-description: "Keep one addressable decision or concept per Markdown file."
+description: "Contributors maintain one current definition per meaning. Only an explicit human decision verifies an exact revision."
 tags: [shared, governance]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:55:13Z" }
 x-spec-id: "GOV-001"
 x-spec-owner: "Shared"
 ---
 # GOV-001 · Authoring and evidence
 
-Treat the concept ID as permanent. Use one definition, one owner, a useful description, a real generation timestamp, reciprocal relative links and a matching entry in the directory index. Keep runtime details in engineering guides and exact wire shapes in contracts. Change the rule before changing its implementation.
+## Authorship
 
-## Trust
+Keep each concept's permanent ID, owner, descriptive title, generation actor and time, reciprocal links and matching directory entry. Use English. Answer the question in the directory guide for its intended reader. State the behavior users can rely on, including exceptions. Keep wire formats in contracts and operating instructions in runbooks.
 
-Draft, stable and deprecated are editorial states. A named human must approve the exact revision before promotion. Record an explicit human actor and timestamp in verified. On a later edit clear superseded approvals, update generated and return to draft. Preserve the identifier and link the successor when deprecating.
+To describe the running system, compare the definition with the responsible code, related entries and observable examples. Look for behavior with no definition as well. Agents assess language and meaning in context. Bring conflicting evidence and proposals to the owner. Agree on changes of meaning before changing the rule, contract, tests and implementation together.
 
-## Verification
+## Human verification
 
-Trace a requirement to its rule, operation, reactions, contract, implementation and independent example. Run the examples against actual decisions and verify deterministic receipts separately. Browser observations and human judgments are separate evidence. A passing run cannot authorize a change of meaning.
+Draft entries await a decision. Show the person the complete file and its SHA-256, explain the meaning with an example and disclose gaps and uncertainties. Only explicit approval of that revision by an identified person permits promotion to stable. A changed file requires another decision. Keep unresolved and refused items unverified.
+
+The stamp checks the supplied digest against the complete input, records the human actor and time and binds the resulting document with a separate digest that excludes its own digest line. An edit invalidates that verification. Remove superseded verification and digest fields, update generation metadata and return the entry to draft. Preserve the ID and link a successor on deprecation.
+
+## Reproducible evidence
+
+The evidence map connects each entry to the implementation and examples. For each computation, give the executor the ID and exact input from its linked rule table. It runs the declared Python source in isolation. The artifact is SHA-256 over the source bytes, a zero byte and the UTF-8 input. The computation record contains the ID, input, artifact and output. The verifier repeats the calculation.
+
+The local evidence receipt also binds source files, named passing tests and results from the independent domain runner. Keep that receipt, observations from a running application and human decisions distinct. None can stand in for another.
 
 ## Related concepts
 

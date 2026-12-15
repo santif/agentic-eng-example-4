@@ -1,16 +1,18 @@
 ---
 type: Domain Concept
 title: "Preparation"
-description: "Physical work for one accepted order."
+description: "The work of assembling the goods for one order."
 tags: [fulfillment, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:06:26Z" }
 x-spec-id: "C-008"
 x-spec-owner: "Fulfillment"
 ---
 # C-008 · Preparation
 
-Unclaimed work becomes assigned by claim. An assignee may release or submit. A submitted revision awaits acceptance or correction. A matching confirmation closes it. Preserve completed lines across a change of assignee.
+A preparation enters the queue without an assigned picker. The picker who takes the work can release it for another picker to continue. Packed items, omissions and outstanding decisions stay with the preparation.
+
+When every product has been packed or omitted, the picker sends the result to Sales and waits. If Sales asks for a correction, the picker revisits the flagged item and sends the complete result again. Confirmation from Sales finishes the work and removes it from the queue.
 
 ## Related concepts
 
@@ -20,3 +22,6 @@ Unclaimed work becomes assigned by claim. An assignee may release or submit. A s
 - [UC-002 · Claim preparation](../operations/uc-002-claim-preparation.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
 - [VO-006 · Order identity](../values/vo-006-order-identity.md)
+- [C-004 · Commercial order](c-004-commercial-order.md)
+- [C-009 · Assignment](c-009-assignment.md)
+- [C-012 · Submission](c-012-submission.md)

@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Use the customer API"
-description: "Customer client · Use the customer API."
+description: "Read shopping information and issue customer actions through the API."
 tags: [shared, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:04:38Z" }
 x-spec-id: "UC-015"
 x-spec-owner: "Shared"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Shared"
 
 ## Actor and inputs
 
-Customer client. A current customer access token for the shop API. Mutations require JSON, a fresh idempotency key and the resource version.
+A customer application supplies a current bearer access token for the shop API. A change also needs a JSON body, a fresh idempotency key and the relevant basket or measurement version.
 
 ## Successful path
 
-Read a shopping snapshot or send set, refresh, place or answer. Reuse exactly the same operations and prices as the browser. Replay matching commands after a lost response.
+Read the market, basket and order history. Submit a quantity change, refresh the basket, place an order or answer a proposal. Keep the command acknowledgment and reread the shop for current results. After a lost response, replay exactly the same request with the same key.
 
 ## Refusal and ordering
 
-Reject browser cookies alone, ID tokens, expired credentials and staff operations. A missing key is malformed. A conflicting key is a conflict.
+Browser cookies or an identity token alone cannot authorize the API. Staff actions are forbidden. A missing key is malformed. Changing the input under a successful key causes a conflict. A customer cannot answer for another account.
 
 ## Related concepts
 
@@ -30,3 +30,6 @@ Reject browser cookies alone, ID tokens, expired credentials and staff operation
 - [FR-011 · Use the customer API](../requirements/fr-011-use-the-customer-api.md)
 - [FR-008 · Authorize limited excess](../requirements/fr-008-authorize-limited-excess.md)
 - [QRY-001 · GetShop](../queries/qry-001-getshop.md)
+- [C-017 · Command acknowledgment](../concepts/c-017-command-acknowledgment.md)
+- [BR-010 · Login and credential lifetime](../rules/br-010-login-and-credential-lifetime.md)
+- [BR-011 · Command admission](../rules/br-011-command-admission.md)

@@ -1,10 +1,10 @@
 ---
 type: Functional Requirement
 title: "Assign preparation"
-description: "One authorized picker at a time can edit an order."
+description: "Only one assigned picker at a time can view and update an order’s preparation."
 tags: [fulfillment, requirements]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:01:18Z" }
 x-spec-id: "FR-003"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,11 +12,18 @@ x-spec-owner: "Fulfillment"
 
 ## Required behavior
 
-One authorized picker at a time can edit an order.
+Pickers share a queue. One picker at a time is responsible for each preparation.
 
 ## Acceptance
 
-Race two claims against one version. Only the winner sees line details. Release and reclaim without losing a packed item. Confirm an idle takeover and reject the former assignee. Waiting time must not count.
+- An order appears as unassigned when Fulfillment receives it. Before assignment a picker sees a summary without the items or customer identity.
+- If two people claim the same preparation, only the first successful claim gives access. The assignee may also claim other available work.
+- Release leaves completed items and waiting decisions in place. A different picker can take over eligible work after 15 minutes of counted inactivity. Time spent awaiting a decision or withdrawal does not count.
+- Submitted work stays locked until Sales replies, even if the queue offers takeover. A former assignee loses the ability to change the preparation.
+
+## Example
+
+One picker records the avocado and releases the preparation. The next picker sees that the avocado is packed and can continue with the grapes.
 
 ## Related concepts
 

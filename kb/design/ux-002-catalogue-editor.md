@@ -1,10 +1,10 @@
 ---
 type: Interaction Design
 title: "Catalogue editor"
-description: "Keep the operator’s draft through a competing change."
+description: "Let a merchandiser create and edit products inline while keeping their unsaved draft safe through a competing change."
 tags: [sales, design]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:04:38Z" }
 x-spec-id: "UX-002"
 x-spec-owner: "Sales"
 ---
@@ -12,11 +12,17 @@ x-spec-owner: "Sales"
 
 ## Interaction
 
-Keep the operator’s draft through a competing change.
+Catalogue shows the product count, a collapsible creation form and an editable list. Each product has a name, sale unit, price and visibility. Creating with Draft leaves an unpublished product. Existing rows call that same visibility Withdrawn. The previous price reflects the last edit, including a change that kept the price.
+
+## Recovery and accessibility
+
+While someone edits a row, a competing update keeps the draft visible, shows the current price, disables Save and offers Load latest. If a name or unit changed, the price alone may look unchanged. Loading the latest version replaces the draft. Other rows can refresh independently.
+
+The name field has a limit of 80 UTF-16 code units. The store limits the trimmed name to 80 UTF-8 bytes, so some accented names fit the field but fail on save. A blank name or invalid price also needs correction.
 
 ## Review scenario
 
-Tab through a product and type a new rate. Another session saves first. Show current terms beside the retained value. Keep focus, selection and scroll position. Disable stale save and offer an explicit reload. Check publication and long names at zoom.
+Create and withdraw a product with the keyboard. Check a long name at 360 pixels and 200% zoom. Then enter $4.71 for grapes and select part of the text. In a second session save $4.55. Check the draft, caret, focus, scroll position and competing price before loading the latest version.
 
 ## Related concepts
 

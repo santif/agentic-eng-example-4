@@ -1,26 +1,26 @@
 ---
 type: Workflow
 title: "Claim Preparation"
-description: "Require an open matching version."
+description: "A picker claims open work that has no assignee."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
 x-spec-id: "WF-012"
 x-spec-owner: "Fulfillment"
 ---
 # WF-012 · Claim Preparation
 
-## Input
+## Trigger and state
 
-Picker identifies an available preparation and expected version.
+A picker chooses an available order. Fulfillment uses the current preparation, its version and the picker’s identity.
 
-## Decision and ordering
+## Process
 
-Require an open matching version. Claim only if unassigned. Losing a race gives no authority over the preparation.
+1. Refuse a missing preparation as `not_found`. Check that it is open or awaiting correction and matches the requested version. Otherwise return `stale_task`.
+2. If it already has an assignee, return `already_claimed`. This includes a new claim by the current assignee.
+3. Assign the picker, preserve all item progress and advance the preparation version. Start inactivity at the decision time, paused if any item is waiting. Record `AssignmentChanged`.
 
-## Output
-
-Set the picker, record the activity time, advance the task version and emit `AssignmentChanged`. A missing or stale task and a task that already has a picker cannot be claimed.
+Two pickers starting from the same version cannot both claim the order. The second new request sees a changed version. The picker who succeeded can now see item details.
 
 ## Related concepts
 

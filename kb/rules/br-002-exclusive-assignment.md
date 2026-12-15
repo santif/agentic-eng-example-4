@@ -1,23 +1,24 @@
 ---
 type: Business Rule
 title: "Exclusive assignment"
-description: "The current version and assignee authorize a picker action."
+description: "Only the current assignee can record or release work on the current version of an editable preparation."
 tags: [fulfillment, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:06:26Z" }
 x-spec-id: "BR-002"
 x-spec-owner: "Fulfillment"
 ---
 # BR-002 · Exclusive assignment
 
-Check existence, final or submitted state and task version before assignment. Claim only unassigned work. Release only your own work. Another picker may explicitly take over after 900,000 idle milliseconds. Subtract the union of pending waits since the last accepted picker action. Preserve outstanding and completed lines.
+A preparation must exist, be open for work or correction and match the version the picker saw. The first successful claim takes unassigned work. The assignee can release it. Another picker can take it over explicitly after at least 15 minutes of counted inactivity. Time alone never transfers work.
+
+Each accepted picker action starts a fresh interval. While any item awaits an answer or a withdrawal result, the inactivity clock pauses. Release and reassignment preserve work and pending decisions.
 
 ## Example
 
-Two pending answers overlapping for one minute pause the clock once for that minute. An accepted edit starts a fresh idle interval.
+If two decisions are pending for the same minute, that minute is excluded once. An accepted action on another item restarts the interval, still paused if a wait remains.
 
 # Examples
-
 Unpaused idle milliseconds on an assigned open task.
 
 | Input | Result |
@@ -41,3 +42,4 @@ Unpaused idle milliseconds on an assigned open task.
 - [WF-012 · Claim Preparation](../workflows/wf-012-claim-preparation.md)
 - [WF-013 · Take Over Preparation](../workflows/wf-013-take-over-preparation.md)
 - [WF-014 · Release Preparation](../workflows/wf-014-release-preparation.md)
+- [QRY-006 · ListPreparations](../queries/qry-006-listpreparations.md)

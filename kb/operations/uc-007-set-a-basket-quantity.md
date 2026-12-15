@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Set a basket quantity"
-description: "Customer · Set a basket quantity."
+description: "Set the desired total quantity or remove one product."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-007"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Actor and inputs
 
-Customer. Product, whole quantity, current basket version and an intent key.
+A customer selects a product and a whole number of pieces or grams. The form carries the current basket version.
 
 ## Successful path
 
-Replace the desired quantity with the supplied value at the displayed terms. Zero removes even an unavailable line. Return the next basket revision on refresh.
+Add or update sets the entire quantity at the product's current published terms. Adding two when three are already selected leaves two. Remove sets zero, even for an unavailable product. The refreshed basket shows the new estimate.
 
 ## Refusal and ordering
 
-Check basket_changed, then unavailable for a positive quantity. Do not silently convert a quantity between pieces and grams.
+A changed basket must be reread first. A positive quantity requires a published product. Setting a quantity uses the current unit. The store does not convert an old quantity when a product changes its sale unit.
 
 ## Related concepts
 

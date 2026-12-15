@@ -1,10 +1,10 @@
 ---
 type: Command
 title: "ReopenLine"
-description: "Sales flags a product on a submitted revision."
+description: "A Sales correction request flags one product on a submitted revision for re-picking."
 tags: [fulfillment, commands]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:08:40Z" }
 x-spec-id: "CMD-020"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,11 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Intent and authority
 
-Sales flags a product on a submitted revision.
+Sales requests a correction through the published result of checking a submission. Fulfillment translates that request for the picker. A picker cannot reopen a completed item directly.
 
-## Admission
+## Target and inputs
 
-Deduplicate by subscription and incoming event identity. Translate the payload into a local command.
+Use the order reference, the positive submission revision and the first product Sales flagged. The submission revision identifies a complete set of items. It is independent of the preparation version a picker uses to edit work.
+
+## Admission and retries
+
+A repeated delivery cannot reopen the same submission twice. A request for an older submission leaves newer work intact. A missing preparation can require redelivery.
 
 ## Related concepts
 

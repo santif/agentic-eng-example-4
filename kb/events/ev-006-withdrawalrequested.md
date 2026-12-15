@@ -1,22 +1,24 @@
 ---
 type: Domain Event
 title: "WithdrawalRequested"
-description: "The assignee asked to cancel a frozen version."
+description: "The assignee asked to cancel a pack that is still waiting for the customer's answer."
 tags: [fulfillment, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:02:06Z" }
 x-spec-id: "EV-006"
 x-spec-owner: "Fulfillment"
 ---
 # EV-006 · WithdrawalRequested
 
-## Business fact
+## What happened
 
-The assignee asked to cancel a frozen version. Resolve against the same Sales deadline and first-answer rule. Keep the pack frozen pending the reply.
+The assigned picker asked to withdraw the pack that is waiting for the customer's answer. This is possible only while the line is waiting for an answer. A second request for the same pack is refused because nothing is waiting any more.
 
-## Publication
+The request does not release the line. The pack stays frozen and the preparation stays paused until Fulfillment receives Sales's result for that measurement version. Sales may record the pack as withdrawn. If the customer answered first or the deadline had already passed, the earlier approval, decline or expiry stands. Fulfillment then applies whichever outcome arrives.
 
-The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
+## Published form
+
+Fulfillment publishes this fact as [WithdrawalRequested v1](../integration-events/ie-006-withdrawalrequested-v1.md).
 
 ## Related concepts
 
@@ -26,3 +28,4 @@ The workflow returns this local fact. Its owner maps it to the integration contr
 - [UC-011 · Withdraw a pack](../operations/uc-011-withdraw-a-pack.md)
 - [IE-006 · WithdrawalRequested v1](../integration-events/ie-006-withdrawalrequested-v1.md)
 - [WF-017 · Withdraw Pack](../workflows/wf-017-withdraw-pack.md)
+- [R-003 · Apply a decision](../reactions/r-003-apply-a-decision.md)

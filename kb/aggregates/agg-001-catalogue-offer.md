@@ -1,10 +1,10 @@
 ---
 type: Aggregate
 title: "Catalogue offer"
-description: "One product owns its price, unit, publication and version."
+description: "An offer keeps the current selling terms and publication status of one product together."
 tags: [sales, aggregates]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "AGG-001"
 x-spec-owner: "Sales"
 ---
@@ -12,7 +12,9 @@ x-spec-owner: "Sales"
 
 ## Consistency boundary
 
-One product owns its price, unit, publication and version. A stale edit cannot overwrite newer terms. Existing orders keep their agreed snapshot.
+The product identity survives withdrawal and republication. A save replaces the name, sale unit, price and visibility together. It retains the image, keeps the preceding price and advances the offer version. An edit based on an earlier version cannot overwrite the newer offer.
+
+An order keeps its own agreed terms, so a catalogue edit cannot change an existing order.
 
 ## Related concepts
 

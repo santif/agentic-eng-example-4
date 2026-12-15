@@ -1,10 +1,10 @@
 ---
 type: Command
 title: "ApplyWeightDecision"
-description: "Sales reports the resolution and measurement identity."
+description: "A resolved Sales weight proposal delivers an approval, decline, expiry or withdrawal for one measurement attempt."
 tags: [fulfillment, commands]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:08:40Z" }
 x-spec-id: "CMD-019"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,11 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Intent and authority
 
-Sales reports the resolution and measurement identity.
+Fulfillment translates a weight decision from Sales into a request to apply that result. A picker cannot manufacture an approval.
 
-## Admission
+## Target and inputs
 
-Deduplicate by subscription and incoming event identity. Translate the payload into a local command.
+Use the order, product and positive measurement version. The outcome is `Approved`, `Declined`, `Expired` or `Withdrawn`. The customer identifier travels with the published decision and stays out of the local command.
+
+## Admission and retries
+
+A repeated event has at most one effect. A missing preparation or product can cause delivery to fail. A decision for a superseded attempt leaves the current pack alone.
 
 ## Related concepts
 

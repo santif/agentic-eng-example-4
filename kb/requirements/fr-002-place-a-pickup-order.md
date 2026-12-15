@@ -1,10 +1,10 @@
 ---
 type: Functional Requirement
 title: "Place a pickup order"
-description: "A customer converts a reviewed basket into a commercial order."
+description: "A customer can build a basket, review current prices and place a single pickup order."
 tags: [sales, requirements]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:01:18Z" }
 x-spec-id: "FR-002"
 x-spec-owner: "Sales"
 ---
@@ -12,11 +12,18 @@ x-spec-owner: "Sales"
 
 ## Required behavior
 
-A customer converts a reviewed basket into a commercial order.
+A customer chooses whole pieces or grams, checks the estimate and places a pickup order.
 
 ## Acceptance
 
-Search only published products. Change exact quantities and inspect the estimate. If an offer changes, retain the basket, show the difference and block placement. Restore an identical offer and allow placement. A retry returns the same order.
+- The basket retains the customer's selected quantities across visits. Setting a quantity replaces the previous one. Zero removes the item.
+- A changed basket, an empty basket, an unavailable product or a difference in name, unit or price prevents placement. A refusal preserves the selection.
+- The customer can accept current names and prices together. A change of unit requires selecting a quantity in the current unit.
+- Success creates one order with the agreed terms, clears the basket and makes the order visible while preparation is still pending.
+
+## Example
+
+A customer selects 750 g of grapes at $4.50 per kg and one $2.00 avocado. The estimate is $5.38. If the avocado price rises to $2.20, the customer can refresh the basket, check the new $5.58 estimate and place the order.
 
 ## Related concepts
 

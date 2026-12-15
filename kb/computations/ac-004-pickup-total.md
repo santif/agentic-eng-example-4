@@ -1,10 +1,10 @@
 ---
 type: Attested Computation
 title: "Pickup total"
-description: "Whole grams of grapes at $4.50 per kg plus one $2.00 avocado."
+description: "Price the actual grapes at $4.50 per kg and add one $2.00 avocado."
 tags: [shared, computations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:55:13Z" }
 runtime: python
 parameters: [{"name": "value", "type": "string", "required": true}]
 computation: "/references/ac-004.py"
@@ -17,11 +17,11 @@ x-spec-owner: "Shared"
 
 ## Binding
 
-Whole grams of grapes at $4.50 per kg plus one $2.00 avocado. Bind the string parameter value to one input in the linked rule table. Keep the exact spelling. Execute the declared program with Python in isolated mode. Compare its standard output with both the expected result and the domain decision.
+Use the grams in BR-005. Multiply by 4.50, divide by 1,000, round the line half up to cents and add 2.00. For `810` the grapes cost $3.645 before rounding, so the result is `5.65`. For `0` the avocado alone gives `2.00`.
 
 ## Evidence
 
-The executor records the program digest, argument and result. The verifier reconstructs the artifact and repeats the calculation against the unchanged bundle. The project separately binds all files, the compiled decision runner and the verified examples. This is local reproducibility, with human approval recorded independently.
+Compare the reference calculation with the production line amount plus the fixed avocado price. The result answers a pricing question. It assumes that the pack can be supplied and that any required permission was obtained.
 
 ## Related concepts
 

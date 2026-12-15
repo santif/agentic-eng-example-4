@@ -1,20 +1,22 @@
 ---
 type: Business Rule
 title: "Idempotent intent"
-description: "An accepted intent retains its identity across retries."
+description: "Repeating an accepted request with the same identity and input returns its original result."
 tags: [shared, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:14:41Z" }
 x-spec-id: "BR-009"
 x-spec-owner: "Shared"
 ---
 # BR-009 · Idempotent intent
 
-Check actor and operation access before replay. The actor, operation and nonempty key of at most 100 bytes identify the command within its context. Match the full normalized input, including expected revision and defaults. Return the original response on equality even after terms change. Reject key reuse with different input. Roll back a refused operation. Deduplicate each subscribed fact by consumer and event ID.
+After checking access and decoding the request, the store identifies a retry by area, account, action and key. The key must contain non-whitespace text and fit in 100 bytes. The entire normalized input must match, including the requested version and default values.
+
+A match returns the original command acknowledgment before checking current business state. A different input with the same identity conflicts. A refused first attempt leaves its key free. A conflict cannot erase the earlier successful result. Retrying an unavailable product after the merchant republishes it can therefore succeed. Each business recipient also records which published facts it has already applied.
 
 ## Example
 
-Retry 450.0 as 450 with the original key and version. Changing it to 451 conflicts. A different actor or operation is independent.
+Retry a basket change from 450.0 g to the equivalent spelling 450 g with the original key and version. The quantity is set only once. Changing it to 451 g with the same key conflicts. For a new action, use a fresh key.
 
 ## Related concepts
 
@@ -37,3 +39,6 @@ Retry 450.0 as 450 with the original key and version. Changing it to 451 conflic
 - [CMD-016 · OmitLine](../commands/cmd-016-omitline.md)
 - [CMD-017 · WithdrawPack](../commands/cmd-017-withdrawpack.md)
 - [CMD-018 · SubmitPreparation](../commands/cmd-018-submitpreparation.md)
+- [C-017 · Command acknowledgment](../concepts/c-017-command-acknowledgment.md)
+- [BR-011 · Command admission](br-011-command-admission.md)
+- [UC-014 · Submit preparation](../operations/uc-014-submit-preparation.md)

@@ -1,10 +1,10 @@
 ---
 type: Aggregate
 title: "Commercial order"
-description: "Frozen terms, proposal history, reported packs and settlement belong to one customer."
+description: "One order holds the customer's terms, weight decisions, reported items and final result."
 tags: [sales, aggregates]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "AGG-003"
 x-spec-owner: "Sales"
 ---
@@ -12,7 +12,9 @@ x-spec-owner: "Sales"
 
 ## Consistency boundary
 
-Frozen terms, proposal history, reported packs and settlement belong to one customer. Resolve or settle against one consistent order. The first confirmed total is final.
+An order belongs to one customer. Its agreed terms stay fixed while proposals, reported quantities and the estimate change. Each decision applies to a specific product and measurement attempt. A newer report cannot be displaced by an older one.
+
+Sales checks a complete submission against that same order, including any pending decisions. The first confirmed total and outcome are final. A correction request preserves the agreement and leaves confirmation open for a newer submission.
 
 ## Related concepts
 

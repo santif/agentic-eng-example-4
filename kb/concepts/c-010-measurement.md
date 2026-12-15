@@ -1,16 +1,18 @@
 ---
 type: Domain Concept
 title: "Measurement"
-description: "A candidate physical quantity for one preparation line."
+description: "The actual number of pieces or whole grams a picker proposes to supply for one product."
 tags: [fulfillment, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:47:47Z" }
 x-spec-id: "C-010"
 x-spec-owner: "Fulfillment"
 ---
 # C-010 · Measurement
 
-Record whole pieces or grams. A version identifies a specific attempt. A request freezes the quantity until resolved. Withdrawal followed by a new measurement advances the version. Approval authorizes only the frozen pack.
+Each measurement belongs to a particular attempt. A pack that needs the customer's permission stays at that weight until the decision arrives. The picker can then record the approved pack or explain why it cannot be supplied.
+
+After a confirmed withdrawal, weighing a replacement starts a new attempt. Permission for the earlier pack never carries over.
 
 ## Related concepts
 

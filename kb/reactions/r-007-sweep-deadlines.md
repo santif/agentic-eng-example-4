@@ -1,10 +1,10 @@
 ---
 type: Reaction
 title: "Sweep deadlines"
-description: "Triggered by A one-second tick, startup or manual catch-up."
+description: "The scheduler asks Sales to check up to 64 due decisions every second."
 tags: [sales, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:04:38Z" }
 x-spec-id: "R-007"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Trigger
 
-A one-second tick, startup or manual catch-up.
+The scheduler runs the sweep every second, with overlapping runs prevented for up to 10 seconds. After a restart, the first scheduled sweep takes up to 64 due proposals. Later sweeps continue the backlog. An operator can run the same check with `sales:expire-proposals`.
 
 ## Effect
 
-Read at most 64 indexed due versions in deadline order. Each runs the same serialized expiry decision as a manual check.
+Each sweep [lists up to 64 due proposals](../queries/qry-005-listdueproposals.md). A proposal is due when it is still pending and its deadline is at or before the database time. The oldest deadline comes first. For each proposal, Sales [runs the expiry check](../workflows/wf-006-expire-weight-proposal.md). It locks the order and reads the clock again, and records Expired with [WeightProposalResolved](../events/ev-008-weightproposalresolved.md) only if the proposal is still pending and due. The manual command repeats batches until a batch returns fewer than 64 proposals. `delivery:inspect` reports the age of the oldest overdue proposal.
 
-## Delays and duplicates
+## Races and missed runs
 
-Multiple runners may race. Recheck before writing. A missed tick leaves the candidate discoverable.
+A customer answer, a withdrawal, the pilot observer and several runners may all reach the same proposal. Sales handles them one at a time on the order lock. The first to commit wins ([BR-004](../rules/br-004-first-resolution.md)), and the rest find the proposal resolved and change nothing. An answer at or after the deadline is also recorded as Expired, so the result does not depend on which one wins. A missed or failed sweep leaves the proposal pending and due, and the next sweep finds it.
 
 ## Related concepts
 
@@ -33,3 +33,4 @@ Multiple runners may race. Recheck before writing. A missed tick leaves the cand
 - [IE-008 · WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md)
 - [WF-006 · Expire Weight Proposal](../workflows/wf-006-expire-weight-proposal.md)
 - [QRY-005 · ListDueProposals](../queries/qry-005-listdueproposals.md)
+- [R-006 · Observe consent](r-006-observe-consent.md)

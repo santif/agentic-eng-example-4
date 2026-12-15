@@ -1,26 +1,26 @@
 ---
 type: Workflow
 title: "Take Over Preparation"
-description: "Require an assigned open preparation and at least fifteen active idle minutes."
+description: "Another picker can take over editable work after fifteen minutes of counted inactivity."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
 x-spec-id: "WF-013"
 x-spec-owner: "Fulfillment"
 ---
 # WF-013 · Take Over Preparation
 
-## Input
+## Trigger and state
 
-A different picker supplies the preparation and current version.
+A different picker chooses takeover from the queue. The clock alone never transfers work.
 
-## Decision and ordering
+## Process
 
-Require an assigned open preparation and at least fifteen active idle minutes. Exclude intervals awaiting a decision. Transfer ownership and preserve packs.
+1. Refuse a missing preparation as `not_found`. Check that the version matches and the phase is open or awaiting correction. Otherwise return `stale_task`, even when the queue shows a takeover option for a submitted order.
+2. Require a current assignee other than the caller, no active wait and at least 900,000 ms of counted inactivity. If any condition fails, return `already_claimed`. An unassigned preparation needs a claim.
+3. Replace the assignee, preserve the items, phase and submission revision and advance the preparation version. Restart inactivity and record `AssignmentChanged`.
 
-## Output
-
-Transfer the task to the new picker, restart its activity clock and publish `AssignmentChanged` at the next task version. A picker cannot take over their own task or one that is still protected by the activity window.
+At 899,999 ms takeover fails. One counted millisecond later it can succeed. The previous picker loses access to item details and cannot make new edits.
 
 ## Related concepts
 

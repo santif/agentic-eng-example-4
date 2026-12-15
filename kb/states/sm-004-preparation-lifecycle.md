@@ -1,10 +1,10 @@
 ---
 type: State Machine
 title: "Preparation lifecycle"
-description: "An open preparation accepts assigned work."
+description: "A preparation alternates between editable work and waiting for Sales until confirmation closes it."
 tags: [fulfillment, states]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "SM-004"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,11 @@ x-spec-owner: "Fulfillment"
 
 ## Transitions
 
-An open preparation accepts assigned work. Submission freezes all lines. A matching correction reopens the flagged line. Commercial confirmation closes only the submitted revision. Late replies leave state unchanged.
+A new preparation is open and unassigned. Claim, release and eligible takeover change who can work on it. They preserve the items and do not end the preparation.
+
+Only an assignee with every item packed or omitted can submit. Submission locks the work and advances the submission revision. A matching correction reopens the flagged item and identifies it for the picker. Recording a new measurement or omission returns the preparation to open work. The picker can resubmit once every item is settled again.
+
+A matching final result closes the submitted preparation, including when all items were omitted. An answer for an older submission or an already closed preparation has no effect.
 
 ## Related concepts
 

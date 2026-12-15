@@ -1,10 +1,10 @@
 ---
 type: Functional Requirement
 title: "Manage catalogue"
-description: "A merchandiser controls publication and commercial terms."
+description: "A merchandiser can create products, update their terms and control what shoppers can buy."
 tags: [sales, requirements]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:01:18Z" }
 x-spec-id: "FR-001"
 x-spec-owner: "Sales"
 ---
@@ -12,11 +12,17 @@ x-spec-owner: "Sales"
 
 ## Required behavior
 
-A merchandiser controls publication and commercial terms.
+A merchandiser adds an offer, chooses whether to publish it and can later change its name, price, sale unit or visibility.
 
 ## Acceptance
 
-Create a draft, publish it, change its rate and withdraw it. Another merchant editing the old version must see a conflict with the draft preserved. Withdrawal leaves placed orders intact.
+- Customers can select only published offers. Staff can still edit an unpublished one. The catalogue retains the previous price after an edit, even if the price stayed the same.
+- A name must contain text and fit in 80 bytes after trimming. The price must be positive, in dollars per piece or kilogram, with at most two decimal places.
+- An edit based on an older version cannot overwrite a newer one. The editor can load the latest offer. Changes never reprice an existing order.
+
+## Example
+
+Withdrawing grapes removes them from the market. A basket that already contains grapes shows them as unavailable. The merchandiser can publish the same offer again.
 
 ## Related concepts
 

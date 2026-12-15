@@ -1,20 +1,22 @@
 ---
 type: Business Rule
 title: "Visibility"
-description: "The surface, role, session and resource must all permit access."
+description: "Access depends on the signed-in person, the action and the particular order or preparation."
 tags: [shared, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 x-spec-id: "BR-006"
 x-spec-owner: "Shared"
 ---
 # BR-006 · Visibility
 
-Deny unauthenticated reads first. Verify workspace and command role, then ownership or current assignment. Conceal another customer’s order as absent. Show only queue summaries to other pickers. Authorize one channel per login. A matching revocation denies new protected access immediately. A missed change cannot extend permission past the freshness budget.
+A person can open any workspace their roles permit. Each action checks its required role. Choosing a workspace does not grant that role. The customer API allows only customer actions. An order belongs to one account. Other customers cannot see it and receive the same answer as for a missing order when they try to decide a proposal.
+
+The merchant workspace shows offers without customer orders. Pickers share queue summaries without customer identities. Only the assigned picker sees the items or can record work. Each browser login has its own live channel. Known revocation blocks the next protected access. Losing contact with the identity provider cannot keep old permissions valid indefinitely.
 
 ## Example
 
-A second login for the same person owns a distinct handle. Revoking only the first leaves the second active.
+Two separate browser logins can belong to the same person. Ending one local login removes access for its tabs. A revocation for the whole account can affect both.
 
 ## Related concepts
 
@@ -34,3 +36,5 @@ A second login for the same person owns a distinct handle. Revoking only the fir
 - [QRY-001 · GetShop](../queries/qry-001-getshop.md)
 - [QRY-002 · ListOffers](../queries/qry-002-listoffers.md)
 - [QRY-006 · ListPreparations](../queries/qry-006-listpreparations.md)
+- [BR-010 · Login and credential lifetime](br-010-login-and-credential-lifetime.md)
+- [BR-011 · Command admission](br-011-command-admission.md)

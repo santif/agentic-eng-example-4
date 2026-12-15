@@ -1,26 +1,32 @@
 ---
 type: Workflow
 title: "Record Pack"
-description: "Check assignment and open line."
+description: "Record an acceptable pack or set aside a heavier pack for the customer's decision."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
 x-spec-id: "WF-015"
 x-spec-owner: "Fulfillment"
 ---
 # WF-015 · Record Pack
 
-## Input
+## Trigger and state
 
-Assigned picker supplies preparation, version, line and positive quantity.
+The assigned picker reports a positive quantity. The browser request has already passed input checks. Fulfillment uses the current preparation, the item, the agreed terms and the decision time.
 
-## Decision and ordering
+## Process
 
-Check assignment, line existence and line state before testing the positive quantity bounds. A settled, waiting or differently approved pack retains its specific refusal. Reject undersized weights and excess pieces. Freeze an excessive weight for consent or settle the line. After approval require exactly the reserved pack.
+1. Check existence (`not_found`), editable phase and version (`stale_task`), current assignment (`not_assigned`) and product membership (`missing_line`) in that order.
+2. Refuse a settled item as `line_settled` and an item awaiting an answer or withdrawal as `waiting`. For an approved pack refuse a different quantity as `wrong_pack`.
+3. Require a whole quantity from 1 through 1,000,000. The domain refusal is `invalid_quantity`. Malformed external quantities can already fail at request decoding.
+4. For the exact approved weight, keep the attempt and settle it. For a fresh attempt, check the requested piece count (`too_many`) or the 90% weight floor (`too_light`). Increase the measurement version on acceptance.
+5. If the weight exceeds the authorized allowance, freeze it and record `ExcessWeightMeasured`. Otherwise record the pack with an empty reason and produce `LineChanged`.
 
-## Output
+## Result
 
-An acceptable pack settles the line and emits `LineChanged`. An excess needing consent freezes the weight and emits `ExcessWeightMeasured` instead. Both paths advance the task version and emit `AssignmentChanged`. A different positive weight cannot replace an approved pack.
+Return the preparation to open work. Advance its version and restart inactivity, paused while any item waits. Record `AssignmentChanged`. A refusal preserves the previous state.
+
+For 750 g with the extra allowance, 787 g settles immediately. With 788 g the picker waits for Sales and can work on other items. An approval still requires the picker to record 788 g or omit the item.
 
 ## Related concepts
 

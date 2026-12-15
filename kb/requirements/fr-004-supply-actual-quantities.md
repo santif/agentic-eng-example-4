@@ -1,10 +1,10 @@
 ---
 type: Functional Requirement
 title: "Supply actual quantities"
-description: "A picker can record a suitable pack or explain a shortage."
+description: "An assigned picker can record a suitable pack, request approval for extra weight or record an explained omission."
 tags: [fulfillment, requirements]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:01:18Z" }
 x-spec-id: "FR-004"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,11 +12,18 @@ x-spec-owner: "Fulfillment"
 
 ## Required behavior
 
-A picker can record a suitable pack or explain a shortage.
+The assigned picker records the actual quantity supplied for each product or explains why it is missing.
 
 ## Acceptance
 
-Accept fewer pieces and weighted packs within bounds. Reject unsuitable nonzero amounts. If no pack qualifies, record an omission. Freeze a heavier pack while other lines remain editable.
+- A piece count can fall short of the request but cannot exceed it. For a weighed item, the minimum is 90% of the requested grams.
+- A heavier pack above the customer's allowance waits for a decision. The picker can still work on other items.
+- After approval the picker must record that exact pack or explain an omission. A decline or expiry automatically records the omission when the result reaches Fulfillment.
+- An omission needs a nonblank reason. Every item must have a recorded result before submission.
+
+## Example
+
+For a 750 g request, 674 g is too little. A picker can record 675 g immediately. With no extra allowance, 751 g requires a decision.
 
 ## Related concepts
 

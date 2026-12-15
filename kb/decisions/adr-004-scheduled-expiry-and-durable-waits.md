@@ -1,10 +1,10 @@
 ---
 type: Architecture Decision Record
 title: "Scheduled expiry and durable waits"
-description: "Decisions must expire even after extended outages or a late signal."
+description: "Sales enforces deadlines at decision time. Scheduled checks and an optional observer find work that is due."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:57:01Z" }
 x-spec-id: "ADR-004"
 x-spec-owner: "Shared"
 ---
@@ -12,11 +12,11 @@ x-spec-owner: "Shared"
 
 ## Context
 
-Decisions must expire even after extended outages or a late signal.
+A late signal or an outage must never give a customer more time to agree to a price.
 
 ## Decision
 
-Sales decides using its serialized clock. Laravel schedules indexed checks. A separate Redis queue revalidates identities. Keep the workflow observer opt-in after comparing both modes.
+Sales reads the database clock after locking the order. Laravel schedules checks of the pending deadline index. An optional observer follows each opening and can ask Sales to expire it. Only Sales resolves the proposal. A separate Redis queue normally handles identity checks.
 
 ## Alternative considered
 

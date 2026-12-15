@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Refresh terms"
-description: "Customer · Refresh terms."
+description: "Accept current names and prices for the basket before a separate checkout."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-008"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Actor and inputs
 
-Customer. A changed basket and its expected revision.
+A customer sees changed terms in the basket and reviews the affected products.
 
 ## Successful path
 
-Review revised terms and explicitly refresh every line together. Accept current price and name, preserve quantities and require a separate placement.
+Choose Accept updated terms. The whole basket takes the current names and prices together and retains each requested quantity. Review the result before placing the order.
 
 ## Refusal and ordering
 
-Reject basket_changed first. For each line reject unavailable before unit_changed. Remove incompatible lines before refreshing.
+A changed basket version blocks refresh. For each product the store checks availability before the sale unit. Remove unavailable products. Remove and select a product again if its unit changed. A failed refresh updates none of the lines.
 
 ## Related concepts
 

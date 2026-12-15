@@ -1,10 +1,10 @@
 ---
 type: Architecture Decision Record
 title: "Server-rendered workspaces"
-description: "Shopping, editing and packing need different interaction patterns but share commercial rules."
+description: "The server renders each workspace and browser enhancements preserve active edits during refresh."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:57:01Z" }
 x-spec-id: "ADR-008"
 x-spec-owner: "Shared"
 ---
@@ -24,7 +24,7 @@ A separate SPA per role would duplicate navigation, state mapping and frontend t
 
 ## Consequences and review trigger
 
-Keep HTTP reads authoritative. Verify keyboard and touch interaction, focus, screen-reader behavior and network recovery separately.
+Keep HTTP reads authoritative. Verify keyboard and touch interaction, focus, screen-reader behavior and network recovery separately. Revisit the rendering approach if edits must survive a full offline session.
 
 ## Related concepts
 

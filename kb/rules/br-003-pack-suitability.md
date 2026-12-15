@@ -1,23 +1,24 @@
 ---
 type: Business Rule
 title: "Pack suitability"
-description: "Only a suitable pack or an explained omission can settle a line."
+description: "A picker records an allowed quantity or explains why the item is omitted."
 tags: [fulfillment, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:48:47Z" }
 x-spec-id: "BR-003"
 x-spec-owner: "Fulfillment"
 ---
 # BR-003 · Pack suitability
 
-For pieces accept from one through the request. For grams compare actual times 100 with requested times 90 and the applicable upper percentage. Equality qualifies. Excess freezes the exact pack. Zero requires a nonblank reason up to 128 bytes. A frozen unapproved pack must wait. Once approved only that pack or omission is allowed.
+For pieces, supply any whole count from one through the requested count. More pieces are refused. For goods sold by weight, supply whole grams from 90% of the request through the authorized limit, including both endpoints. Below the minimum the picker must try again or omit the item. Above the limit the picker waits for a decision about that exact pack.
+
+Zero records an omission and requires a nonblank reason of at most 128 bytes. A waiting pack stays fixed. After approval the picker can record the exact weight or omit the item with a reason. A recorded result stands unless Sales requests a correction.
 
 ## Example
 
-At 750 g requested, 674 g is too light. An assignee may seek a different pack or record an omission. An authorized 810 g pack cannot be exchanged for 809 g.
+For 750 g, the minimum is 675 g. For 751 g, the minimum is 676 g because 675.9 g cannot be supplied in whole grams. Approval for 810 g never covers 809 g.
 
 # Examples
-
 Whole grams offered against 750 g without advance permission.
 
 | Input | Result |

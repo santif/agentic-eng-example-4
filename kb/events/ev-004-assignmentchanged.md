@@ -1,22 +1,33 @@
 ---
 type: Domain Event
 title: "AssignmentChanged"
-description: "The current queue or assigned work changed."
+description: "Fulfillment saved a new version of a preparation, so pickers must reread the queue or task."
 tags: [fulfillment, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:02:06Z" }
 x-spec-id: "EV-004"
 x-spec-owner: "Fulfillment"
 ---
 # EV-004 · AssignmentChanged
 
-## Business fact
+## What happened
 
-The current queue or assigned work changed. Pickers refresh summaries and only the assignee can read the detailed task. This fact also covers removal from the queue.
+Fulfillment saved a new version of a preparation. Every accepted change to a preparation produces this fact, along with any more specific fact from the same change:
 
-## Publication
+- a new preparation entered the queue
+- a picker claimed, took over or released it
+- the assignee recorded or omitted a line, requested a withdrawal or submitted the preparation
+- Fulfillment applied a weight decision, reopened a line for correction or closed the preparation after the final result
 
-The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
+A repeated or stale message that Fulfillment ignores does not produce this fact. A refused picker action does not produce it either.
+
+## What it means in Fulfillment
+
+The fact carries only the order ID. It tells pickers that the queue summary or the assignee's task detail may have changed. Every picker can see the queue, but only the assignee can see the lines of the task. Closing a preparation also produces this fact and removes it from the queue.
+
+## Published form
+
+Fulfillment publishes this fact as [AssignmentChanged v1](../integration-events/ie-004-assignmentchanged-v1.md).
 
 ## Related concepts
 

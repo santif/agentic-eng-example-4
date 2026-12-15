@@ -1,26 +1,27 @@
 ---
 type: Workflow
 title: "Apply Weight Decision"
-description: "Require a waiting line at the matching version."
+description: "Apply the result only to the matching measurement that is still waiting."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:11:18Z" }
 x-spec-id: "WF-019"
 x-spec-owner: "Fulfillment"
 ---
 # WF-019 · Apply Weight Decision
 
-## Input
+## Trigger and state
 
-Sales reports the resolution and measurement identity.
+Sales has resolved a proposal. Fulfillment uses the order, product, measurement version, outcome and current time. The decision can arrive while the work has no assignee.
 
-## Decision and ordering
+## Process
 
-Require a waiting line at the matching version. Reserve the approved pack, release on withdrawal or settle an omission. Resume the lease clock only when all waits end.
+1. Fail delivery if the preparation is missing (`missing_order`) or the item is absent (`missing_line`).
+2. Ignore a different measurement version or a line that is no longer awaiting an answer or withdrawal. The stored preparation stays unchanged.
+3. Apply the result to the matching weight. Approval reserves the exact pack for the picker to record or omit. Withdrawal makes the item available for a new attempt. Decline or expiry settles it at zero and records `LineChanged` with the outcome as reason.
+4. Keep the measurement version. Advance the preparation version and record `AssignmentChanged`.
 
-## Output
-
-Approval reserves the exact weight. Withdrawal releases the line. Decline and expiry settle a zero pack and emit `LineChanged`. Each applied decision advances the task version and emits `AssignmentChanged`. A stale version or an already processed answer emits nothing.
+If another wait remains, inactivity stays paused. When the last wait ends, discount the paused interval and resume counting from the previous activity. Only a new picker action starts a fresh interval.
 
 ## Related concepts
 
@@ -32,3 +33,4 @@ Approval reserves the exact weight. Withdrawal releases the line. Decline and ex
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
 - [EV-009 · LineChanged](../events/ev-009-linechanged.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [WF-005 · Answer Weight Proposal](wf-005-answer-weight-proposal.md)

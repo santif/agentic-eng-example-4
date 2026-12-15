@@ -1,10 +1,10 @@
 ---
 type: Attested Computation
 title: "Takeover eligibility"
-description: "Unpaused idle milliseconds on an assigned open task."
+description: "An assigned open preparation becomes eligible for takeover at 900,000 ms of counted inactivity."
 tags: [shared, computations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:55:13Z" }
 runtime: python
 parameters: [{"name": "value", "type": "string", "required": true}]
 computation: "/references/ac-002.py"
@@ -17,11 +17,11 @@ x-spec-owner: "Shared"
 
 ## Binding
 
-Unpaused idle milliseconds on an assigned open task. Bind the string parameter value to one input in the linked rule table. Keep the exact spelling. Execute the declared program with Python in isolated mode. Compare its standard output with both the expected result and the domain decision.
+Use the counted idle milliseconds in BR-002. The decision runner starts an open preparation at zero and sets its picker. There are no pending decisions in the fixture. The reference compares the input with 900,000. At `899999` the result is `denied`. At `900000` and `900001` it is `eligible`.
 
 ## Evidence
 
-The executor records the program digest, argument and result. The verifier reconstructs the artifact and repeats the calculation against the unchanged bundle. The project separately binds all files, the compiled decision runner and the verified examples. This is local reproducibility, with human approval recorded independently.
+Compare the result with the production eligibility calculation. The fixture assumes waiting time has already been excluded. It does not exercise overlapping waits, the identity of the next picker or the right to edit a submitted preparation.
 
 ## Related concepts
 

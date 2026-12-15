@@ -1,10 +1,10 @@
 ---
 type: Integration Event
 title: "ExcessWeightMeasured v1"
-description: "Versioned ExcessWeightMeasured payload for subscribers."
+description: "Fulfillment asks Sales to seek consent for a pack weighed above the allowance."
 tags: [fulfillment, integration-events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:10:19Z" }
 x-spec-id: "IE-005"
 x-spec-owner: "Fulfillment"
 x-spec-event: "ExcessWeightMeasured"
@@ -12,13 +12,24 @@ x-spec-subject: "shop.fulfillment"
 ---
 # IE-005 · ExcessWeightMeasured v1
 
-## Payload and delivery
+## Payload
 
-Version 1 on shop.fulfillment. Payload fields after kind are ‘order’, ‘line’, ‘version’, ‘quantity’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+Contract 1 on `shop.fulfillment`, published by Fulfillment from [EV-005](../events/ev-005-excessweightmeasured.md).
 
-## Boundary
+- ‘order’, ‘line’ — the order ID and product ID, not blank.
+- ‘version’ — the measurement version, at least 1. Together with order and line, it identifies this exact pack.
+- ‘quantity’ — the weight as a whole number of grams in a decimal string, from 1 to 1,000,000.
 
-Fulfillment translates its local ExcessWeightMeasured fact at commit. The relay publishes the stored envelope after commit. A redelivery keeps the same identity. Subscription handlers translate the payload into local vocabulary or discard irrelevant facts.
+## Who receives it
+
+- Sales ([R-002](../reactions/r-002-open-or-withdraw-a-proposal.md)) opens a weight proposal through [CMD-007](../commands/cmd-007-openweightproposal.md) and [WF-007](../workflows/wf-007-open-weight-proposal.md).
+- The live feed ([R-008](../reactions/r-008-refresh-authorized-views.md)) sends a hint to picker sessions.
+
+## Delivery and duplicates
+
+Sales refuses a measurement for an unknown line, a piece line, or a weight within the allowance. Such a message is retried and then parked.
+
+See [delivery and retries](../reactions/r-010-deliver-a-published-fact.md) for publication, duplicate handling and recovery.
 
 ## Related concepts
 
@@ -28,3 +39,4 @@ Fulfillment translates its local ExcessWeightMeasured fact at commit. The relay 
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [CMD-007 · OpenWeightProposal](../commands/cmd-007-openweightproposal.md)
 - [WF-007 · Open Weight Proposal](../workflows/wf-007-open-weight-proposal.md)
+- [R-010 · Deliver a published fact](../reactions/r-010-deliver-a-published-fact.md)

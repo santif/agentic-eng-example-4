@@ -1,22 +1,26 @@
 ---
 type: Domain Event
 title: "OfferChanged"
-description: "A product was created or its terms or publication changed."
+description: "A merchant created an offer or saved a change to its name, unit, price or publication."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:02:06Z" }
 x-spec-id: "EV-001"
 x-spec-owner: "Sales"
 ---
 # EV-001 · OfferChanged
 
-## Business fact
+## What happened
 
-A product was created or its terms or publication changed. Catalogue and eligible shopping views must reread the published selection. Never infer a price from this signal.
+A merchant created a product offer or saved a new version of an existing one. Any accepted edit counts, whether it changed the name, the unit, the price or whether the offer is published. The fact becomes true when Sales commits the new offer version. A refused edit records nothing, for example when the merchant edited an outdated version or entered an invalid name or price.
 
-## Publication
+## What it means in Sales
 
-The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
+The fact names the product and says whether the offer is now published. It does not carry the name, unit or price. Nothing else changes with it: a basket keeps the terms it captured until its customer refreshes them, and a placed order keeps its agreed terms. Anyone who needs the current terms reads the catalogue.
+
+## Published form
+
+Sales publishes this fact as [OfferChanged v1](../integration-events/ie-001-offerchanged-v1.md).
 
 ## Related concepts
 
@@ -26,3 +30,4 @@ The workflow returns this local fact. Its owner maps it to the integration contr
 - [UC-006 · Edit an offer](../operations/uc-006-edit-an-offer.md)
 - [IE-001 · OfferChanged v1](../integration-events/ie-001-offerchanged-v1.md)
 - [WF-001 · Edit Offer](../workflows/wf-001-edit-offer.md)
+- [C-003 · Agreed terms](../concepts/c-003-agreed-terms.md)

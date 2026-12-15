@@ -1,22 +1,39 @@
 ---
 type: Domain Event
 title: "WeightProposalResolved"
-description: "A measurement received its terminal decision."
+description: "A measurement version received its only final outcome: approved, declined, expired or withdrawn."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:07:56Z" }
 x-spec-id: "EV-008"
 x-spec-owner: "Sales"
 ---
 # EV-008 · WeightProposalResolved
 
-## Business fact
+## What happened
 
-A measurement received its terminal decision. Apply the matching approval, decline, withdrawal or expiry. Signal only the corresponding observer.
+Sales recorded the final outcome for one measurement version. Only the first resolution counts ([BR-004](../rules/br-004-first-resolution.md)):
 
-## Publication
+| Cause | Before the deadline | At or after the deadline |
+| --- | --- | --- |
+| The customer approves | Approved | Expired |
+| The customer declines | Declined | Expired |
+| The picker's withdrawal reaches Sales | Withdrawn | Expired |
+| An expiry check by the scheduler, the manual command or the observer | no change | Expired |
 
-The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
+A withdrawal can reach Sales before the measurement. In that case Sales records Withdrawn without a weight or deadline, and a later measurement for that version opens nothing. This is the only case where this fact has no matching WeightProposalOpened.
+
+A new answer to a resolved proposal is refused as already resolved. A later withdrawal or expiry check changes nothing. If an answer is decided at or after the deadline while the proposal is still pending, the customer receives an acknowledgment showing Expired.
+
+## What it means in Sales
+
+- **Approved:** Sales can accept this exact weight for this version.
+- **Declined or expired:** the line counts as zero.
+- **Withdrawn:** this version cannot be charged, and the picker may weigh a new pack.
+
+## Published form
+
+Sales publishes this fact as [WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md). Fulfillment [applies the outcome](../reactions/r-003-apply-a-decision.md) to the waiting pack.
 
 ## Related concepts
 
@@ -34,3 +51,4 @@ The workflow returns this local fact. Its owner maps it to the integration contr
 - [WF-005 · Answer Weight Proposal](../workflows/wf-005-answer-weight-proposal.md)
 - [WF-006 · Expire Weight Proposal](../workflows/wf-006-expire-weight-proposal.md)
 - [WF-008 · Withdraw Proposal](../workflows/wf-008-withdraw-proposal.md)
+- [EV-007 · WeightProposalOpened](ev-007-weightproposalopened.md)

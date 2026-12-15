@@ -1,20 +1,22 @@
 ---
 type: Bounded Context
 title: "Fulfillment"
-description: "Physical authority from queue admission through packing confirmation."
+description: "Fulfillment prepares the goods for each order and reports what the store can supply."
 tags: [fulfillment, contexts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:02:29Z" }
 x-spec-id: "CTX-002"
 x-spec-owner: "Fulfillment"
 ---
 # CTX-002 · Fulfillment
 
-One preparation corresponds to one placed order. Fulfillment manages assignments, physical measurements, shortages, freezes and submission revisions. A picker may work on other lines while waiting. The queue exposes a summary. Detailed work belongs to the current assignee.
+Fulfillment organizes the work of picking an order. One picker at a time takes responsibility for the preparation, counts or weighs the goods and records why an item cannot be supplied. Other pickers can see a summary of the work in the queue.
 
 ## Boundary
 
-Work starts from a committed placement. An excess reading requests a decision from Sales. The matching answer permits packing, omission or another measurement. A complete snapshot awaits commercial confirmation. Keep history through release and reassignment. No stock reservation or physical handover is modeled.
+Sales provides the agreed quantities and any allowance for extra weight. If a pack exceeds that allowance, the picker sets it aside and asks Sales for a decision. Work on other products can continue while the customer decides. The picker can also ask to withdraw a pack that is still waiting for an answer.
+
+Fulfillment reports the packed and omitted items. Sales checks the result and either confirms it or asks the picker to correct an item. The work ends with confirmation. It does not include reserving stock or handing the order to the customer.
 
 ## Related concepts
 

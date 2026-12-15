@@ -1,10 +1,10 @@
 ---
 type: Architecture Decision Record
 title: "Independent evidence"
-description: "An author cannot award human approval to an implementation or a generated specification."
+description: "Reproducible checks, observations and explicit human decisions carry different evidence."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:57:01Z" }
 x-spec-id: "ADR-009"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Shared"
 
 ## Context
 
-An author cannot award human approval to an implementation or a generated specification.
+Being able to reproduce a computation does not establish that a person accepts its meaning.
 
 ## Decision
 
@@ -24,7 +24,7 @@ One overall green status would conceal missing evidence. Storing mutable working
 
 ## Consequences and review trigger
 
-Trace links require maintenance. A local receipt binds the working tree. Human trust and independent review require separate records.
+Trace links require maintenance. A local evidence receipt binds the covered source files. Human trust and independent review require separate records. Reconsider the trust model before relying on receipts from another machine.
 
 ## Related concepts
 

@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Answer proposal"
-description: "Customer · Answer proposal."
+description: "Accept or decline the extra cost of a particular pack."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-003"
 x-spec-owner: "Sales"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Sales"
 
 ## Actor and inputs
 
-Customer. Own order, product, measurement version and explicit approval or decline.
+The customer who owns the order selects a pending weight proposal for a particular item and measurement attempt.
 
 ## Successful path
 
-Read authoritative time under serialization. Publish exactly one outcome. Return that committed outcome to the caller, including expiry after a late answer. Decline or timeout omits the line and approval permits only this pack.
+Compare the weight, difference in price and two possible totals. Choose approval or decline. The customer sees the result Sales recorded. Approval permits that pack. Decline or expiry omits the item. The estimate changes before the picker finishes.
 
 ## Refusal and ordering
 
-Conceal foreign orders as not_found. Then reject unknown_proposal or already_resolved. At the boundary commit expiry even when the request says approve.
+A missing or someone else's order appears absent. Sales then checks that the proposal exists and is still pending. If the deadline has arrived when Sales decides, the result is expiry even when the customer pressed Approve.
 
 ## Related concepts
 

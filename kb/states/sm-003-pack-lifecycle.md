@@ -1,10 +1,10 @@
 ---
 type: State Machine
 title: "Pack lifecycle"
-description: "Available becomes settled for a suitable amount or omission, or awaits an answer for an excess."
+description: "Each item moves from available to packed or omitted, sometimes through a weight decision."
 tags: [fulfillment, states]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "SM-003"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,18 @@ x-spec-owner: "Fulfillment"
 
 ## Transitions
 
-Available becomes settled for a suitable amount or omission, or awaits an answer for an excess. A pending withdrawal still accepts the first valid resolution. Approval reserves the exact weight. Withdrawal makes the line available. Decline or expiry settles an omission. Correction archives the previous pack.
+| Current state | Trigger | Next state |
+| --- | --- | --- |
+| Available | Suitable quantity or explained omission | Settled |
+| Available | Weight above the authorized limit | Awaiting an answer for this weight |
+| Awaiting an answer | Picker asks to withdraw | Withdrawing, with the same weight frozen |
+| Awaiting an answer or withdrawing | Matching approval | Approved for that exact weight |
+| Awaiting an answer or withdrawing | Matching decline or expiry | Settled as omitted with the outcome as reason |
+| Awaiting an answer or withdrawing | Matching withdrawal | Available for a new attempt |
+| Approved | Picker records the exact weight or explains an omission | Settled |
+| Settled | Sales requests correction of this item in the outstanding submission | Available, with the old result retained in history |
+
+Only the pending measurement can receive a decision. A picker cannot edit a settled result. A new attempt from Available advances the measurement version. Recording an approved pack keeps its version.
 
 ## Related concepts
 

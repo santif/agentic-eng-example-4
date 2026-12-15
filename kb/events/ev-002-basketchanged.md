@@ -1,22 +1,33 @@
 ---
 type: Domain Event
 title: "BasketChanged"
-description: "A customer set a quantity or refreshed terms."
+description: "A customer changed a basket quantity or refreshed the basket to current catalogue terms."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:02:06Z" }
 x-spec-id: "EV-002"
 x-spec-owner: "Sales"
 ---
 # EV-002 · BasketChanged
 
-## Business fact
+## What happened
 
-A customer set a quantity or refreshed terms. Only that customer’s shopping views need the new basket and estimate.
+A customer changed their basket in one of two ways:
 
-## Publication
+- They set the quantity for a product. Zero removes the line.
+- They refreshed the basket so that every line takes the current catalogue name and price.
 
-The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
+Each accepted change increases the basket version. The fact becomes true when Sales commits the new basket version. Nothing is recorded when Sales refuses the change. A refusal happens when the customer used an outdated basket version, chose a product that is not published, entered a quantity that is not a whole number of grams or pieces, or refreshed a line whose unit has changed.
+
+Placing an order also empties the basket, but Sales records OrderPlaced for that, not BasketChanged.
+
+## What it means in Sales
+
+The fact identifies only the customer. The basket lines, their estimated cost and the maximum charge are read from Sales.
+
+## Published form
+
+Sales publishes this fact as [BasketChanged v1](../integration-events/ie-002-basketchanged-v1.md).
 
 ## Related concepts
 
@@ -27,3 +38,4 @@ The workflow returns this local fact. Its owner maps it to the integration contr
 - [IE-002 · BasketChanged v1](../integration-events/ie-002-basketchanged-v1.md)
 - [WF-002 · Set Basket Quantity](../workflows/wf-002-set-basket-quantity.md)
 - [WF-003 · Refresh Terms](../workflows/wf-003-refresh-terms.md)
+- [EV-003 · OrderPlaced](ev-003-orderplaced.md)

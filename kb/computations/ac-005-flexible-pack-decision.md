@@ -1,10 +1,10 @@
 ---
 type: Attested Computation
 title: "Flexible pack decision"
-description: "Whole grams offered against 750 g with advance permission."
+description: "With the five percent allowance a 750 g request permits up to 787 g, worth $3.54 at $4.50 per kg."
 tags: [shared, computations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:18:04Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 runtime: python
 parameters: [{"name": "value", "type": "string", "required": true}]
 computation: "/references/ac-005.py"
@@ -17,13 +17,14 @@ x-spec-owner: "Shared"
 
 ## Binding
 
-Whole grams offered against 750 g with advance permission. Use maximum to obtain the highest authorized price at $4.50 per kilogram. Bind the string parameter value to one input in the linked rule table. Keep the exact spelling. Execute the declared program with Python in isolated mode. Compare its standard output with both the expected result and the domain decision.
+Use the literal value in BR-007. For a weight in grams, the lower limit is 675 and the upper limit is 750 × 1.05. The input `787` gives `pack` and `788` gives `ask`. For `maximum`, take the greatest whole weight within the allowance, price 787 g at $4.50 per kg and round half up to cents. The result is `3.54`.
 
 ## Evidence
 
-The executor records the program digest, argument and result. The verifier reconstructs the artifact and repeats the calculation against the unchanged bundle. The project separately binds all files, the compiled decision runner and the verified examples. This is local reproducibility, with human approval recorded independently.
+Compare the weight samples with the packing decision and the allowance in Sales. Compare the special input with the maximum price calculation. The listed weights exercise accepted and excess packs. The separate default case in AC-003 also covers a pack below the lower limit.
 
 ## Related concepts
 
 - [BR-007 · Advance consent](../rules/br-007-advance-consent.md)
 - [GOV-001 · Authoring and evidence](../governance/gov-001-authoring-and-evidence.md)
+- [AC-003 · Pack decision](ac-003-pack-decision.md)

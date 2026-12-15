@@ -1,10 +1,10 @@
 ---
 type: Attested Computation
 title: "Consent deadline"
-description: "Milliseconds from opening until an approval."
+description: "An approval at exactly ten minutes expires."
 tags: [shared, computations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:55:13Z" }
 runtime: python
 parameters: [{"name": "value", "type": "string", "required": true}]
 computation: "/references/ac-001.py"
@@ -17,11 +17,11 @@ x-spec-owner: "Shared"
 
 ## Binding
 
-Milliseconds from opening until an approval. Bind the string parameter value to one input in the linked rule table. Keep the exact spelling. Execute the declared program with Python in isolated mode. Compare its standard output with both the expected result and the domain decision.
+Use the elapsed milliseconds in BR-004 as the literal input. The proposal opens at zero. The action is an approval. At `599999` the result is `Approved`. At `600000` and `600001` it is `Expired`.
 
 ## Evidence
 
-The executor records the program digest, argument and result. The verifier reconstructs the artifact and repeats the calculation against the unchanged bundle. The project separately binds all files, the compiled decision runner and the verified examples. This is local reproducibility, with human approval recorded independently.
+The reference compares the elapsed time with 600,000. The decision runner calls the production deadline decision with the same clock reading. The examples assume a pending proposal and do not exercise contention or the delay before a worker finds it.
 
 ## Related concepts
 

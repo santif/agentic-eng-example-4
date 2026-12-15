@@ -1,23 +1,24 @@
 ---
 type: Business Rule
 title: "Settlement"
-description: "Settle only a complete revision with valid quantities and approvals."
+description: "Sales confirms the final amount only after checking all items in a complete preparation."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:48:47Z" }
 x-spec-id: "BR-005"
 x-spec-owner: "Sales"
 ---
 # BR-005 · Settlement
 
-Check the order, revision and set of lines. A pending proposal blocks settlement. Validate each actual pack against its agreed terms and matching decision. Multiply pieces by the unit rate or grams by the kilogram rate divided by 1000. Round each extended line half up to two places, then sum. Omitted lines contribute zero. A fully omitted order is unfulfilled.
+Only a newer submission for an unfinished order can settle it. Sales checks the requested products, quantities, omissions and any required decisions. An unresolved proposal blocks confirmation. A missing or invalid item calls for a correction. An extra product cannot be included.
+
+Multiply pieces by the price per piece or grams by the price per kilogram divided by 1,000. Round each product amount to cents, rounding a half cent up, then add the rounded amounts. An omission contributes zero. If any product was supplied the order is ready for pickup, even if the total rounds to zero. An order with every product omitted is unfulfilled.
 
 ## Example
 
-One avocado costs $2.00. For grapes at $4.50 per kilogram, 810 g costs $3.645 before rounding and $3.65 on the receipt. The final total is $5.65.
+One avocado costs $2.00. For grapes at $4.50 per kilogram, an approved 810 g pack costs $3.645 before rounding and $3.65 on the receipt. The final total is $5.65.
 
 # Examples
-
 Whole grams of grapes at $4.50 per kg plus one $2.00 avocado.
 
 | Input | Result |

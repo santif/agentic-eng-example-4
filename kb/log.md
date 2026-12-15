@@ -1,5 +1,11 @@
 # Directory Update Log
 
+## 2026-12-15
+
+- Distinguished a customer's receipt from a command acknowledgment.
+- Defined login and request conditions, provider logout, delivery recovery and operational inspection.
+- Added a reader question to each section and linked the path from the customer's agreement to the confirmed amount.
+
 ## 2026-12-14
 
 - Added a single-store market with pickup, sealed packs and explicit consent.

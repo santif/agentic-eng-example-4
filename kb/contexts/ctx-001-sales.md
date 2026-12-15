@@ -1,20 +1,22 @@
 ---
 type: Bounded Context
 title: "Sales"
-description: "Commercial authority from publication through settlement."
+description: "Sales looks after what the store offers, what each customer agrees to buy and the final amount."
 tags: [sales, contexts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:12:53Z" }
 x-spec-id: "CTX-001"
 x-spec-owner: "Sales"
 ---
 # CTX-001 · Sales
 
-Sales owns offers, one basket per customer, immutable purchase terms, proposals and receipts. Its language distinguishes estimated from final amounts. A preparation can report physical quantities but cannot change a price or decide customer consent.
+In Sales, the merchandiser chooses which products to offer and at what price. Each customer has a basket. When the customer places an order, Sales records the agreed prices and quantities, including any limited allowance the customer chose for extra weight. The customer can see the order before a picker starts work.
 
 ## Boundary
 
-Placement returns after the local order, command receipt and outbound fact commit. Preparation is eventually visible. Sales consumes measurements, withdrawals, progress and submissions. It validates each pack and responds with a decision, a correction or a commercial result. Only the customer identified on the order sees the receipt.
+Fulfillment tells Sales what it can supply. If a pack weighs more than the customer has authorized, Sales asks the customer to decide. Only that customer can accept the extra cost.
+
+Sales shows an estimate while work is in progress. It checks the completed preparation against the agreement, asks for corrections if needed and confirms the final amount. Only the customer who placed the order can see the estimate, answer the questions about weight and read the receipt.
 
 ## Related concepts
 

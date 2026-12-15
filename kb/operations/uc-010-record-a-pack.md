@@ -1,10 +1,10 @@
 ---
 type: Use Case
 title: "Record a pack"
-description: "Picker · Record a pack."
+description: "Record the actual quantity or explain why an item cannot be supplied."
 tags: [fulfillment, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:50:40Z" }
 x-spec-id: "UC-010"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,15 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Actor and inputs
 
-Picker. Assigned, open preparation, current version, product and actual quantity. Supply a reason for zero.
+The assigned picker selects an open item and enters whole pieces or grams. To omit it, choose a reason and confirm.
 
 ## Successful path
 
-Record the suitable amount, omit with reason, or freeze the excess measurement and keep other lines open. On approval record exactly the frozen amount or omit.
+Record the quantity. A suitable pack completes the item. A weight beyond the authorized limit waits for a customer decision. The picker can continue with other items. After approval, record that exact pack or omit it with a reason.
 
 ## Refusal and ordering
 
-Check assignment before missing_line, line_settled, waiting, wrong_pack, reason_required and quantity bounds. Refusals consume no version.
+The store checks the preparation and assignment before the item. An already settled or waiting item cannot be changed. A different weight cannot replace an approved pack. Invalid quantities and missing omission reasons leave the work unchanged.
 
 ## Related concepts
 

@@ -1,26 +1,24 @@
 ---
 type: Workflow
 title: "Start Preparation"
-description: "Create one open unassigned preparation."
+description: "An accepted order creates one preparation for the picker queue."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
 x-spec-id: "WF-011"
 x-spec-owner: "Fulfillment"
 ---
 # WF-011 · Start Preparation
 
-## Input
+## Trigger and state
 
-An accepted order supplies its identity and frozen commercial lines.
+Fulfillment receives the order reference and agreed product lines from Sales. It checks for an existing preparation for that order before starting work.
 
-## Decision and ordering
+## Process
 
-Create one open unassigned preparation. A repeated placement preserves the existing assignment and every recorded pack.
-
-## Output
-
-Create the preparation at version zero with every line available. Emit `AssignmentChanged` once. If another envelope refers to the same order, return the existing preparation unchanged and emit nothing.
+1. If the event has already been applied, stop. If another event names an order with a preparation, preserve that preparation and produce no new fact, even when it is closed.
+2. Otherwise create an open preparation without a picker. Start the preparation version, submission revision and measurement versions at zero. Copy the agreed terms into available items with no previous attempts.
+3. Set creation time and last activity to the decision time, with no wait. Record `AssignmentChanged`. The order can now be claimed from the queue.
 
 ## Related concepts
 

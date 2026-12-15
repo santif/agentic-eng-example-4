@@ -1,10 +1,10 @@
 ---
 type: Architecture Decision Record
 title: "Session-bound live updates"
-description: "Revoked clients may keep a socket open. UI data may change after assignment loss."
+description: "Each login receives private hints and retrieves current data through an authorized read."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 x-spec-id: "ADR-007"
 x-spec-owner: "Shared"
 ---
@@ -12,11 +12,11 @@ x-spec-owner: "Shared"
 
 ## Context
 
-Revoked clients may keep a socket open. UI data may change after assignment loss.
+Revoked clients may keep a socket open. A picker can lose access to items while looking at them.
 
 ## Decision
 
-Use Laravel Broadcasting, local Reverb and Echo. Bind presence to one random login handle. A Node TLS proxy checks admission and ongoing access. Send only source and revision and reread authorized HTTP state.
+Use Laravel Broadcasting, local Reverb and Echo. Bind presence to one random login handle. A Node TLS proxy checks admission and ongoing access. Send only source and a counter for this login and source and reread authorized HTTP state.
 
 ## Alternative considered
 
@@ -34,3 +34,5 @@ Pay for repeated access checks. Reverb is a single local process. Verify multi-n
 - [QA-001 · Live convergence](../quality/qa-001-live-convergence.md)
 - [QA-002 · Authority freshness](../quality/qa-002-authority-freshness.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
+- [R-009 · Reconcile permission](../reactions/r-009-reconcile-permission.md)
+- [R-011 · Apply provider logout](../reactions/r-011-apply-provider-logout.md)

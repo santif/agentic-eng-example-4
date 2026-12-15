@@ -1,22 +1,31 @@
 ---
 type: Domain Event
 title: "ProgressChanged"
-description: "Sales accepted an updated line result."
+description: "The customer's view of an order changed because Sales accepted a line or requested a correction."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:02:06Z" }
 x-spec-id: "EV-010"
 x-spec-owner: "Sales"
 ---
 # EV-010 · ProgressChanged
 
-## Business fact
+## What happened
 
-Sales accepted an updated line result. The owner rereads estimated progress. A final receipt may still be pending.
+Sales recorded something about an order that changes what its customer sees. There are two causes:
 
-## Publication
+- Sales accepted a line reported by Fulfillment and stored it as the latest pack for that line.
+- Sales could not confirm a submitted revision and requested a correction. The fact is recorded together with PickingCorrectionRequested.
 
-The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
+Sales does not record this fact for stale line reports it ignores, or for anything that arrives after the order is final.
+
+## What it means in Sales
+
+The fact carries the order and the customer. The estimate may have changed. After a correction, the order status shows "Delayed · checking packed items". The final amount is not part of this fact. It appears only with OrderReadyForPickup or OrderUnfulfilled.
+
+## Published form
+
+Sales publishes this fact as [ProgressChanged v1](../integration-events/ie-010-progresschanged-v1.md).
 
 ## Related concepts
 
@@ -27,3 +36,6 @@ The workflow returns this local fact. Its owner maps it to the integration contr
 - [IE-010 · ProgressChanged v1](../integration-events/ie-010-progresschanged-v1.md)
 - [WF-009 · Record Progress](../workflows/wf-009-record-progress.md)
 - [WF-010 · Confirm Order](../workflows/wf-010-confirm-order.md)
+- [EV-012 · PickingCorrectionRequested](ev-012-pickingcorrectionrequested.md)
+- [EV-013 · OrderReadyForPickup](ev-013-orderreadyforpickup.md)
+- [EV-014 · OrderUnfulfilled](ev-014-orderunfulfilled.md)

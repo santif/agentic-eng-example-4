@@ -1,10 +1,10 @@
 ---
 type: State Machine
 title: "Proposal lifecycle"
-description: "Pending becomes resolved exactly once."
+description: "A proposal can be resolved once for each measurement attempt."
 tags: [sales, states]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:14:41Z" }
 x-spec-id: "SM-001"
 x-spec-owner: "Sales"
 ---
@@ -12,7 +12,15 @@ x-spec-owner: "Sales"
 
 ## Transitions
 
-Pending becomes resolved exactly once. Approval or decline before the deadline wins if first. Withdrawal releases that measurement. At equality or later expiry wins. A withdrawal received before opening enters WithdrawnBeforeOpening. It records a terminal version without inventing a measurement or a customer deadline. A later opening for that version has no effect.
+| Starting point | Trigger | Result |
+| --- | --- | --- |
+| No proposal yet | Eligible excess weight reaches Sales | Pending, with its own deadline |
+| No proposal yet | Valid withdrawal arrives first | Withdrawn before opening, with no weight or deadline |
+| Pending | Customer approves or declines before the deadline | Approved or declined |
+| Pending | Withdrawal wins before the deadline | Withdrawn |
+| Pending | Due check, answer or withdrawal at or after the deadline | Expired |
+
+Each result is final for that attempt. A duplicate measurement cannot reopen it. Sales refuses a new customer answer after resolution. A retry of an accepted request returns the original result. Only a successful withdrawal lets a different attempt lead to another proposal for that item.
 
 ## Related concepts
 

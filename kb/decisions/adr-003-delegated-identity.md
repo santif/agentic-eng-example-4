@@ -1,10 +1,10 @@
 ---
 type: Architecture Decision Record
 title: "Delegated identity"
-description: "Customers and staff need one login, optional multiple roles and independent client credentials."
+description: "Keycloak authenticates users. Browser logins and customer API credentials have separate lifetimes."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
 x-spec-id: "ADR-003"
 x-spec-owner: "Shared"
 ---
@@ -24,7 +24,7 @@ Local passwords would require password lifecycle management. A browser token alo
 
 ## Consequences and review trigger
 
-The issuer becomes an availability dependency. Refresh identity through jobs and deny stale authority. Keep test grants and development certificates out of deployment.
+The issuer becomes an availability dependency. By default, queued jobs refresh browser identity. Inline refresh is also available. Deny stale authority and reconsider the freshness window if availability requirements change. Keep test grants and development certificates out of deployment.
 
 ## Related concepts
 
@@ -36,3 +36,5 @@ The issuer becomes an availability dependency. Refresh identity through jobs and
 - [R-009 · Reconcile permission](../reactions/r-009-reconcile-permission.md)
 - [UC-012 · Open or end a workspace](../operations/uc-012-open-or-end-a-workspace.md)
 - [UC-015 · Use the customer API](../operations/uc-015-use-the-customer-api.md)
+- [BR-010 · Login and credential lifetime](../rules/br-010-login-and-credential-lifetime.md)
+- [R-011 · Apply provider logout](../reactions/r-011-apply-provider-logout.md)

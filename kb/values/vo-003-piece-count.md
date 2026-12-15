@@ -4,7 +4,7 @@ title: "Piece count"
 description: "A count is a positive whole number up to 1,000,000."
 tags: [shared, values]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T10:49:45Z" }
 x-spec-id: "VO-003"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,9 @@ x-spec-owner: "Shared"
 
 ## Meaning and construction
 
-A count is a positive whole number up to 1,000,000. Fulfillment cannot pack more pieces than the customer ordered.
+A product sold by the piece uses a whole count from 1 through 1,000,000. A value of 2.0 means two pieces. A value of 2.5 is invalid. Zero has a separate meaning for removal or omission.
+
+A customer who orders three pieces can receive one, two or three. Permission for extra weight cannot increase a piece count.
 
 ## Related concepts
 

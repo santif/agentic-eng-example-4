@@ -1,10 +1,10 @@
 ---
 type: Command
 title: "StartPreparation"
-description: "An accepted order supplies its identity and frozen commercial lines."
+description: "Sales asks Fulfillment to prepare the goods for one order."
 tags: [fulfillment, commands]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:08:40Z" }
 x-spec-id: "CMD-011"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,11 +12,15 @@ x-spec-owner: "Fulfillment"
 
 ## Intent and authority
 
-An accepted order supplies its identity and frozen commercial lines.
+The Fulfillment subscriber translates an accepted order placement into a request to start work. A picker cannot create a preparation directly.
 
-## Admission
+## Target and inputs
 
-Require a customer, order ID and at least one named line with a positive price, whole positive quantity and unit. Only weighed lines allow advance consent. Reject a malformed envelope before any task write. Deduplicate by subscription and incoming event identity. Translate the payload into a local command.
+The order reference identifies the preparation. Each product has its agreed name, unit, price, requested quantity and permission for additional weight. The line list must contain at least one product. Only a weighed line can carry permission. The incoming message identifies the customer for delivery purposes. The preparation contains no customer account.
+
+## Admission and retries
+
+Redelivery of an applied event stops at the inbox. A different event for an existing order reaches the workflow, which preserves the original preparation.
 
 ## Related concepts
 

@@ -4,7 +4,7 @@ title: "First resolution"
 description: "A proposal settles once under the Sales clock."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-004"
 x-spec-owner: "Sales"
 ---
@@ -39,3 +39,12 @@ Milliseconds from opening until an approval.
 - [R-003 · Apply a decision](../reactions/r-003-apply-a-decision.md)
 - [R-007 · Sweep deadlines](../reactions/r-007-sweep-deadlines.md)
 - [UC-003 · Answer proposal](../operations/uc-003-answer-proposal.md)
+- [AGG-003 · Commercial order](../aggregates/agg-003-commercial-order.md)
+- [SM-001 · Proposal lifecycle](../states/sm-001-proposal-lifecycle.md)
+- [VO-004 · Proposal identity](../values/vo-004-proposal-identity.md)
+- [VO-005 · Decision time](../values/vo-005-decision-time.md)
+- [WF-005 · Answer Weight Proposal](../workflows/wf-005-answer-weight-proposal.md)
+- [WF-006 · Expire Weight Proposal](../workflows/wf-006-expire-weight-proposal.md)
+- [WF-008 · Withdraw Proposal](../workflows/wf-008-withdraw-proposal.md)
+- [WF-017 · Withdraw Pack](../workflows/wf-017-withdraw-pack.md)
+- [WF-019 · Apply Weight Decision](../workflows/wf-019-apply-weight-decision.md)

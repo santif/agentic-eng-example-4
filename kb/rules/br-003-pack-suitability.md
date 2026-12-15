@@ -4,7 +4,7 @@ title: "Pack suitability"
 description: "Only a suitable pack or an explained omission can settle a line."
 tags: [fulfillment, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:18:04Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-003"
 x-spec-owner: "Fulfillment"
 ---
@@ -43,3 +43,10 @@ Whole grams offered against 750 g without advance permission.
 - [UC-011 · Withdraw a pack](../operations/uc-011-withdraw-a-pack.md)
 - [R-002 · Open or withdraw a proposal](../reactions/r-002-open-or-withdraw-a-proposal.md)
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
+- [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [SM-003 · Pack lifecycle](../states/sm-003-pack-lifecycle.md)
+- [VO-002 · Weight](../values/vo-002-weight.md)
+- [VO-003 · Piece count](../values/vo-003-piece-count.md)
+- [WF-009 · Record Progress](../workflows/wf-009-record-progress.md)
+- [WF-015 · Record Pack](../workflows/wf-015-record-pack.md)
+- [WF-016 · Omit Line](../workflows/wf-016-omit-line.md)

@@ -14,5 +14,16 @@
     "action": "place",
     "version": 3,
     "advance": true
+  },
+  {
+    "action": "refresh",
+    "version": 1
+  },
+  {
+    "action": "answer",
+    "order": "order-1",
+    "line": "grapes",
+    "version": 1,
+    "approve": true
   }
 ]

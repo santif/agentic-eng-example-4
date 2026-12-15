@@ -5,7 +5,7 @@ const ajv = new Ajv({ strict: false });
 const read = (p) => readFileSync(p, "utf8");
 const data = (p) => JSON.parse(read("contracts/" + p + ".json"));
 const events = data("events.schema");
-ajv.compile(events);
+const validateEnvelope = ajv.compile(events);
 const model = read("services/messages/src/lib.rs")
   .split("pub enum Event {")[1]
   .split("\n}")[0];
@@ -21,7 +21,19 @@ const spec = data("openapi");
 const valid = ajv.compile(
   spec.paths["/commands"].post.requestBody.content["application/json"].schema,
 );
-for (const sample of data("examples")) assert.ok(valid(sample));
+const commands = data("examples");
+for (const sample of commands) assert.ok(valid(sample));
+for (const [action, fields] of [
+  ["set", ["product"]],
+  ["answer", ["order", "line"]],
+]) {
+  const validCommand = commands.find((cmd) => cmd.action === action);
+  assert.ok(validCommand);
+  for (const field of fields) {
+    for (const blank of ["", " "])
+      assert.ok(!valid({ ...validCommand, [field]: blank }));
+  }
+}
 for (const p of Object.keys(spec.paths))
   assert.ok(read("app/src/web.rs").includes('"' + p + '"'));
 assert.ok(!valid({ action: "measure", version: 1 }));
@@ -50,11 +62,29 @@ const owners = new Map(
     ),
   ].map(([, kind, owner]) => [kind, owner]),
 );
+const samples = data("event-examples");
+assert.deepEqual(samples.map((event) => event.kind).sort(), names);
+for (const event of samples) {
+  const envelope = {
+    id: "00000000-0000-4000-8000-000000000001",
+    correlation: "00000000-0000-4000-8000-000000000002",
+    cause: null,
+    revision: 1,
+    contract: 1,
+    occurred_at: 10000,
+    source: owners.get(event.kind),
+    event,
+  };
+  assert.ok(
+    validateEnvelope(envelope),
+    JSON.stringify(validateEnvelope.errors),
+  );
+}
 const knowledge = new Map();
-for (const path of readdirSync("kb/events").filter((p) =>
-  p.startsWith("ev-"),
+for (const path of readdirSync("kb/integration-events").filter((p) =>
+  p.startsWith("ie-"),
 )) {
-  const text = read("kb/events/" + path);
+  const text = read("kb/integration-events/" + path);
   const field = (name) =>
     JSON.parse(text.match(new RegExp("^x-spec-" + name + ": (.+)$", "m"))[1]);
   const kind = field("event");
@@ -89,6 +119,7 @@ const sources = [
   "app/src/web.rs",
   "services/support/src/lib.rs",
   "services/messages/src/lib.rs",
+  "services/kernel/src/lib.rs",
   "services/sales/domain/src/lib.rs",
   "services/fulfillment/domain/src/lib.rs",
 ]
@@ -160,7 +191,6 @@ for (const [section, tables] of Object.entries(storage)) {
     }
   }
 }
-const validateEvent = ajv.compile(events);
 const first = {
   id: "fixture",
   revision: 1,
@@ -184,7 +214,7 @@ const first = {
     },
   },
 };
-assert.ok(validateEvent(first), JSON.stringify(validateEvent.errors));
-assert.ok(!validateEvent({ ...first, source: "fulfillment" }));
-assert.ok(!validateEvent({ ...first, contract: 2 }));
+assert.ok(validateEnvelope(first), JSON.stringify(validateEnvelope.errors));
+assert.ok(!validateEnvelope({ ...first, source: "fulfillment" }));
+assert.ok(!validateEnvelope({ ...first, contract: 2 }));
 assert.ok(!valid({ action: "place", version: 1, advance: "on" }));

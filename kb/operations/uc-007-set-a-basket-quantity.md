@@ -4,7 +4,7 @@ title: "Set a basket quantity"
 description: "Customer · Set a basket quantity."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-007"
 x-spec-owner: "Sales"
 ---
@@ -28,3 +28,6 @@ Check basket_changed, then unavailable for a positive quantity. Do not silently 
 - [C-002 · Basket](../concepts/c-002-basket.md)
 - [EV-002 · BasketChanged](../events/ev-002-basketchanged.md)
 - [FR-002 · Place a pickup order](../requirements/fr-002-place-a-pickup-order.md)
+- [CMD-002 · SetBasketQuantity](../commands/cmd-002-setbasketquantity.md)
+- [WF-002 · Set Basket Quantity](../workflows/wf-002-set-basket-quantity.md)
+- [QRY-001 · GetShop](../queries/qry-001-getshop.md)

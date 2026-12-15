@@ -1,5 +1,5 @@
 [profile]
-name = "dmmf-okf-v0.3"
+name = "functional-domain-modeling-okf-v0.3"
 okf_version = "0.3"
 extension_prefix = "x-spec-"
 

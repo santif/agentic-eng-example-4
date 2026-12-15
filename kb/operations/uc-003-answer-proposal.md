@@ -4,7 +4,7 @@ title: "Answer proposal"
 description: "Customer · Answer proposal."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:14:49Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-003"
 x-spec-owner: "Sales"
 ---
@@ -27,3 +27,5 @@ Conceal foreign orders as not_found. Then reject unknown_proposal or already_res
 - [BR-004 · First resolution](../rules/br-004-first-resolution.md)
 - [EV-008 · WeightProposalResolved](../events/ev-008-weightproposalresolved.md)
 - [FR-005 · Decide an excess](../requirements/fr-005-decide-an-excess.md)
+- [CMD-005 · AnswerWeightProposal](../commands/cmd-005-answerweightproposal.md)
+- [WF-005 · Answer Weight Proposal](../workflows/wf-005-answer-weight-proposal.md)

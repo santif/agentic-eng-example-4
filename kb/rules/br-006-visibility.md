@@ -4,7 +4,7 @@ title: "Visibility"
 description: "The surface, role, session and resource must all permit access."
 tags: [shared, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-006"
 x-spec-owner: "Shared"
 ---
@@ -30,3 +30,7 @@ A second login for the same person owns a distinct handle. Revoking only the fir
 - [UC-004 · Read order](../operations/uc-004-read-order.md)
 - [UC-012 · Open or end a workspace](../operations/uc-012-open-or-end-a-workspace.md)
 - [UC-015 · Use the customer API](../operations/uc-015-use-the-customer-api.md)
+- [WF-005 · Answer Weight Proposal](../workflows/wf-005-answer-weight-proposal.md)
+- [QRY-001 · GetShop](../queries/qry-001-getshop.md)
+- [QRY-002 · ListOffers](../queries/qry-002-listoffers.md)
+- [QRY-006 · ListPreparations](../queries/qry-006-listpreparations.md)

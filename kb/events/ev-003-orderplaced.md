@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "OrderPlaced"
 description: "Sales accepted a versioned basket and fixed its terms."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:18:04Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-003"
 x-spec-owner: "Sales"
-x-spec-event: "OrderPlaced"
-x-spec-subject: "shop.sales"
 ---
 # EV-003 · OrderPlaced
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.sales"
 
 Sales accepted a versioned basket and fixed its terms. Open a preparation once. This fact carries the line snapshot even if catalogue prices change before consumption.
 
-## Contract
+## Publication
 
-Version 1 on shop.sales. Producers include an explicit advance field on every line. Readers treat a missing legacy value as false. Payload fields after kind are ‘order’, ‘customer’, ‘lines’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -29,3 +27,5 @@ Version 1 on shop.sales. Producers include an explicit advance field on every li
 - [R-001 · Admit a preparation](../reactions/r-001-admit-a-preparation.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [UC-001 · Place order](../operations/uc-001-place-order.md)
+- [IE-003 · OrderPlaced v1](../integration-events/ie-003-orderplaced-v1.md)
+- [WF-004 · Place Order](../workflows/wf-004-place-order.md)

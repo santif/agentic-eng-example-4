@@ -1,5 +1,25 @@
 use messages::*;
-use sales_domain::{Command, Order, Sales};
+#[path = "support/sales_store.rs"]
+mod store;
+use sales::Command;
+use sales_domain::Order;
+use store::Sales;
+impl Sales {
+    fn expire(&mut self, id: &str, line: &str, v: u64, now: i64) -> Vec<Event> {
+        let Some(order) = self.orders.remove(id) else {
+            return vec![];
+        };
+        let target = sales_domain::workflows::ProposalKey::new(id.into(), line.into(), v);
+        let change =
+            sales_domain::workflows::expire_weight_proposal(order, target, DecisionTime(now));
+        self.orders.insert(id.into(), change.next);
+        change
+            .facts
+            .into_iter()
+            .map(sales::integration::publish)
+            .collect()
+    }
+}
 
 fn setup() -> Sales {
     let line = Terms {
@@ -15,8 +35,7 @@ fn setup() -> Sales {
         placed: 0,
         proposals: Lines::new(),
         packed: Lines::new(),
-        total: None,
-        revision: 0,
+        stage: sales_domain::OrderStage::Preparing,
     };
     Sales {
         orders: Lines::from([("o".into(), o)]),
@@ -52,7 +71,7 @@ fn submission(revision: u64, q: i32, v: u64) -> Event {
         revision,
         lines: Lines::from([(
             "g".into(),
-            Packed {
+            v1::Packed {
                 quantity: q.into(),
                 version: v,
                 reason: String::new(),
@@ -68,7 +87,7 @@ fn withdrawal_before_opening_survives_redelivery() {
     assert!(matches!(
         r[0],
         Event::WeightProposalResolved {
-            outcome: Outcome::Withdrawn,
+            outcome: v1::Outcome::Withdrawn,
             ..
         }
     ));
@@ -76,7 +95,7 @@ fn withdrawal_before_opening_survives_redelivery() {
     assert!(s.react(withdraw(), 22).unwrap().is_empty());
     assert_eq!(s.react(measurement(2), 23).unwrap().len(), 1);
     assert!(s.command("c", answer(true), 24, "x").is_err());
-    assert_eq!(s.orders["o"].proposals["g:2"].outcome, None);
+    assert_eq!(s.orders["o"].proposals["g:2"].outcome(), None);
 }
 #[test]
 fn owner_and_exact_pack_are_required() {
@@ -89,13 +108,13 @@ fn owner_and_exact_pack_are_required() {
             s.react(submission(i, q, v), 7).unwrap()[0],
             Event::PickingCorrectionRequested { .. }
         ));
-        assert!(s.orders["o"].total.is_none());
+        assert!(s.orders["o"].stage.total().is_none());
     }
     assert!(matches!(
         s.react(submission(3, 810, 1), 8).unwrap()[0],
         Event::OrderReadyForPickup { .. }
     ));
-    assert_eq!(s.orders["o"].total.as_ref().unwrap().to_string(), "3.65");
+    assert_eq!(s.orders["o"].stage.total().unwrap().to_string(), "3.65");
     assert!(s.react(submission(3, 810, 1), 9).unwrap().is_empty());
 }
 #[test]
@@ -124,7 +143,7 @@ fn first_resolution_is_final() {
             } else {
                 first
             };
-            assert_eq!(s.orders["o"].proposals["g:1"].outcome, Some(expected));
+            assert_eq!(s.orders["o"].proposals["g:1"].outcome(), Some(expected));
         }
     }
 }
@@ -140,7 +159,7 @@ fn advance_preference_is_an_exact_bound() {
             .unwrap()
             .advance = true;
         s.react(submission(1, q, 1), 1).unwrap();
-        assert_eq!(s.orders["o"].total.is_some(), allowed)
+        assert_eq!(s.orders["o"].stage.total().is_some(), allowed)
     }
 }
 
@@ -152,7 +171,7 @@ fn selected() -> Sales {
         sales_domain::Offer {
             name: t.name,
             unit: t.unit,
-            price: t.price,
+            price: Money::price(t.price).unwrap(),
             published: true,
             version: 1,
             image: "g".into(),
@@ -189,7 +208,7 @@ fn terms_survive_edits() {
     o.name = "Grapes".into();
     o.version += 2;
     s.command("c", place(), 3, "next").unwrap();
-    s.offers.get_mut("g").unwrap().price = 99.into();
+    s.offers.get_mut("g").unwrap().price = Money::price(99.into()).unwrap();
     assert_eq!(s.orders["next"].lines["g"].price.to_string(), "4.50");
 }
 #[test]
@@ -199,7 +218,7 @@ fn stale_snapshot_cannot_overwrite_newer_pack() {
         Event::LineChanged {
             order: "o".into(),
             line: "g".into(),
-            packed: Packed {
+            packed: v1::Packed {
                 quantity: 725.into(),
                 version: 3,
                 reason: String::new(),
@@ -212,7 +231,7 @@ fn stale_snapshot_cannot_overwrite_newer_pack() {
         s.react(submission(1, 730, 2), 2).unwrap()[0],
         Event::PickingCorrectionRequested { .. }
     ));
-    assert!(s.orders["o"].total.is_none());
+    assert!(s.orders["o"].stage.total().is_none());
 }
 #[test]
 fn a_new_version_cannot_bypass_a_terminal_decision() {
@@ -300,7 +319,7 @@ fn corrections_notify_the_customer_and_keep_the_receipt_open() {
     assert!(
         matches!(events.as_slice(),[Event::PickingCorrectionRequested{..},Event::ProgressChanged{customer,..}] if customer=="c")
     );
-    assert_eq!(s.orders["o"].total, None);
+    assert_eq!(s.orders["o"].stage.total().cloned(), None);
     assert!(s.react(submission(1, 735, 2), 11).unwrap().is_empty());
     assert!(matches!(
         s.react(submission(2, 735, 2), 12).unwrap()[0],
@@ -331,7 +350,7 @@ fn packed(quantity: i32, version: u64) -> Event {
     Event::LineChanged {
         order: "o".into(),
         line: "g".into(),
-        packed: Packed {
+        packed: v1::Packed {
             quantity: quantity.into(),
             version,
             reason: String::new(),
@@ -367,7 +386,7 @@ fn checkout_permission_reaches_weighed_lines_only() {
         sales_domain::Offer {
             name: "Avocado".into(),
             unit: Unit::Each,
-            price: decimal("2.00", 2).unwrap(),
+            price: Money::price(2.into()).unwrap(),
             published: true,
             version: 1,
             image: "a".into(),
@@ -400,12 +419,12 @@ fn checkout_permission_reaches_weighed_lines_only() {
     let Event::OrderPlaced { lines, .. } = &events[0] else {
         panic!("expected a placement")
     };
-    assert_eq!(lines, &s.orders["flex"].lines);
+    assert_eq!(lines, &v1::map_lines(s.orders["flex"].lines.clone()));
     assert!(lines["g"].advance && !lines["a"].advance);
     let wire = serde_json::to_value(&events[0]).unwrap();
     assert_eq!(wire["lines"]["g"]["advance"], true);
     assert_eq!(wire["lines"]["a"]["advance"], false);
-    let pack = |q: i32| Packed {
+    let pack = |q: i32| v1::Packed {
         quantity: q.into(),
         version: 1,
         reason: String::new(),
@@ -423,7 +442,7 @@ fn checkout_permission_reaches_weighed_lines_only() {
         s.react(submit(2, 2), 5).unwrap()[0],
         Event::OrderReadyForPickup { .. }
     ));
-    assert_eq!(s.orders["flex"].total.as_ref().unwrap().to_string(), "7.54");
+    assert_eq!(s.orders["flex"].stage.total().unwrap().to_string(), "7.54");
 }
 #[test]
 fn maximum_charge_stops_at_the_greatest_whole_gram() {
@@ -486,13 +505,13 @@ fn a_pack_beyond_the_allowance_needs_consent_for_that_exact_pack() {
             s.react(submission(revision, q, v), 4).unwrap()[0],
             Event::PickingCorrectionRequested { .. }
         ));
-        assert!(s.orders["o"].total.is_none());
+        assert!(s.orders["o"].stage.total().is_none());
     }
     assert!(matches!(
         s.react(submission(5, 788, 1), 5).unwrap()[0],
         Event::OrderReadyForPickup { .. }
     ));
-    assert_eq!(s.orders["o"].total.as_ref().unwrap().to_string(), "3.55");
+    assert_eq!(s.orders["o"].stage.total().unwrap().to_string(), "3.55");
 }
 #[test]
 fn a_withdrawn_request_cannot_authorize_but_the_allowance_still_applies() {
@@ -519,7 +538,7 @@ fn a_withdrawn_request_cannot_authorize_but_the_allowance_still_applies() {
         s.react(submission(1, 787, 2), 7).unwrap()[0],
         Event::OrderReadyForPickup { .. }
     ));
-    assert_eq!(s.orders["o"].total.as_ref().unwrap().to_string(), "3.54");
+    assert_eq!(s.orders["o"].stage.total().unwrap().to_string(), "3.54");
 }
 
 #[test]
@@ -535,6 +554,98 @@ fn estimates_follow_the_decision_before_the_packing_update() {
         s.command("c", answer(approved), when, "x").unwrap();
         let order = &s.orders["o"];
         assert_eq!(format!("{:.2}", order.estimate()), expected);
-        assert!(order.total.is_none() && order.packed.is_empty());
+        assert!(order.stage.total().is_none() && order.packed.is_empty());
     }
+}
+
+#[test]
+fn catalogue_edits_and_refresh_respect_frozen_units() {
+    let mut s = Sales::default();
+    let edit = |product: &str, version, unit, price: i32, published| Command::Offer {
+        product: product.into(),
+        version,
+        unit,
+        price: price.into(),
+        published,
+        name: " Grapes ".into(),
+    };
+    for (cmd, why) in [
+        (edit("", 0, Unit::Kg, 0, true), Refusal::InvalidOffer),
+        (edit("missing", 0, Unit::Kg, 2, true), Refusal::OfferChanged),
+        (
+            edit("", 0, Unit::Kg, 1_000_001, true),
+            Refusal::InvalidOffer,
+        ),
+    ] {
+        assert_eq!(s.command("m", cmd, 0, "g").unwrap_err(), why);
+        assert!(s.offers.is_empty());
+    }
+    s.command("m", edit("", 0, Unit::Kg, 2, true), 0, "g")
+        .unwrap();
+    assert_eq!(s.offers["g"].name, "Grapes");
+    s.command(
+        "c",
+        Command::Set {
+            product: "g".into(),
+            quantity: 450.into(),
+            version: 0,
+        },
+        0,
+        "x",
+    )
+    .unwrap();
+    s.command("m", edit("g", 1, Unit::Kg, 3, false), 0, "x")
+        .unwrap();
+    assert_eq!(
+        s.offers["g"].previous.as_ref().unwrap().as_decimal(),
+        &Decimal::from(2)
+    );
+    let refresh = || Command::Refresh { version: 1 };
+    assert_eq!(
+        s.command("c", refresh(), 0, "x").unwrap_err(),
+        Refusal::Unavailable
+    );
+    assert_eq!(
+        s.command("m", edit("g", 1, Unit::Kg, 4, true), 0, "x")
+            .unwrap_err(),
+        Refusal::OfferChanged
+    );
+    s.command("m", edit("g", 2, Unit::Each, 5, true), 0, "x")
+        .unwrap();
+    assert_eq!(
+        s.command("c", refresh(), 0, "x").unwrap_err(),
+        Refusal::UnitChanged
+    );
+    assert_eq!(s.baskets["c"].lines["g"].price, 2);
+    s.command("m", edit("g", 3, Unit::Kg, 6, true), 0, "x")
+        .unwrap();
+    s.command("c", refresh(), 0, "x").unwrap();
+    assert_eq!(s.baskets["c"].lines["g"].price, 6);
+    assert_eq!(s.baskets["c"].version, 2);
+}
+
+#[test]
+fn withdrawals_require_a_weighed_line_and_positive_version() {
+    let mut s = setup();
+    let invalid = Event::WithdrawalRequested {
+        order: "o".into(),
+        line: "g".into(),
+        version: 0,
+    };
+    assert_eq!(
+        s.react(invalid, 20).unwrap_err(),
+        Refusal::InvalidMeasurement
+    );
+    s.orders
+        .get_mut("o")
+        .unwrap()
+        .lines
+        .get_mut("g")
+        .unwrap()
+        .unit = Unit::Each;
+    assert_eq!(
+        s.react(withdraw(), 21).unwrap_err(),
+        Refusal::InvalidMeasurement
+    );
+    assert!(s.orders["o"].proposals.is_empty());
 }

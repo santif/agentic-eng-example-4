@@ -4,7 +4,7 @@ title: "One public application"
 description: "Three roles share identity and terminology. The customer API must agree with web checkout."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "ADR-001"
 x-spec-owner: "Shared"
 ---
@@ -31,3 +31,4 @@ Scale HTTP and delivery separately. Web and delivery share a trust boundary for 
 - [CTX-001 · Sales](../contexts/ctx-001-sales.md)
 - [CTX-002 · Fulfillment](../contexts/ctx-002-fulfillment.md)
 - [FR-011 · Use the customer API](../requirements/fr-011-use-the-customer-api.md)
+- [ADR-010 · Domain-driven functional modeling](adr-010-domain-driven-functional-modeling.md)

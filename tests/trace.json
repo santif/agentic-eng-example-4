@@ -68,13 +68,14 @@
       "services/messages/src/lib.rs",
       "services/sales/application/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/decisions/src/main.rs",
       "tests/decisions/tests/handoff.rs",
       "tests/drift.py",
       "tests/features/pickup.feature",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/kernel/src/lib.rs"
     ],
     "rule": "BR-007",
     "program": "references/ac-005.py",
@@ -121,7 +122,8 @@
     "links": [
       "CTX-001",
       "CTX-002",
-      "FR-011"
+      "FR-011",
+      "ADR-010"
     ],
     "owner": "Shared"
   },
@@ -145,7 +147,8 @@
       "CTX-002",
       "FR-010",
       "QA-003",
-      "UC-016"
+      "UC-016",
+      "ADR-010"
     ],
     "owner": "Shared"
   },
@@ -181,7 +184,9 @@
       "FR-012",
       "R-006",
       "R-007",
-      "R-009"
+      "R-009",
+      "ADR-010",
+      "QRY-004"
     ],
     "owner": "Shared"
   },
@@ -190,7 +195,8 @@
       "services/messages/src/lib.rs",
       "services/sales/domain/src/lib.rs",
       "tests/storage.mjs",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-003",
@@ -207,14 +213,28 @@
       "services/support/src/schema.sql",
       "contracts/storage.json",
       "tests/storage.mjs",
-      "docs/architecture.md"
+      "docs/architecture.md",
+      "services/sales/domain/src/orders.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/fulfillment/infra/src/storage.rs",
+      "project.toml",
+      "kit/check.py",
+      "tests/drift.py",
+      "services/kernel/Cargo.toml",
+      "services/messages/Cargo.toml",
+      "services/ports/Cargo.toml"
     ],
     "links": [
       "CTX-001",
       "CTX-002",
-      "QA-003"
+      "QA-003",
+      "ADR-010"
     ],
-    "owner": "Shared"
+    "owner": "Shared",
+    "tests": [
+      "stored_orders_feed_both_models_without_changing_the_snapshot",
+      "legacy_flags_round_trip_through_a_single_pack_state"
+    ]
   },
   "ADR-007": {
     "evidence": [
@@ -272,7 +292,9 @@
       "services/sales/application/src/lib.rs",
       "app/resources/views/market.html",
       "tests/journey.mjs",
-      "services/sales/domain/tests/consent.rs"
+      "tests/decisions/tests/consent.rs",
+      "services/sales/domain/src/workflows/catalogue.rs",
+      "services/sales/domain/src/workflows/basket.rs"
     ],
     "test": "terms_survive_edits",
     "links": [
@@ -284,19 +306,25 @@
       "FR-001",
       "FR-002",
       "UC-001",
-      "UC-008"
+      "UC-008",
+      "AGG-001",
+      "AGG-002",
+      "WF-001",
+      "WF-003",
+      "WF-004"
     ],
     "owner": "Sales"
   },
   "BR-002": {
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "tests/features/pickup.feature",
       "tests/journey.mjs",
       "tests/recovery.mjs",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/fulfillment/domain/src/workflows/mod.rs"
     ],
     "test": "competing_claims_and_pause",
     "examples": [
@@ -321,16 +349,23 @@
       "R-001",
       "R-003",
       "UC-002",
-      "UC-009"
+      "UC-009",
+      "AGG-004",
+      "SM-004",
+      "WF-012",
+      "WF-013",
+      "WF-014"
     ],
     "owner": "Fulfillment"
   },
   "BR-003": {
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "app/resources/views/picker.html",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs"
     ],
     "test": "pack_limits",
     "examples": [
@@ -371,20 +406,38 @@
       "R-002",
       "R-004",
       "UC-010",
-      "UC-011"
+      "UC-011",
+      "AGG-004",
+      "SM-003",
+      "VO-002",
+      "VO-003",
+      "WF-009",
+      "WF-015",
+      "WF-016"
     ],
-    "owner": "Fulfillment"
+    "owner": "Fulfillment",
+    "tests": [
+      "existing_line_state_takes_precedence_over_quantity_bounds"
+    ]
   },
   "BR-004": {
     "evidence": [
       "app/src/jobs.rs",
       "app/tests/deadlines.rs",
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/features/pickup.feature",
       "tests/recovery.mjs",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "tests/decisions/tests/operations.rs",
+      "services/sales/domain/src/orders.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/application/src/queries.rs"
     ],
     "test": "first_resolution_is_final",
     "examples": [
@@ -412,17 +465,32 @@
       "R-002",
       "R-003",
       "R-007",
-      "UC-003"
+      "UC-003",
+      "AGG-003",
+      "SM-001",
+      "VO-004",
+      "VO-005",
+      "WF-005",
+      "WF-006",
+      "WF-008",
+      "WF-017",
+      "WF-019"
     ],
-    "owner": "Sales"
+    "owner": "Sales",
+    "tests": [
+      "answer_returns_only_the_committed_decision",
+      "withdrawn_before_opening_is_never_a_customer_measurement"
+    ]
   },
   "BR-005": {
     "evidence": [
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "contracts/storage.json",
       "tests/storage.mjs",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs"
     ],
     "test": "receipts",
     "examples": [
@@ -467,7 +535,13 @@
       "FR-006",
       "R-004",
       "R-005",
-      "UC-004"
+      "UC-004",
+      "AGG-003",
+      "SM-002",
+      "WF-009",
+      "WF-010",
+      "WF-018",
+      "QRY-003"
     ],
     "owner": "Sales",
     "tests": [
@@ -477,10 +551,11 @@
   "BR-006": {
     "evidence": [
       "app/src/identity.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/access.mjs",
       "app/src/web.rs",
-      "contracts/openapi.json"
+      "contracts/openapi.json",
+      "services/sales/domain/src/workflows/answer.rs"
     ],
     "test": "owner_and_exact_pack_are_required",
     "links": [
@@ -495,7 +570,11 @@
       "R-008",
       "UC-004",
       "UC-012",
-      "UC-015"
+      "UC-015",
+      "WF-005",
+      "QRY-001",
+      "QRY-002",
+      "QRY-006"
     ],
     "owner": "Shared"
   },
@@ -509,12 +588,16 @@
       "services/messages/src/lib.rs",
       "services/sales/application/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/decisions/tests/handoff.rs",
       "tests/evolution.mjs",
       "tests/features/pickup.feature",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/kernel/src/lib.rs"
     ],
     "test": "advance_preference_is_an_exact_bound",
     "examples": [
@@ -556,7 +639,11 @@
       "FR-008",
       "R-002",
       "R-004",
-      "UC-005"
+      "UC-005",
+      "AGG-002",
+      "WF-004",
+      "WF-007",
+      "WF-015"
     ],
     "owner": "Sales",
     "symbols": [
@@ -577,7 +664,13 @@
       "services/messages/src/lib.rs",
       "services/sales/domain/src/lib.rs",
       "contracts/openapi.json",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/sales/application/src/commands.rs",
+      "services/kernel/src/lib.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "tests/decisions/tests/operations.rs",
+      "contracts/examples.json",
+      "tests/contracts.mjs"
     ],
     "test": "lossless_wire",
     "examples": [
@@ -621,9 +714,15 @@
       "C-016",
       "FR-002",
       "FR-011",
-      "UC-007"
+      "UC-007",
+      "VO-001",
+      "WF-002"
     ],
-    "owner": "Shared"
+    "owner": "Shared",
+    "tests": [
+      "commercial_quantities_and_prices_have_distinct_scales",
+      "customer_command_examples_cover_all_wire_actions"
+    ]
   },
   "BR-009": {
     "evidence": [
@@ -637,7 +736,10 @@
       "services/sales/infra/migrations/001.sql",
       "services/ports/src/lib.rs",
       "services/fulfillment/infra/src/lib.rs",
-      "services/fulfillment/infra/migrations/001.sql"
+      "services/fulfillment/infra/migrations/001.sql",
+      "tests/decisions/tests/operations.rs",
+      "services/fulfillment/application/tests/input.rs",
+      "contracts/openapi.json"
     ],
     "test": "intent_keys_are_scoped",
     "links": [
@@ -647,9 +749,28 @@
       "FR-010",
       "FR-011",
       "QA-003",
-      "UC-001"
+      "UC-001",
+      "CMD-001",
+      "CMD-002",
+      "CMD-003",
+      "CMD-004",
+      "CMD-005",
+      "CMD-012",
+      "CMD-013",
+      "CMD-014",
+      "CMD-015",
+      "CMD-016",
+      "CMD-017",
+      "CMD-018"
     ],
-    "owner": "Shared"
+    "owner": "Shared",
+    "tests": [
+      "translated_commands_preserve_an_existing_claim",
+      "replay_does_not_expose_legacy_outbox_positions",
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity",
+      "receipts_admit_only_customer_answer_outcomes"
+    ]
   },
   "C-001": {
     "evidence": [
@@ -660,7 +781,9 @@
     "links": [
       "BR-001",
       "CTX-001",
-      "UC-006"
+      "UC-006",
+      "AGG-001",
+      "VO-001"
     ],
     "owner": "Sales"
   },
@@ -673,7 +796,8 @@
     "links": [
       "BR-001",
       "CTX-001",
-      "UC-007"
+      "UC-007",
+      "AGG-002"
     ],
     "owner": "Sales"
   },
@@ -681,7 +805,8 @@
     "evidence": [
       "services/messages/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-001",
@@ -701,7 +826,9 @@
     "links": [
       "BR-005",
       "CTX-001",
-      "R-004"
+      "R-004",
+      "AGG-003",
+      "VO-006"
     ],
     "owner": "Sales"
   },
@@ -714,21 +841,26 @@
     "links": [
       "BR-005",
       "CTX-001",
-      "UC-004"
+      "UC-004",
+      "VO-001"
     ],
     "owner": "Sales"
   },
   "C-006": {
     "evidence": [
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/recovery.mjs"
     ],
     "links": [
       "BR-004",
       "CTX-001",
       "EV-007",
-      "EV-008"
+      "EV-008",
+      "AGG-003",
+      "SM-001",
+      "VO-004",
+      "VO-005"
     ],
     "owner": "Sales"
   },
@@ -743,7 +875,8 @@
       "BR-005",
       "CTX-001",
       "EV-013",
-      "EV-014"
+      "EV-014",
+      "SM-002"
     ],
     "owner": "Sales"
   },
@@ -758,34 +891,39 @@
       "BR-002",
       "CTX-002",
       "R-005",
-      "UC-002"
+      "UC-002",
+      "AGG-004",
+      "VO-006"
     ],
     "owner": "Fulfillment"
   },
   "C-009": {
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "tests/journey.mjs"
     ],
     "links": [
       "BR-002",
       "CTX-002",
-      "EV-004"
+      "EV-004",
+      "AGG-004"
     ],
     "owner": "Fulfillment"
   },
   "C-010": {
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "tests/recovery.mjs"
     ],
     "links": [
       "BR-003",
       "CTX-002",
       "EV-005",
-      "UC-010"
+      "UC-010",
+      "SM-003",
+      "VO-002"
     ],
     "owner": "Fulfillment"
   },
@@ -793,13 +931,15 @@
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
       "app/resources/views/picker.html",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/workflows/packing.rs"
     ],
     "links": [
       "BR-003",
       "BR-004",
       "CTX-002",
-      "EV-009"
+      "EV-009",
+      "WF-016"
     ],
     "owner": "Fulfillment"
   },
@@ -807,13 +947,14 @@
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs"
+      "tests/decisions/tests/consent.rs"
     ],
     "links": [
       "BR-005",
       "CTX-002",
       "EV-011",
-      "EV-012"
+      "EV-012",
+      "SM-004"
     ],
     "owner": "Fulfillment"
   },
@@ -854,7 +995,11 @@
       "services/support/src/lib.rs",
       "app/src/delivery.rs",
       "contracts/events.schema.json",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/kernel/src/lib.rs",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs",
+      "services/messages/src/v1.rs"
     ],
     "links": [
       "ADR-002",
@@ -875,22 +1020,45 @@
       "EV-012",
       "EV-013",
       "EV-014",
-      "QA-003"
+      "QA-003",
+      "IE-001",
+      "IE-002",
+      "IE-003",
+      "IE-004",
+      "IE-005",
+      "IE-006",
+      "IE-007",
+      "IE-008",
+      "IE-009",
+      "IE-010",
+      "IE-011",
+      "IE-012",
+      "IE-013",
+      "IE-014"
     ],
-    "owner": "Shared"
+    "owner": "Shared",
+    "tests": [
+      "invalid_measurements_and_packs_fail_event_admission"
+    ],
+    "symbols": [
+      "services/ports/src/lib.rs#validate"
+    ]
   },
   "C-016": {
     "evidence": [
       "services/messages/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "ADR-005",
       "BR-005",
       "BR-008",
       "CTX-001",
-      "CTX-002"
+      "CTX-002",
+      "VO-002",
+      "VO-003"
     ],
     "owner": "Shared"
   },
@@ -924,7 +1092,8 @@
       "GOV-001",
       "R-001",
       "R-002",
-      "R-004"
+      "R-004",
+      "ADR-010"
     ],
     "owner": "Sales"
   },
@@ -955,7 +1124,8 @@
       "GOV-001",
       "R-001",
       "R-003",
-      "R-005"
+      "R-005",
+      "ADR-010"
     ],
     "owner": "Fulfillment"
   },
@@ -966,13 +1136,19 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/catalogue.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-015",
       "FR-001",
       "R-008",
-      "UC-006"
+      "UC-006",
+      "IE-001",
+      "WF-001"
     ],
     "owner": "Sales"
   },
@@ -983,13 +1159,20 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-015",
       "R-008",
       "UC-007",
-      "UC-008"
+      "UC-008",
+      "IE-002",
+      "WF-002",
+      "WF-003"
     ],
     "owner": "Sales"
   },
@@ -1006,7 +1189,11 @@
       "tests/features/pickup.feature",
       "tests/recovery.mjs",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-001",
@@ -1015,7 +1202,9 @@
       "C-015",
       "R-001",
       "R-008",
-      "UC-001"
+      "UC-001",
+      "IE-003",
+      "WF-004"
     ],
     "owner": "Sales"
   },
@@ -1026,7 +1215,13 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/fulfillment/domain/src/lib.rs"
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/src/events.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-009",
@@ -1036,7 +1231,19 @@
       "R-005",
       "R-008",
       "UC-002",
-      "UC-009"
+      "UC-009",
+      "IE-004",
+      "WF-011",
+      "WF-012",
+      "WF-013",
+      "WF-014",
+      "WF-015",
+      "WF-016",
+      "WF-017",
+      "WF-018",
+      "WF-019",
+      "WF-020",
+      "WF-021"
     ],
     "owner": "Fulfillment"
   },
@@ -1047,7 +1254,11 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/fulfillment/domain/src/lib.rs"
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/src/events.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-003",
@@ -1055,7 +1266,9 @@
       "C-015",
       "R-002",
       "R-008",
-      "UC-010"
+      "UC-010",
+      "IE-005",
+      "WF-015"
     ],
     "owner": "Fulfillment"
   },
@@ -1066,13 +1279,19 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/fulfillment/domain/src/lib.rs"
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/src/events.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-015",
       "R-002",
       "R-008",
-      "UC-011"
+      "UC-011",
+      "IE-006",
+      "WF-017"
     ],
     "owner": "Fulfillment"
   },
@@ -1083,14 +1302,20 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-006",
       "C-015",
       "R-002",
       "R-006",
-      "R-008"
+      "R-008",
+      "IE-007",
+      "WF-007"
     ],
     "owner": "Sales"
   },
@@ -1101,7 +1326,15 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs",
+      "services/ports/src/lib.rs",
+      "services/support/src/lib.rs",
+      "contracts/openapi.json"
     ],
     "links": [
       "BR-004",
@@ -1113,9 +1346,16 @@
       "R-007",
       "R-008",
       "UC-003",
-      "UC-013"
+      "UC-013",
+      "IE-008",
+      "WF-005",
+      "WF-006",
+      "WF-008"
     ],
-    "owner": "Sales"
+    "owner": "Sales",
+    "tests": [
+      "receipts_admit_only_customer_answer_outcomes"
+    ]
   },
   "EV-009": {
     "evidence": [
@@ -1124,7 +1364,12 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/fulfillment/domain/src/lib.rs"
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/src/events.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-003",
@@ -1133,7 +1378,11 @@
       "R-003",
       "R-004",
       "R-008",
-      "UC-010"
+      "UC-010",
+      "IE-009",
+      "WF-015",
+      "WF-016",
+      "WF-019"
     ],
     "owner": "Fulfillment"
   },
@@ -1144,13 +1393,20 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-015",
       "R-004",
       "R-008",
-      "UC-004"
+      "UC-004",
+      "IE-010",
+      "WF-009",
+      "WF-010"
     ],
     "owner": "Sales"
   },
@@ -1161,7 +1417,11 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/fulfillment/domain/src/lib.rs"
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/src/events.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-005",
@@ -1169,7 +1429,9 @@
       "C-015",
       "R-004",
       "R-008",
-      "UC-014"
+      "UC-014",
+      "IE-011",
+      "WF-018"
     ],
     "owner": "Fulfillment"
   },
@@ -1180,14 +1442,20 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-012",
       "C-015",
       "R-004",
       "R-005",
-      "R-008"
+      "R-008",
+      "IE-012",
+      "WF-010"
     ],
     "owner": "Sales"
   },
@@ -1198,14 +1466,20 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-007",
       "C-015",
       "R-004",
       "R-005",
-      "R-008"
+      "R-008",
+      "IE-013",
+      "WF-010"
     ],
     "owner": "Sales"
   },
@@ -1216,14 +1490,20 @@
       "app/src/delivery.rs",
       "tests/contracts.mjs",
       "tests/recovery.mjs",
-      "services/sales/domain/src/lib.rs"
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/events.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "C-007",
       "C-015",
       "R-004",
       "R-005",
-      "R-008"
+      "R-008",
+      "IE-014",
+      "WF-010"
     ],
     "owner": "Sales"
   },
@@ -1268,7 +1548,7 @@
       "app/resources/views/picker.html",
       "services/fulfillment/application/src/lib.rs",
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "tests/features/pickup.feature",
       "tests/journey.mjs",
       "tests/recovery.mjs",
@@ -1288,7 +1568,7 @@
     "evidence": [
       "app/resources/views/picker.html",
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "tests/features/pickup.feature",
       "tests/recovery.mjs",
       "tests/scenarios.py",
@@ -1310,7 +1590,7 @@
       "contracts/events.schema.json",
       "contracts/openapi.json",
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/features/pickup.feature",
       "tests/recovery.mjs",
       "tests/scenarios.py",
@@ -1377,12 +1657,13 @@
       "services/messages/src/lib.rs",
       "services/sales/application/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/decisions/tests/handoff.rs",
       "tests/evolution.mjs",
       "tests/features/pickup.feature",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-007",
@@ -1585,7 +1866,11 @@
       "services/fulfillment/domain/src/lib.rs",
       "app/src/delivery.rs",
       "services/support/src/lib.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs",
+      "services/messages/src/v1.rs"
     ],
     "links": [
       "BR-002",
@@ -1595,15 +1880,24 @@
       "EV-004",
       "FR-003",
       "FR-010",
-      "UC-001"
+      "UC-001",
+      "IE-003",
+      "IE-004",
+      "CMD-011",
+      "WF-011"
     ],
-    "owner": "Fulfillment"
+    "owner": "Fulfillment",
+    "tests": [
+      "translated_commands_preserve_an_existing_claim",
+      "malformed_placements_never_reach_preparation"
+    ]
   },
   "R-002": {
     "evidence": [
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
-      "tests/recovery.mjs"
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/workflows/preparation.rs"
     ],
     "links": [
       "BR-003",
@@ -1615,15 +1909,24 @@
       "EV-007",
       "EV-008",
       "FR-005",
-      "UC-011"
+      "UC-011",
+      "IE-005",
+      "IE-006",
+      "IE-007",
+      "IE-008",
+      "CMD-007",
+      "WF-007",
+      "CMD-008",
+      "WF-008"
     ],
     "owner": "Sales"
   },
   "R-003": {
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/workflows/reactions.rs"
     ],
     "links": [
       "BR-002",
@@ -1633,15 +1936,21 @@
       "EV-008",
       "EV-009",
       "FR-004",
-      "FR-005"
+      "FR-005",
+      "IE-004",
+      "IE-008",
+      "IE-009",
+      "CMD-019",
+      "WF-019"
     ],
     "owner": "Fulfillment"
   },
   "R-004": {
     "evidence": [
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
-      "tests/journey.mjs"
+      "tests/decisions/tests/consent.rs",
+      "tests/journey.mjs",
+      "services/sales/domain/src/workflows/preparation.rs"
     ],
     "links": [
       "BR-003",
@@ -1656,15 +1965,26 @@
       "EV-013",
       "EV-014",
       "FR-006",
-      "UC-014"
+      "UC-014",
+      "IE-009",
+      "IE-010",
+      "IE-011",
+      "IE-012",
+      "IE-013",
+      "IE-014",
+      "CMD-009",
+      "WF-009",
+      "CMD-010",
+      "WF-010"
     ],
     "owner": "Sales"
   },
   "R-005": {
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/workflows/reactions.rs"
     ],
     "links": [
       "BR-005",
@@ -1674,7 +1994,15 @@
       "EV-012",
       "EV-013",
       "EV-014",
-      "FR-006"
+      "FR-006",
+      "IE-004",
+      "IE-012",
+      "IE-013",
+      "IE-014",
+      "CMD-020",
+      "WF-020",
+      "CMD-021",
+      "WF-021"
     ],
     "owner": "Fulfillment"
   },
@@ -1692,7 +2020,10 @@
       "EV-007",
       "EV-008",
       "FR-009",
-      "QA-003"
+      "QA-003",
+      "IE-007",
+      "IE-008",
+      "QRY-004"
     ],
     "owner": "Shared",
     "tests": [
@@ -1703,7 +2034,8 @@
     "evidence": [
       "app/src/jobs.rs",
       "services/sales/application/src/lib.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/sales/domain/src/workflows/answer.rs"
     ],
     "links": [
       "ADR-004",
@@ -1711,7 +2043,10 @@
       "EV-008",
       "FR-005",
       "FR-012",
-      "UC-013"
+      "UC-013",
+      "IE-008",
+      "WF-006",
+      "QRY-005"
     ],
     "owner": "Sales"
   },
@@ -1740,7 +2075,21 @@
       "EV-013",
       "EV-014",
       "FR-009",
-      "QA-001"
+      "QA-001",
+      "IE-001",
+      "IE-002",
+      "IE-003",
+      "IE-004",
+      "IE-005",
+      "IE-006",
+      "IE-007",
+      "IE-008",
+      "IE-009",
+      "IE-010",
+      "IE-011",
+      "IE-012",
+      "IE-013",
+      "IE-014"
     ],
     "owner": "Shared"
   },
@@ -1767,7 +2116,8 @@
       "app/resources/views/market.html",
       "services/sales/domain/src/lib.rs",
       "contracts/openapi.json",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/sales/domain/src/workflows/basket.rs"
     ],
     "links": [
       "BR-001",
@@ -1775,7 +2125,9 @@
       "EV-003",
       "FR-002",
       "R-001",
-      "UC-005"
+      "UC-005",
+      "CMD-004",
+      "WF-004"
     ],
     "owner": "Sales"
   },
@@ -1788,39 +2140,54 @@
       "tests/journey.mjs",
       "tests/recovery.mjs",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/fulfillment/domain/src/workflows/mod.rs"
     ],
     "links": [
       "BR-002",
       "C-008",
       "EV-004",
-      "FR-003"
+      "FR-003",
+      "CMD-012",
+      "WF-012",
+      "QRY-006"
     ],
     "owner": "Fulfillment"
   },
   "UC-003": {
     "evidence": [
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "app/src/web.rs",
       "contracts/openapi.json",
       "app/resources/views/orders.html",
       "tests/recovery.mjs",
-      "app/tests/deadlines.rs"
+      "app/tests/deadlines.rs",
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/ports/src/lib.rs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "BR-004",
       "EV-008",
-      "FR-005"
+      "FR-005",
+      "CMD-005",
+      "WF-005"
     ],
-    "owner": "Sales"
+    "owner": "Sales",
+    "tests": [
+      "receipts_admit_only_customer_answer_outcomes"
+    ]
   },
   "UC-004": {
     "evidence": [
       "services/sales/application/src/lib.rs",
       "contracts/openapi.json",
       "app/resources/views/orders.html",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "tests/decisions/tests/operations.rs",
+      "services/sales/application/src/queries.rs",
+      "services/sales/infra/src/reads.rs"
     ],
     "links": [
       "BR-005",
@@ -1829,9 +2196,16 @@
       "EV-010",
       "FR-006",
       "FR-008",
-      "UX-004"
+      "UX-004",
+      "QRY-003"
     ],
-    "owner": "Sales"
+    "owner": "Sales",
+    "tests": [
+      "customer_orders_and_shop_use_the_same_latest_visible_measurement"
+    ],
+    "symbols": [
+      "services/sales/infra/src/reads.rs#list_my_orders"
+    ]
   },
   "UC-005": {
     "evidence": [
@@ -1843,17 +2217,20 @@
       "services/messages/src/lib.rs",
       "services/sales/application/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "services/sales/domain/tests/consent.rs",
+      "tests/decisions/tests/consent.rs",
       "tests/decisions/tests/handoff.rs",
       "tests/evolution.mjs",
       "tests/features/pickup.feature",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/kernel/src/lib.rs"
     ],
     "links": [
       "BR-007",
       "FR-008",
-      "UC-001"
+      "UC-001",
+      "WF-004"
     ],
     "owner": "Sales",
     "symbols": [
@@ -1874,13 +2251,17 @@
       "app/resources/views/merchant.html",
       "services/sales/domain/src/lib.rs",
       "tests/evolution.mjs",
-      "tests/interaction.mjs"
+      "tests/interaction.mjs",
+      "services/sales/domain/src/workflows/catalogue.rs"
     ],
     "links": [
       "C-001",
       "EV-001",
       "FR-001",
-      "UX-002"
+      "UX-002",
+      "CMD-001",
+      "WF-001",
+      "QRY-002"
     ],
     "owner": "Sales"
   },
@@ -1889,13 +2270,17 @@
       "services/sales/domain/src/lib.rs",
       "app/resources/views/market.html",
       "contracts/openapi.json",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "services/sales/domain/src/workflows/basket.rs"
     ],
     "links": [
       "BR-008",
       "C-002",
       "EV-002",
-      "FR-002"
+      "FR-002",
+      "CMD-002",
+      "WF-002",
+      "QRY-001"
     ],
     "owner": "Sales"
   },
@@ -1904,12 +2289,15 @@
       "services/sales/domain/src/lib.rs",
       "app/resources/views/market.html",
       "tests/journey.mjs",
-      "services/sales/domain/tests/consent.rs"
+      "tests/decisions/tests/consent.rs",
+      "services/sales/domain/src/workflows/basket.rs"
     ],
     "links": [
       "BR-001",
       "EV-002",
-      "FR-002"
+      "FR-002",
+      "CMD-003",
+      "WF-003"
     ],
     "owner": "Sales"
   },
@@ -1917,16 +2305,22 @@
     "evidence": [
       "app/resources/views/picker.html",
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "tests/features/pickup.feature",
       "tests/recovery.mjs",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/fulfillment/domain/src/workflows/mod.rs"
     ],
     "links": [
       "BR-002",
       "EV-004",
-      "FR-003"
+      "FR-003",
+      "CMD-013",
+      "WF-013",
+      "CMD-014",
+      "WF-014",
+      "QRY-006"
     ],
     "owner": "Fulfillment"
   },
@@ -1934,33 +2328,44 @@
     "evidence": [
       "app/resources/views/picker.html",
       "services/fulfillment/domain/src/lib.rs",
-      "services/fulfillment/domain/tests/assignment.rs",
+      "tests/decisions/tests/assignment.rs",
       "tests/features/pickup.feature",
       "tests/recovery.mjs",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/fulfillment/domain/src/workflows/packing.rs"
     ],
     "links": [
       "BR-003",
       "C-010",
       "EV-005",
       "EV-009",
-      "FR-004"
+      "FR-004",
+      "CMD-015",
+      "WF-015",
+      "CMD-016",
+      "WF-016"
     ],
-    "owner": "Fulfillment"
+    "owner": "Fulfillment",
+    "tests": [
+      "existing_line_state_takes_precedence_over_quantity_bounds"
+    ]
   },
   "UC-011": {
     "evidence": [
       "services/fulfillment/domain/src/lib.rs",
       "app/resources/views/picker.html",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/fulfillment/domain/src/workflows/mod.rs"
     ],
     "links": [
       "BR-003",
       "EV-006",
       "FR-004",
       "FR-005",
-      "R-002"
+      "R-002",
+      "CMD-017",
+      "WF-017"
     ],
     "owner": "Fulfillment"
   },
@@ -1986,13 +2391,16 @@
       "app/src/jobs.rs",
       "services/sales/application/src/lib.rs",
       "services/sales/domain/src/lib.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/sales/domain/src/workflows/answer.rs"
     ],
     "links": [
       "EV-008",
       "FR-005",
       "FR-012",
-      "R-007"
+      "R-007",
+      "CMD-006",
+      "WF-006"
     ],
     "owner": "Sales"
   },
@@ -2004,12 +2412,15 @@
       "tests/features/pickup.feature",
       "tests/recovery.mjs",
       "tests/scenarios.py",
-      "tests/scenarios.json"
+      "tests/scenarios.json",
+      "services/fulfillment/domain/src/workflows/mod.rs"
     ],
     "links": [
       "EV-011",
       "FR-006",
-      "R-004"
+      "R-004",
+      "CMD-018",
+      "WF-018"
     ],
     "owner": "Fulfillment"
   },
@@ -2019,16 +2430,21 @@
       "contracts/refusals.json",
       "app/src/web.rs",
       "tests/journey.mjs",
-      "tests/pkce.mjs"
+      "tests/pkce.mjs",
+      "services/ports/src/lib.rs"
     ],
     "links": [
       "ADR-003",
       "BR-006",
       "FR-007",
       "FR-008",
-      "FR-011"
+      "FR-011",
+      "QRY-001"
     ],
-    "owner": "Shared"
+    "owner": "Shared",
+    "tests": [
+      "replay_does_not_expose_legacy_outbox_positions"
+    ]
   },
   "UC-016": {
     "evidence": [
@@ -2137,5 +2553,1706 @@
       "UC-004"
     ],
     "owner": "Sales"
+  },
+  "IE-001": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "EV-001",
+      "C-015",
+      "R-008"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip"
+    ]
+  },
+  "IE-002": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "EV-002",
+      "C-015",
+      "R-008"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip"
+    ]
+  },
+  "IE-003": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "EV-003",
+      "C-015",
+      "R-001",
+      "R-008",
+      "CMD-011",
+      "WF-011"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip",
+      "translated_commands_preserve_an_existing_claim",
+      "malformed_placements_never_reach_preparation"
+    ]
+  },
+  "IE-004": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "EV-004",
+      "C-015",
+      "R-001",
+      "R-003",
+      "R-005",
+      "R-008"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "version_one_payloads_round_trip"
+    ]
+  },
+  "IE-005": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "EV-005",
+      "C-015",
+      "R-002",
+      "R-008",
+      "CMD-007",
+      "WF-007"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "version_one_payloads_round_trip",
+      "invalid_measurements_and_packs_fail_event_admission"
+    ],
+    "symbols": [
+      "services/ports/src/lib.rs#validate"
+    ]
+  },
+  "IE-006": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs",
+      "tests/decisions/tests/consent.rs"
+    ],
+    "links": [
+      "EV-006",
+      "C-015",
+      "R-002",
+      "R-008",
+      "CMD-008",
+      "WF-008"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "version_one_payloads_round_trip",
+      "invalid_measurements_and_packs_fail_event_admission",
+      "withdrawals_require_a_weighed_line_and_positive_version",
+      "withdrawal_before_opening_survives_redelivery"
+    ],
+    "symbols": [
+      "services/ports/src/lib.rs#validate"
+    ]
+  },
+  "IE-007": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "EV-007",
+      "C-015",
+      "R-002",
+      "R-006",
+      "R-008"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip"
+    ]
+  },
+  "IE-008": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "EV-008",
+      "C-015",
+      "R-002",
+      "R-003",
+      "R-006",
+      "R-007",
+      "R-008",
+      "CMD-019",
+      "WF-019"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip",
+      "answer_returns_only_the_committed_decision",
+      "invalid_measurements_and_packs_fail_event_admission"
+    ],
+    "symbols": [
+      "services/ports/src/lib.rs#validate"
+    ]
+  },
+  "IE-009": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "EV-009",
+      "C-015",
+      "R-003",
+      "R-004",
+      "R-008",
+      "CMD-009",
+      "WF-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "version_one_payloads_round_trip",
+      "invalid_measurements_and_packs_fail_event_admission"
+    ],
+    "symbols": [
+      "services/ports/src/lib.rs#validate"
+    ]
+  },
+  "IE-010": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "EV-010",
+      "C-015",
+      "R-004",
+      "R-008"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip"
+    ]
+  },
+  "IE-011": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "EV-011",
+      "C-015",
+      "R-004",
+      "R-008",
+      "CMD-010",
+      "WF-010"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "version_one_payloads_round_trip",
+      "invalid_measurements_and_packs_fail_event_admission"
+    ],
+    "symbols": [
+      "services/ports/src/lib.rs#validate"
+    ]
+  },
+  "IE-012": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "EV-012",
+      "C-015",
+      "R-004",
+      "R-005",
+      "R-008",
+      "CMD-020",
+      "WF-020"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip"
+    ]
+  },
+  "IE-013": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs"
+    ],
+    "links": [
+      "EV-013",
+      "C-015",
+      "R-004",
+      "R-005",
+      "R-008",
+      "CMD-021",
+      "WF-021"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip",
+      "invalid_measurements_and_packs_fail_event_admission"
+    ],
+    "symbols": [
+      "services/ports/src/lib.rs#validate"
+    ]
+  },
+  "IE-014": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/messages/src/lib.rs",
+      "contracts/events.schema.json",
+      "tests/contracts.mjs",
+      "app/src/delivery.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/kernel/src/lib.rs",
+      "services/messages/src/v1.rs",
+      "contracts/event-examples.json",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "EV-014",
+      "C-015",
+      "R-004",
+      "R-005",
+      "R-008",
+      "CMD-021",
+      "WF-021"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "version_one_payloads_round_trip"
+    ]
+  },
+  "ADR-010": {
+    "evidence": [
+      "docs/architecture.md",
+      "services/sales/application/src/lib.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "tests/drift.py",
+      "project.toml",
+      "kit/check.py",
+      "services/kernel/Cargo.toml",
+      "services/messages/Cargo.toml",
+      "services/ports/Cargo.toml"
+    ],
+    "links": [
+      "ADR-001",
+      "ADR-002",
+      "ADR-004",
+      "ADR-006",
+      "CTX-001",
+      "CTX-002",
+      "AGG-001",
+      "AGG-002",
+      "AGG-003",
+      "AGG-004",
+      "QRY-001",
+      "QRY-002",
+      "QRY-003",
+      "QRY-004",
+      "QRY-005",
+      "QRY-006"
+    ],
+    "owner": "Shared"
+  },
+  "AGG-001": {
+    "evidence": [
+      "services/sales/domain/src/workflows/catalogue.rs",
+      "services/sales/infra/src/lib.rs"
+    ],
+    "links": [
+      "C-001",
+      "BR-001",
+      "ADR-010",
+      "WF-001"
+    ],
+    "owner": "Sales"
+  },
+  "AGG-002": {
+    "evidence": [
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/sales/infra/src/lib.rs"
+    ],
+    "links": [
+      "C-002",
+      "BR-001",
+      "BR-007",
+      "ADR-010",
+      "WF-002",
+      "WF-003",
+      "WF-004"
+    ],
+    "owner": "Sales"
+  },
+  "AGG-003": {
+    "evidence": [
+      "services/sales/domain/src/orders.rs",
+      "services/sales/infra/src/lib.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/domain/src/workflows/preparation.rs"
+    ],
+    "links": [
+      "C-004",
+      "C-006",
+      "BR-004",
+      "BR-005",
+      "SM-001",
+      "SM-002",
+      "ADR-010",
+      "WF-004",
+      "WF-005",
+      "WF-006",
+      "WF-007",
+      "WF-008",
+      "WF-009",
+      "WF-010"
+    ],
+    "owner": "Sales"
+  },
+  "AGG-004": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs"
+    ],
+    "links": [
+      "C-008",
+      "C-009",
+      "BR-002",
+      "BR-003",
+      "SM-003",
+      "SM-004",
+      "ADR-010",
+      "WF-011",
+      "WF-012",
+      "WF-013",
+      "WF-014",
+      "WF-015",
+      "WF-016",
+      "WF-017",
+      "WF-018",
+      "WF-019",
+      "WF-020",
+      "WF-021"
+    ],
+    "owner": "Fulfillment"
+  },
+  "SM-001": {
+    "evidence": [
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/domain/src/orders.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/application/src/queries.rs"
+    ],
+    "links": [
+      "AGG-003",
+      "BR-004",
+      "C-006",
+      "WF-005",
+      "WF-006",
+      "WF-007",
+      "WF-008",
+      "QRY-003"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "stored_orders_feed_both_models_without_changing_the_snapshot",
+      "withdrawn_before_opening_is_never_a_customer_measurement"
+    ]
+  },
+  "SM-002": {
+    "evidence": [
+      "services/sales/domain/src/orders.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/infra/src/storage.rs"
+    ],
+    "links": [
+      "AGG-003",
+      "BR-005",
+      "C-007",
+      "WF-010"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "stored_orders_feed_both_models_without_changing_the_snapshot"
+    ]
+  },
+  "SM-003": {
+    "evidence": [
+      "services/fulfillment/domain/src/lib.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/infra/src/storage.rs",
+      "tests/decisions/tests/assignment.rs"
+    ],
+    "links": [
+      "AGG-004",
+      "BR-003",
+      "C-010",
+      "WF-015",
+      "WF-016",
+      "WF-017",
+      "WF-019"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "legacy_flags_round_trip_through_a_single_pack_state",
+      "existing_line_state_takes_precedence_over_quantity_bounds"
+    ]
+  },
+  "SM-004": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/infra/src/storage.rs"
+    ],
+    "links": [
+      "AGG-004",
+      "BR-002",
+      "C-012",
+      "WF-011",
+      "WF-018",
+      "WF-020",
+      "WF-021"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "legacy_flags_round_trip_through_a_single_pack_state"
+    ]
+  },
+  "VO-001": {
+    "evidence": [
+      "services/kernel/src/lib.rs",
+      "services/sales/domain/src/lib.rs",
+      "services/sales/domain/src/workflows/catalogue.rs"
+    ],
+    "links": [
+      "C-001",
+      "C-005",
+      "BR-008",
+      "WF-001"
+    ],
+    "owner": "Shared",
+    "tests": [
+      "commercial_quantities_and_prices_have_distinct_scales"
+    ]
+  },
+  "VO-002": {
+    "evidence": [
+      "services/kernel/src/lib.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs"
+    ],
+    "links": [
+      "C-010",
+      "C-016",
+      "BR-003",
+      "WF-002",
+      "WF-015"
+    ],
+    "owner": "Shared",
+    "tests": [
+      "commercial_quantities_and_prices_have_distinct_scales"
+    ]
+  },
+  "VO-003": {
+    "evidence": [
+      "services/kernel/src/lib.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs"
+    ],
+    "links": [
+      "C-016",
+      "BR-003",
+      "WF-002",
+      "WF-015"
+    ],
+    "owner": "Shared",
+    "tests": [
+      "commercial_quantities_and_prices_have_distinct_scales"
+    ]
+  },
+  "VO-004": {
+    "evidence": [
+      "services/kernel/src/lib.rs",
+      "services/sales/domain/src/workflows/answer.rs",
+      "tests/decisions/tests/consent.rs"
+    ],
+    "links": [
+      "C-006",
+      "BR-004",
+      "WF-005",
+      "WF-006",
+      "QRY-004",
+      "CMD-008"
+    ],
+    "owner": "Shared",
+    "tests": [
+      "withdrawals_require_a_weighed_line_and_positive_version",
+      "withdrawal_before_opening_survives_redelivery"
+    ]
+  },
+  "VO-005": {
+    "evidence": [
+      "services/kernel/src/lib.rs",
+      "services/sales/domain/src/workflows/answer.rs"
+    ],
+    "links": [
+      "BR-004",
+      "C-006",
+      "WF-005",
+      "WF-006"
+    ],
+    "owner": "Shared"
+  },
+  "VO-006": {
+    "evidence": [
+      "services/kernel/src/lib.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs"
+    ],
+    "links": [
+      "C-004",
+      "C-008",
+      "WF-011"
+    ],
+    "owner": "Shared"
+  },
+  "CMD-001": {
+    "evidence": [
+      "services/sales/application/src/commands.rs",
+      "services/sales/domain/src/workflows/catalogue.rs",
+      "tests/decisions/tests/consent.rs",
+      "services/kernel/src/lib.rs"
+    ],
+    "links": [
+      "WF-001",
+      "UC-006",
+      "BR-009"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "catalogue_edits_and_refresh_respect_frozen_units",
+      "commercial_quantities_and_prices_have_distinct_scales"
+    ]
+  },
+  "WF-001": {
+    "evidence": [
+      "services/sales/domain/src/workflows/catalogue.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-001",
+      "UC-006",
+      "BR-001",
+      "VO-001",
+      "EV-001",
+      "AGG-001"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/catalogue.rs#edit_offer"
+    ],
+    "tests": [
+      "catalogue_edits_and_refresh_respect_frozen_units"
+    ]
+  },
+  "CMD-002": {
+    "evidence": [
+      "services/sales/application/src/commands.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "tests/decisions/tests/operations.rs",
+      "contracts/examples.json",
+      "tests/contracts.mjs",
+      "services/messages/src/lib.rs",
+      "contracts/openapi.json"
+    ],
+    "links": [
+      "WF-002",
+      "UC-007",
+      "BR-009"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "customer_command_examples_cover_all_wire_actions",
+      "reject_blank_targets_before_dispatch"
+    ]
+  },
+  "WF-002": {
+    "evidence": [
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-002",
+      "UC-007",
+      "BR-008",
+      "VO-002",
+      "VO-003",
+      "EV-002",
+      "AGG-002"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/basket.rs#change_basket"
+    ]
+  },
+  "CMD-003": {
+    "evidence": [
+      "services/sales/application/src/commands.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/decisions/tests/operations.rs",
+      "contracts/examples.json",
+      "tests/contracts.mjs"
+    ],
+    "links": [
+      "WF-003",
+      "UC-008",
+      "BR-009"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "catalogue_edits_and_refresh_respect_frozen_units",
+      "customer_command_examples_cover_all_wire_actions"
+    ]
+  },
+  "WF-003": {
+    "evidence": [
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-003",
+      "UC-008",
+      "BR-001",
+      "EV-002",
+      "AGG-002"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/basket.rs#change_basket"
+    ],
+    "tests": [
+      "catalogue_edits_and_refresh_respect_frozen_units"
+    ]
+  },
+  "CMD-004": {
+    "evidence": [
+      "services/sales/application/src/commands.rs",
+      "services/sales/domain/src/workflows/basket.rs",
+      "tests/decisions/tests/operations.rs",
+      "contracts/examples.json",
+      "tests/contracts.mjs"
+    ],
+    "links": [
+      "WF-004",
+      "UC-001",
+      "BR-009"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "customer_command_examples_cover_all_wire_actions"
+    ]
+  },
+  "WF-004": {
+    "evidence": [
+      "services/sales/domain/src/workflows/basket.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-004",
+      "UC-001",
+      "UC-005",
+      "BR-001",
+      "BR-007",
+      "AGG-003",
+      "EV-003",
+      "AGG-002"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/basket.rs#place_order"
+    ]
+  },
+  "CMD-005": {
+    "evidence": [
+      "services/sales/application/src/commands.rs",
+      "services/sales/domain/src/workflows/answer.rs",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs",
+      "services/support/src/lib.rs",
+      "contracts/openapi.json",
+      "contracts/examples.json",
+      "tests/contracts.mjs",
+      "services/messages/src/lib.rs"
+    ],
+    "links": [
+      "WF-005",
+      "UC-003",
+      "BR-009"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "answer_returns_only_the_committed_decision",
+      "receipts_admit_only_customer_answer_outcomes",
+      "customer_command_examples_cover_all_wire_actions",
+      "reject_blank_targets_before_dispatch"
+    ]
+  },
+  "WF-005": {
+    "evidence": [
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs",
+      "services/support/src/lib.rs",
+      "contracts/openapi.json"
+    ],
+    "links": [
+      "CMD-005",
+      "UC-003",
+      "BR-004",
+      "BR-006",
+      "VO-004",
+      "VO-005",
+      "SM-001",
+      "EV-008",
+      "AGG-003",
+      "QRY-003"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/answer.rs#answer_weight_proposal"
+    ],
+    "tests": [
+      "answer_returns_only_the_committed_decision",
+      "receipts_admit_only_customer_answer_outcomes"
+    ]
+  },
+  "CMD-006": {
+    "evidence": [
+      "services/sales/application/src/lib.rs",
+      "services/sales/domain/src/workflows/answer.rs"
+    ],
+    "links": [
+      "WF-006",
+      "UC-013"
+    ],
+    "owner": "Sales"
+  },
+  "WF-006": {
+    "evidence": [
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-006",
+      "UC-013",
+      "R-007",
+      "BR-004",
+      "VO-004",
+      "VO-005",
+      "SM-001",
+      "EV-008",
+      "AGG-003",
+      "QRY-005"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/answer.rs#expire_weight_proposal"
+    ]
+  },
+  "CMD-007": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs"
+    ],
+    "links": [
+      "WF-007",
+      "R-002",
+      "IE-005"
+    ],
+    "owner": "Sales"
+  },
+  "WF-007": {
+    "evidence": [
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-007",
+      "R-002",
+      "IE-005",
+      "BR-007",
+      "SM-001",
+      "EV-007",
+      "AGG-003"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/preparation.rs#open_weight_proposal"
+    ]
+  },
+  "CMD-008": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/domain/src/orders.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/application/src/queries.rs",
+      "tests/decisions/tests/consent.rs"
+    ],
+    "links": [
+      "WF-008",
+      "R-002",
+      "IE-006",
+      "VO-004"
+    ],
+    "owner": "Sales",
+    "tests": [
+      "withdrawn_before_opening_is_never_a_customer_measurement",
+      "withdrawals_require_a_weighed_line_and_positive_version",
+      "withdrawal_before_opening_survives_redelivery"
+    ]
+  },
+  "WF-008": {
+    "evidence": [
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs",
+      "services/sales/domain/src/orders.rs",
+      "services/sales/infra/src/storage.rs",
+      "services/sales/application/src/queries.rs"
+    ],
+    "links": [
+      "CMD-008",
+      "R-002",
+      "IE-006",
+      "BR-004",
+      "SM-001",
+      "EV-008",
+      "AGG-003",
+      "QRY-003"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/preparation.rs#withdraw_proposal"
+    ],
+    "tests": [
+      "withdrawn_before_opening_is_never_a_customer_measurement",
+      "withdrawals_require_a_weighed_line_and_positive_version",
+      "withdrawal_before_opening_survives_redelivery"
+    ]
+  },
+  "CMD-009": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs"
+    ],
+    "links": [
+      "WF-009",
+      "R-004",
+      "IE-009"
+    ],
+    "owner": "Sales"
+  },
+  "WF-009": {
+    "evidence": [
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-009",
+      "R-004",
+      "IE-009",
+      "BR-003",
+      "BR-005",
+      "EV-010",
+      "AGG-003"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/preparation.rs#record_progress"
+    ]
+  },
+  "CMD-010": {
+    "evidence": [
+      "services/sales/application/src/integration.rs",
+      "services/sales/domain/src/workflows/preparation.rs"
+    ],
+    "links": [
+      "WF-010",
+      "R-004",
+      "IE-011"
+    ],
+    "owner": "Sales"
+  },
+  "WF-010": {
+    "evidence": [
+      "services/sales/domain/src/workflows/preparation.rs",
+      "services/sales/application/src/lib.rs",
+      "services/sales/application/src/integration.rs",
+      "services/sales/infra/src/lib.rs",
+      "tests/decisions/tests/consent.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-010",
+      "R-004",
+      "IE-011",
+      "BR-005",
+      "SM-002",
+      "EV-010",
+      "EV-012",
+      "EV-013",
+      "EV-014",
+      "AGG-003"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/domain/src/workflows/preparation.rs#confirm_order"
+    ]
+  },
+  "CMD-011": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs",
+      "services/messages/src/v1.rs"
+    ],
+    "links": [
+      "WF-011",
+      "R-001",
+      "IE-003"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "translated_commands_preserve_an_existing_claim",
+      "malformed_placements_never_reach_preparation"
+    ]
+  },
+  "WF-011": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs",
+      "tests/decisions/tests/operations.rs",
+      "services/ports/src/lib.rs",
+      "services/messages/src/v1.rs"
+    ],
+    "links": [
+      "CMD-011",
+      "R-001",
+      "IE-003",
+      "VO-006",
+      "SM-004",
+      "EV-004",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/reactions.rs#start_preparation"
+    ],
+    "tests": [
+      "translated_commands_preserve_an_existing_claim",
+      "malformed_placements_never_reach_preparation"
+    ]
+  },
+  "CMD-012": {
+    "evidence": [
+      "services/fulfillment/application/src/commands.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/tests/input.rs",
+      "tests/decisions/tests/operations.rs",
+      "services/messages/src/lib.rs",
+      "contracts/openapi.json"
+    ],
+    "links": [
+      "WF-012",
+      "UC-002",
+      "BR-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity",
+      "reject_blank_targets_before_dispatch"
+    ]
+  },
+  "WF-012": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-012",
+      "UC-002",
+      "BR-002",
+      "EV-004",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/mod.rs#prepare"
+    ]
+  },
+  "CMD-013": {
+    "evidence": [
+      "services/fulfillment/application/src/commands.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/tests/input.rs"
+    ],
+    "links": [
+      "WF-013",
+      "UC-009",
+      "BR-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity"
+    ]
+  },
+  "WF-013": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-013",
+      "UC-009",
+      "BR-002",
+      "EV-004",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/mod.rs#prepare"
+    ]
+  },
+  "CMD-014": {
+    "evidence": [
+      "services/fulfillment/application/src/commands.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/tests/input.rs"
+    ],
+    "links": [
+      "WF-014",
+      "UC-009",
+      "BR-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity"
+    ]
+  },
+  "WF-014": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-014",
+      "UC-009",
+      "BR-002",
+      "EV-004",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/mod.rs#prepare"
+    ]
+  },
+  "CMD-015": {
+    "evidence": [
+      "services/fulfillment/application/src/commands.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/fulfillment/application/tests/input.rs"
+    ],
+    "links": [
+      "WF-015",
+      "UC-010",
+      "BR-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity"
+    ]
+  },
+  "WF-015": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-015",
+      "UC-010",
+      "BR-003",
+      "BR-007",
+      "VO-002",
+      "VO-003",
+      "SM-003",
+      "EV-004",
+      "EV-005",
+      "EV-009",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/packing.rs#record_pack"
+    ],
+    "tests": [
+      "existing_line_state_takes_precedence_over_quantity_bounds"
+    ]
+  },
+  "CMD-016": {
+    "evidence": [
+      "services/fulfillment/application/src/commands.rs",
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/fulfillment/application/tests/input.rs"
+    ],
+    "links": [
+      "WF-016",
+      "UC-010",
+      "BR-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity"
+    ]
+  },
+  "WF-016": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-016",
+      "UC-010",
+      "BR-003",
+      "C-011",
+      "SM-003",
+      "EV-004",
+      "EV-009",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/packing.rs#record_pack"
+    ]
+  },
+  "CMD-017": {
+    "evidence": [
+      "services/fulfillment/application/src/commands.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/tests/input.rs",
+      "tests/decisions/tests/operations.rs",
+      "services/messages/src/lib.rs",
+      "contracts/openapi.json"
+    ],
+    "links": [
+      "WF-017",
+      "UC-011",
+      "BR-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity",
+      "reject_blank_targets_before_dispatch"
+    ]
+  },
+  "WF-017": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-017",
+      "UC-011",
+      "BR-004",
+      "SM-003",
+      "EV-004",
+      "EV-006",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/mod.rs#prepare"
+    ]
+  },
+  "CMD-018": {
+    "evidence": [
+      "services/fulfillment/application/src/commands.rs",
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/tests/input.rs"
+    ],
+    "links": [
+      "WF-018",
+      "UC-014",
+      "BR-009"
+    ],
+    "owner": "Fulfillment",
+    "tests": [
+      "reject_ambiguous_picker_intent",
+      "picker_payloads_keep_the_original_command_identity"
+    ]
+  },
+  "WF-018": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/mod.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-018",
+      "UC-014",
+      "BR-005",
+      "SM-004",
+      "EV-004",
+      "EV-011",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/mod.rs#prepare"
+    ]
+  },
+  "CMD-019": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs"
+    ],
+    "links": [
+      "WF-019",
+      "R-003",
+      "IE-008"
+    ],
+    "owner": "Fulfillment"
+  },
+  "WF-019": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-019",
+      "R-003",
+      "IE-008",
+      "BR-004",
+      "SM-003",
+      "EV-004",
+      "EV-009",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/reactions.rs#apply_sales"
+    ]
+  },
+  "CMD-020": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs"
+    ],
+    "links": [
+      "WF-020",
+      "R-005",
+      "IE-012"
+    ],
+    "owner": "Fulfillment"
+  },
+  "WF-020": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-020",
+      "R-005",
+      "IE-012",
+      "SM-004",
+      "EV-004",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/reactions.rs#apply_sales"
+    ]
+  },
+  "CMD-021": {
+    "evidence": [
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/domain/src/workflows/reactions.rs"
+    ],
+    "links": [
+      "WF-021",
+      "R-005",
+      "IE-013",
+      "IE-014"
+    ],
+    "owner": "Fulfillment"
+  },
+  "WF-021": {
+    "evidence": [
+      "services/fulfillment/domain/src/workflows/reactions.rs",
+      "services/fulfillment/application/src/lib.rs",
+      "services/fulfillment/application/src/integration.rs",
+      "services/fulfillment/infra/src/lib.rs",
+      "tests/decisions/tests/assignment.rs",
+      "tests/recovery.mjs"
+    ],
+    "links": [
+      "CMD-021",
+      "R-005",
+      "IE-013",
+      "IE-014",
+      "SM-004",
+      "EV-004",
+      "AGG-004"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/domain/src/workflows/reactions.rs#apply_sales"
+    ]
+  },
+  "QRY-001": {
+    "evidence": [
+      "services/sales/application/src/queries.rs",
+      "services/sales/infra/src/reads.rs",
+      "app/src/web.rs",
+      "tests/journey.mjs",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "UC-015",
+      "UC-007",
+      "BR-006",
+      "ADR-010",
+      "QRY-003"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/infra/src/reads.rs#get_shop",
+      "services/sales/infra/src/reads.rs#list_my_orders"
+    ],
+    "tests": [
+      "customer_orders_and_shop_use_the_same_latest_visible_measurement"
+    ]
+  },
+  "QRY-002": {
+    "evidence": [
+      "services/sales/application/src/queries.rs",
+      "services/sales/infra/src/reads.rs",
+      "app/src/web.rs",
+      "tests/journey.mjs"
+    ],
+    "links": [
+      "UC-006",
+      "BR-006",
+      "ADR-010"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/infra/src/reads.rs#list_offers"
+    ]
+  },
+  "QRY-003": {
+    "evidence": [
+      "services/sales/application/src/queries.rs",
+      "services/sales/infra/src/reads.rs",
+      "app/src/web.rs",
+      "tests/journey.mjs",
+      "services/sales/domain/src/workflows/answer.rs",
+      "services/sales/domain/src/orders.rs",
+      "services/sales/infra/src/storage.rs",
+      "tests/decisions/tests/operations.rs"
+    ],
+    "links": [
+      "UC-004",
+      "BR-005",
+      "WF-005",
+      "QRY-001",
+      "ADR-010",
+      "WF-008",
+      "SM-001"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/application/src/queries.rs#list_my_orders",
+      "services/sales/infra/src/reads.rs#list_my_orders"
+    ],
+    "tests": [
+      "stored_orders_feed_both_models_without_changing_the_snapshot",
+      "customer_orders_and_shop_use_the_same_latest_visible_measurement",
+      "withdrawn_before_opening_is_never_a_customer_measurement"
+    ]
+  },
+  "QRY-004": {
+    "evidence": [
+      "services/sales/application/src/queries.rs",
+      "services/sales/infra/src/reads.rs",
+      "app/src/jobs.rs",
+      "tests/workflow.mjs"
+    ],
+    "links": [
+      "R-006",
+      "ADR-004",
+      "VO-004",
+      "ADR-010"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/infra/src/reads.rs#get_proposal"
+    ]
+  },
+  "QRY-005": {
+    "evidence": [
+      "services/sales/application/src/queries.rs",
+      "services/sales/infra/src/reads.rs",
+      "app/src/jobs.rs",
+      "tests/workflow.mjs",
+      "services/sales/domain/src/workflows/answer.rs"
+    ],
+    "links": [
+      "R-007",
+      "WF-006",
+      "ADR-010"
+    ],
+    "owner": "Sales",
+    "symbols": [
+      "services/sales/infra/src/reads.rs#list_due_proposals"
+    ]
+  },
+  "QRY-006": {
+    "evidence": [
+      "services/fulfillment/application/src/queries.rs",
+      "services/fulfillment/infra/src/reads.rs",
+      "app/src/web.rs",
+      "tests/journey.mjs",
+      "services/fulfillment/infra/src/storage.rs"
+    ],
+    "links": [
+      "UC-002",
+      "UC-009",
+      "BR-006",
+      "ADR-010"
+    ],
+    "owner": "Fulfillment",
+    "symbols": [
+      "services/fulfillment/infra/src/reads.rs#list_preparations"
+    ],
+    "tests": [
+      "legacy_flags_round_trip_through_a_single_pack_state"
+    ]
   }
 }

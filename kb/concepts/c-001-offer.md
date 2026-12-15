@@ -4,7 +4,7 @@ title: "Offer"
 description: "A product currently offered by the store under explicit terms."
 tags: [sales, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-001"
 x-spec-owner: "Sales"
 ---
@@ -17,3 +17,5 @@ The product ID survives withdrawal and republication. The terms are the displaye
 - [BR-001 · Agreed terms](../rules/br-001-agreed-terms.md)
 - [CTX-001 · Sales](../contexts/ctx-001-sales.md)
 - [UC-006 · Edit an offer](../operations/uc-006-edit-an-offer.md)
+- [AGG-001 · Catalogue offer](../aggregates/agg-001-catalogue-offer.md)
+- [VO-001 · Money](../values/vo-001-money.md)

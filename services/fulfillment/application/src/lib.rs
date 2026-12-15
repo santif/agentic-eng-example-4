@@ -1,54 +1,59 @@
-//! Typed use cases. Only the repository port may obtain state, time and effects.
+//! Picker actions and incoming facts share one versioned preparation boundary.
+mod commands;
+pub mod integration;
+pub mod queries;
 use anyhow::Result;
-pub use fulfillment_domain::*;
+pub use commands::Command;
+use fulfillment_domain::{Task, workflows::*};
+use messages::*;
 use ports::{Envelope, Input, ResultBody};
-use serde_json::{Value, json};
 
 pub struct Service<R>(pub R);
-impl<R: ports::Repository<Fulfillment>> Service<R> {
+pub trait PreparationWrite: Sync {
+    fn update_preparation(
+        &self,
+        input: Input<'_>,
+        id: &str,
+        decide: impl FnOnce(Option<Task>, DecisionTime) -> Decision<Change> + Send,
+    ) -> impl Future<Output = ResultBody> + Send;
+}
+impl<R: PreparationWrite> Service<R> {
     pub async fn execute(&self, actor: &str, cmd: Command, key: &str) -> ResultBody {
-        let input = Input::User {
+        let request = ports::Command {
             actor,
             key,
-            body: serde_json::to_value(&cmd)?,
+            data: cmd,
         };
+        let input = Input::User {
+            actor: request.actor,
+            key: request.key,
+            body: request.data.canonical(),
+        };
+        let intent = PickerCommand::from(request.data);
+        let id = intent.order.0.clone();
         self.0
-            .change(input, |s, now, _| {
-                ports::Transition::new(s.command(actor, cmd, now))
+            .update_preparation(input, &id, move |task, now| {
+                prepare(task, actor, intent, now).map_err(integration::refusal)
             })
             .await
     }
     pub async fn receive(&self, envelope: &Envelope) -> Result<()> {
+        envelope.validate()?;
+        let Some((order, cmd)) = integration::translate(envelope.event.clone()) else {
+            return Ok(());
+        };
+        let id = order.0.clone();
         self.0
-            .change(
+            .update_preparation(
                 Input::Message {
                     consumer: "fulfillment",
                     envelope,
                 },
-                |s, now, _| ports::Transition::new(s.react(envelope.event.clone(), now)),
+                &id,
+                move |task, now| apply_sales(task, order, cmd, now).map_err(integration::refusal),
             )
             .await?
-            .map_err(|reason| anyhow::anyhow!("{reason}"))?;
+            .map_err(|e| anyhow::anyhow!("{e}"))?;
         Ok(())
-    }
-    pub async fn view(&self, actor: &str, now: i64) -> Result<Value> {
-        let (_, s) = self.0.read().await?;
-        let mut tasks = Vec::new();
-        for (id, t) in s.tasks.iter().filter(|(_, t)| !t.done) {
-            let mine = t.picker.as_deref() == Some(actor);
-            let remaining = mine.then(|| t.items.values().filter(|i| i.packed.is_none()).count());
-            tasks.push((
-                t.created,
-                json!({
-                    "id": id, "created": t.created, "version": t.version,
-                    "available": t.picker.is_none(), "eligible": t.eligible(now),
-                    "mine": mine, "count": t.items.len(),
-                    "in_progress": t.picker.is_none() && t.items.values().any(|i| i.frozen.is_some() || i.packed.is_some()),
-                "remaining": remaining, "work": mine.then_some(t)
-                }),
-            ));
-        }
-        tasks.sort_by_key(|(created, _)| *created);
-        Ok(json!({"tasks":tasks.into_iter().map(|(_,t)|t).collect::<Vec<_>>()}))
     }
 }

@@ -4,7 +4,7 @@ title: "Withdraw a pack"
 description: "Picker · Withdraw a pack."
 tags: [fulfillment, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-011"
 x-spec-owner: "Fulfillment"
 ---
@@ -29,3 +29,5 @@ Refuse not_waiting when approved, already withdrawing or not frozen. Approval ma
 - [FR-004 · Supply actual quantities](../requirements/fr-004-supply-actual-quantities.md)
 - [FR-005 · Decide an excess](../requirements/fr-005-decide-an-excess.md)
 - [R-002 · Open or withdraw a proposal](../reactions/r-002-open-or-withdraw-a-proposal.md)
+- [CMD-017 · WithdrawPack](../commands/cmd-017-withdrawpack.md)
+- [WF-017 · Withdraw Pack](../workflows/wf-017-withdraw-pack.md)

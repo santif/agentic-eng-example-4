@@ -6,7 +6,11 @@ use sqlx::PgConnection;
 use support::{Input, Projection, ResultBody, Store};
 
 #[derive(Serialize, Deserialize, Default)]
-struct Board(Fulfillment);
+struct Board {
+    tasks: Lines<storage::StoredTask>,
+}
+mod reads;
+mod storage;
 pub struct Postgres(Store<Board>);
 impl Postgres {
     pub async fn open(url: &str) -> Result<Self> {
@@ -24,18 +28,25 @@ impl Postgres {
         self.0.delivery()
     }
 }
-impl ports::Repository<Fulfillment> for Postgres {
-    async fn read(&self) -> Result<(i64, Fulfillment)> {
-        let (revision, Board(state)) = self.0.read().await?;
-        Ok((revision, state))
-    }
-    async fn change(
+impl fulfillment::PreparationWrite for Postgres {
+    async fn update_preparation(
         &self,
         input: Input<'_>,
-        decide: impl FnOnce(&mut Fulfillment, i64, &str) -> ports::Transition + Send,
+        id: &str,
+        decide: impl FnOnce(Option<Task>, DecisionTime) -> messages::Decision<workflows::Change> + Send,
     ) -> ResultBody {
         self.0
-            .change(input, |b, now, id| decide(&mut b.0, now, id))
+            .change(input, move |board, now, _| {
+                let current = board.tasks.remove(id).map(Task::from);
+                ports::Transition::new(decide(current, DecisionTime(now)).map(|change| {
+                    board.tasks.insert(id.to_owned(), change.next.into());
+                    change
+                        .facts
+                        .into_iter()
+                        .map(fulfillment::integration::publish)
+                        .collect()
+                }))
+            })
             .await
     }
 }

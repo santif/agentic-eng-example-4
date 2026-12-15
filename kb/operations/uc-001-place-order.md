@@ -4,7 +4,7 @@ title: "Place order"
 description: "Customer · Place order."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-001"
 x-spec-owner: "Sales"
 ---
@@ -30,3 +30,5 @@ Check basket_changed before empty_basket, then unavailable before terms_changed 
 - [FR-002 · Place a pickup order](../requirements/fr-002-place-a-pickup-order.md)
 - [R-001 · Admit a preparation](../reactions/r-001-admit-a-preparation.md)
 - [UC-005 · Choose flexibility](uc-005-choose-flexibility.md)
+- [CMD-004 · PlaceOrder](../commands/cmd-004-placeorder.md)
+- [WF-004 · Place Order](../workflows/wf-004-place-order.md)

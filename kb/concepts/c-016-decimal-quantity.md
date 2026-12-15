@@ -4,7 +4,7 @@ title: "Decimal quantity"
 description: "An exact business value independent of spelling."
 tags: [shared, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-016"
 x-spec-owner: "Shared"
 ---
@@ -19,3 +19,5 @@ Quantities are whole mathematical units. Prices are positive USD rates to at mos
 - [BR-008 · Decimal input](../rules/br-008-decimal-input.md)
 - [CTX-001 · Sales](../contexts/ctx-001-sales.md)
 - [CTX-002 · Fulfillment](../contexts/ctx-002-fulfillment.md)
+- [VO-002 · Weight](../values/vo-002-weight.md)
+- [VO-003 · Piece count](../values/vo-003-piece-count.md)

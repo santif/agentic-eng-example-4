@@ -15,7 +15,14 @@ One store in USD. A customer selects products and a picker reports the actual pa
 - [Requirements](requirements/index.md) - Observable goals and acceptance conditions.
 - [Rules](rules/index.md) - Invariants and executable boundaries.
 - [Operations](operations/index.md) - Actors, inputs, outcomes and refusal order.
-- [Events](events/index.md) - Versioned facts and audiences.
+- [Commands](commands/index.md) - Requests and authority.
+- [Workflows](workflows/index.md) - Local decisions and their outputs.
+- [Queries](queries/index.md) - Authorized read models.
+- [Events](events/index.md) - Domain facts returned by workflows.
+- [Integration events](integration-events/index.md) - Versioned payloads and delivery.
+- [Aggregates](aggregates/index.md) - Consistency boundaries.
+- [State machines](states/index.md) - Permitted transitions.
+- [Value objects](values/index.md) - Meaning and constraints.
 - [Reactions](reactions/index.md) - Effects and out-of-order behavior.
 - [Design](design/index.md) - Workspace review scenarios.
 - [Quality](quality/index.md) - Quantified targets and measurement methods.

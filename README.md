@@ -2,6 +2,8 @@
 
 A local produce market built with **Laravel Rust 0.3.0**. One application serves shopping, catalogue management, picking and a customer API. Place an order, pick an actual pack and ask the customer to approve a price difference on another device. Sales and Fulfillment own their rules and transactions.
 
+To explore [domain-driven functional modeling](docs/architecture.md#domain-driven-functional-modeling), follow a [customer’s answer](kb/workflows/wf-005-answer-weight-proposal.md) from a command to an integration event and a picker update. Run `make impact ID=WF-005` to locate the code and its tests.
+
 ## Start locally
 
 For the upstream OKF check also install uv and sha256sum. Use Linux with Docker Engine, Docker Compose, Rust stable 1.99 or later with Clippy and rustfmt, Node.js 22 or later, npm, Python 3.11+, OpenSSL, curl, Bash, Make and PostgreSQL client tools. Rust dependencies need a C toolchain, pkg-config and OpenSSL development headers. The first build downloads dependencies and container images. Playwright downloads a headless Chromium build for browser tests.

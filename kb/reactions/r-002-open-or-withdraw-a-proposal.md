@@ -4,7 +4,7 @@ title: "Open or withdraw a proposal"
 description: "Triggered by ExcessWeightMeasured or WithdrawalRequested."
 tags: [sales, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:18:04Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "R-002"
 x-spec-owner: "Sales"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Sales"
 
 ## Trigger
 
-ExcessWeightMeasured or WithdrawalRequested.
+Published integration event IE-005 · ExcessWeightMeasured v1 or IE-006 · WithdrawalRequested v1.
 
 ## Effect
 
@@ -34,3 +34,11 @@ Ignore a repeated measurement and do not reopen a final order. A withdrawal rece
 - [UC-011 · Withdraw a pack](../operations/uc-011-withdraw-a-pack.md)
 - [BR-007 · Advance consent](../rules/br-007-advance-consent.md)
 - [BR-003 · Pack suitability](../rules/br-003-pack-suitability.md)
+- [IE-005 · ExcessWeightMeasured v1](../integration-events/ie-005-excessweightmeasured-v1.md)
+- [IE-006 · WithdrawalRequested v1](../integration-events/ie-006-withdrawalrequested-v1.md)
+- [IE-007 · WeightProposalOpened v1](../integration-events/ie-007-weightproposalopened-v1.md)
+- [IE-008 · WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md)
+- [CMD-007 · OpenWeightProposal](../commands/cmd-007-openweightproposal.md)
+- [WF-007 · Open Weight Proposal](../workflows/wf-007-open-weight-proposal.md)
+- [CMD-008 · WithdrawProposal](../commands/cmd-008-withdrawproposal.md)
+- [WF-008 · Withdraw Proposal](../workflows/wf-008-withdraw-proposal.md)

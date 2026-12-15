@@ -4,7 +4,7 @@ title: "Scheduled expiry and durable waits"
 description: "Decisions must expire even after extended outages or a late signal."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:39:57Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "ADR-004"
 x-spec-owner: "Shared"
 ---
@@ -33,3 +33,5 @@ The observer adds stored steps and recovery without removing the scan. Preserve 
 - [R-006 · Observe consent](../reactions/r-006-observe-consent.md)
 - [R-007 · Sweep deadlines](../reactions/r-007-sweep-deadlines.md)
 - [R-009 · Reconcile permission](../reactions/r-009-reconcile-permission.md)
+- [ADR-010 · Domain-driven functional modeling](adr-010-domain-driven-functional-modeling.md)
+- [QRY-004 · GetProposal](../queries/qry-004-getproposal.md)

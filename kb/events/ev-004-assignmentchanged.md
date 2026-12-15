@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "AssignmentChanged"
 description: "The current queue or assigned work changed."
 tags: [fulfillment, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-004"
 x-spec-owner: "Fulfillment"
-x-spec-event: "AssignmentChanged"
-x-spec-subject: "shop.fulfillment"
 ---
 # EV-004 · AssignmentChanged
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.fulfillment"
 
 The current queue or assigned work changed. Pickers refresh summaries and only the assignee can read the detailed task. This fact also covers removal from the queue.
 
-## Contract
+## Publication
 
-Version 1 on shop.fulfillment. Payload fields after kind are ‘order’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -30,3 +28,15 @@ Version 1 on shop.fulfillment. Payload fields after kind are ‘order’. The en
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [UC-002 · Claim preparation](../operations/uc-002-claim-preparation.md)
 - [UC-009 · Change assignment](../operations/uc-009-change-assignment.md)
+- [IE-004 · AssignmentChanged v1](../integration-events/ie-004-assignmentchanged-v1.md)
+- [WF-011 · Start Preparation](../workflows/wf-011-start-preparation.md)
+- [WF-012 · Claim Preparation](../workflows/wf-012-claim-preparation.md)
+- [WF-013 · Take Over Preparation](../workflows/wf-013-take-over-preparation.md)
+- [WF-014 · Release Preparation](../workflows/wf-014-release-preparation.md)
+- [WF-015 · Record Pack](../workflows/wf-015-record-pack.md)
+- [WF-016 · Omit Line](../workflows/wf-016-omit-line.md)
+- [WF-017 · Withdraw Pack](../workflows/wf-017-withdraw-pack.md)
+- [WF-018 · Submit Preparation](../workflows/wf-018-submit-preparation.md)
+- [WF-019 · Apply Weight Decision](../workflows/wf-019-apply-weight-decision.md)
+- [WF-020 · Reopen Line](../workflows/wf-020-reopen-line.md)
+- [WF-021 · Close Preparation](../workflows/wf-021-close-preparation.md)

@@ -1,8 +1,101 @@
-//! Wire values shared at the integration boundary. No I/O or context state.
-pub use bigdecimal::BigDecimal as Decimal;
+//! Version 1 integration DTOs and decimal input codecs.
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
-pub type Lines<T> = BTreeMap<String, T>;
+pub use shop_kernel::*;
+pub mod v1;
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(tag = "kind")]
+pub enum Event {
+    OfferChanged {
+        product: String,
+        published: bool,
+    },
+    BasketChanged {
+        customer: String,
+    },
+    OrderPlaced {
+        order: String,
+        customer: String,
+        lines: Lines<v1::Terms>,
+    },
+    AssignmentChanged {
+        order: String,
+    },
+    ExcessWeightMeasured {
+        order: String,
+        line: String,
+        version: u64,
+        quantity: Decimal,
+    },
+    WithdrawalRequested {
+        order: String,
+        line: String,
+        version: u64,
+    },
+    WeightProposalOpened {
+        order: String,
+        line: String,
+        version: u64,
+        customer: String,
+        deadline: i64,
+    },
+    WeightProposalResolved {
+        order: String,
+        line: String,
+        version: u64,
+        customer: String,
+        outcome: v1::Outcome,
+    },
+    LineChanged {
+        order: String,
+        line: String,
+        packed: v1::Packed,
+    },
+    ProgressChanged {
+        order: String,
+        customer: String,
+    },
+    PickingSubmitted {
+        order: String,
+        revision: u64,
+        lines: Lines<v1::Packed>,
+    },
+    PickingCorrectionRequested {
+        order: String,
+        revision: u64,
+        line: String,
+    },
+    OrderReadyForPickup {
+        order: String,
+        revision: u64,
+        customer: String,
+        total: Decimal,
+    },
+    OrderUnfulfilled {
+        order: String,
+        revision: u64,
+        customer: String,
+    },
+}
+impl Event {
+    pub fn source(&self) -> &'static str {
+        match self {
+            Self::OfferChanged { .. } => "sales",
+            Self::BasketChanged { .. } => "sales",
+            Self::OrderPlaced { .. } => "sales",
+            Self::AssignmentChanged { .. } => "fulfillment",
+            Self::ExcessWeightMeasured { .. } => "fulfillment",
+            Self::WithdrawalRequested { .. } => "fulfillment",
+            Self::WeightProposalOpened { .. } => "sales",
+            Self::WeightProposalResolved { .. } => "sales",
+            Self::LineChanged { .. } => "fulfillment",
+            Self::ProgressChanged { .. } => "sales",
+            Self::PickingSubmitted { .. } => "fulfillment",
+            Self::PickingCorrectionRequested { .. } => "sales",
+            Self::OrderReadyForPickup { .. } => "sales",
+            Self::OrderUnfulfilled { .. } => "sales",
+        }
+    }
+}
 pub type Decision<T> = Result<T, Refusal>;
 
 /// Stable domain and transaction refusals. Adapter validation errors stay at the HTTP boundary.
@@ -82,144 +175,6 @@ impl std::fmt::Display for Refusal {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Unit {
-    Kg,
-    Each,
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
-pub struct Terms {
-    pub name: String,
-    pub unit: Unit,
-    pub price: Decimal,
-    pub requested: Decimal,
-    #[serde(default)]
-    pub advance: bool,
-}
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
-pub struct Packed {
-    pub quantity: Decimal,
-    pub version: u64,
-    pub reason: String,
-}
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Outcome {
-    Approved,
-    Declined,
-    Expired,
-    Withdrawn,
-}
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(tag = "kind")]
-pub enum Event {
-    OfferChanged {
-        product: String,
-        published: bool,
-    },
-    BasketChanged {
-        customer: String,
-    },
-    OrderPlaced {
-        order: String,
-        customer: String,
-        lines: Lines<Terms>,
-    },
-    AssignmentChanged {
-        order: String,
-    },
-    ExcessWeightMeasured {
-        order: String,
-        line: String,
-        version: u64,
-        quantity: Decimal,
-    },
-    WithdrawalRequested {
-        order: String,
-        line: String,
-        version: u64,
-    },
-    WeightProposalOpened {
-        order: String,
-        line: String,
-        version: u64,
-        customer: String,
-        deadline: i64,
-    },
-    WeightProposalResolved {
-        order: String,
-        line: String,
-        version: u64,
-        customer: String,
-        outcome: Outcome,
-    },
-    LineChanged {
-        order: String,
-        line: String,
-        packed: Packed,
-    },
-    ProgressChanged {
-        order: String,
-        customer: String,
-    },
-    PickingSubmitted {
-        order: String,
-        revision: u64,
-        lines: Lines<Packed>,
-    },
-    PickingCorrectionRequested {
-        order: String,
-        revision: u64,
-        line: String,
-    },
-    OrderReadyForPickup {
-        order: String,
-        revision: u64,
-        customer: String,
-        total: Decimal,
-    },
-    OrderUnfulfilled {
-        order: String,
-        revision: u64,
-        customer: String,
-    },
-}
-impl Event {
-    pub fn source(&self) -> &'static str {
-        match self {
-            Self::OfferChanged { .. } => "sales",
-            Self::BasketChanged { .. } => "sales",
-            Self::OrderPlaced { .. } => "sales",
-            Self::AssignmentChanged { .. } => "fulfillment",
-            Self::ExcessWeightMeasured { .. } => "fulfillment",
-            Self::WithdrawalRequested { .. } => "fulfillment",
-            Self::WeightProposalOpened { .. } => "sales",
-            Self::WeightProposalResolved { .. } => "sales",
-            Self::LineChanged { .. } => "fulfillment",
-            Self::ProgressChanged { .. } => "sales",
-            Self::PickingSubmitted { .. } => "fulfillment",
-            Self::PickingCorrectionRequested { .. } => "sales",
-            Self::OrderReadyForPickup { .. } => "sales",
-            Self::OrderUnfulfilled { .. } => "sales",
-        }
-    }
-    pub fn audience(&self) -> (&'static str, Option<&str>) {
-        use Event::*;
-        match self {
-            OfferChanged { .. } => ("catalogue", None),
-            OrderPlaced { customer, .. }
-            | WeightProposalResolved { customer, .. }
-            | OrderReadyForPickup { customer, .. }
-            | OrderUnfulfilled { customer, .. } => ("both", Some(customer)),
-            ProgressChanged { customer, .. }
-            | WeightProposalOpened { customer, .. }
-            | BasketChanged { customer } => ("customer", Some(customer)),
-            _ => ("picker", None),
-        }
-    }
-}
-
 pub fn decimal(raw: &str, scale: i64) -> Decision<Decimal> {
     if raw.len() > 40
         || raw.is_empty()
@@ -244,6 +199,14 @@ pub fn decimal(raw: &str, scale: i64) -> Decision<Decimal> {
         return Err(Refusal::InvalidDecimal);
     }
     Ok(n.with_scale(scale))
+}
+
+pub fn identifier<'de, D: serde::Deserializer<'de>>(de: D) -> Result<String, D::Error> {
+    let id = String::deserialize(de)?;
+    if id.trim().is_empty() {
+        return Err(serde::de::Error::custom("expected a nonblank identifier"));
+    }
+    Ok(id)
 }
 pub fn input<'de, D: serde::Deserializer<'de>>(de: D) -> Result<String, D::Error> {
     let v = serde_json::Value::deserialize(de)?;

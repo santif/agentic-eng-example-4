@@ -4,7 +4,7 @@ title: "Settlement"
 description: "Settle only a complete revision with valid quantities and approvals."
 tags: [sales, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "BR-005"
 x-spec-owner: "Sales"
 ---
@@ -44,3 +44,9 @@ Whole grams of grapes at $4.50 per kg plus one $2.00 avocado.
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
 - [R-005 · Apply commercial confirmation](../reactions/r-005-apply-commercial-confirmation.md)
 - [UC-004 · Read order](../operations/uc-004-read-order.md)
+- [AGG-003 · Commercial order](../aggregates/agg-003-commercial-order.md)
+- [SM-002 · Commercial status](../states/sm-002-commercial-status.md)
+- [WF-009 · Record Progress](../workflows/wf-009-record-progress.md)
+- [WF-010 · Confirm Order](../workflows/wf-010-confirm-order.md)
+- [WF-018 · Submit Preparation](../workflows/wf-018-submit-preparation.md)
+- [QRY-003 · ListMyOrders](../queries/qry-003-listmyorders.md)

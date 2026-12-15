@@ -103,6 +103,36 @@ with tempfile.TemporaryDirectory() as tmp:
         "fn routes /* sqlx */",
         "Database handle outside infrastructure",
     )
+    mutate(
+        "services/sales/domain/Cargo.toml",
+        "[dependencies]",
+        '[dependencies]\nmessages={path="../../messages"}',
+        "Impure manifest",
+    )
+    mutate(
+        "services/sales/domain/src/workflows/answer.rs",
+        "fn answer_weight_proposal(",
+        "fn missing_decision(",
+        "Missing symbol",
+    )
+    mutate(
+        "services/kernel/Cargo.toml",
+        "[dependencies]",
+        '[dependencies]\ndb={package="sqlx",version="0.8"}',
+        "Unexpected dependency sqlx in kernel",
+    )
+    mutate(
+        "services/ports/Cargo.toml",
+        "[dependencies]",
+        '[target.\'cfg(unix)\'.dependencies]\nforeign={path="../sales/domain"}\n[dependencies]',
+        "Unexpected dependency sales-domain in ports",
+    )
+    mutate(
+        "services/messages/src/lib.rs",
+        "pub mod v1;",
+        "pub mod v1;\nuse std::time::Instant;",
+        "Forbidden effect",
+    )
     # Simulate the approval transition on a throwaway copy only.
     cli = Path("target/debug/specctl").resolve()
     (concept,) = root.glob("kb/requirements/fr-008*.md")
@@ -144,5 +174,5 @@ with tempfile.TemporaryDirectory() as tmp:
         )
         assert result.returncode and json.loads(result.stdout) == {"ok": False}
     print(
-        "Ten structural mutations plus stale approvals and three altered receipts were rejected"
+        "Fifteen structural mutations plus stale approvals and three altered receipts were rejected"
     )

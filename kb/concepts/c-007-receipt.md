@@ -4,7 +4,7 @@ title: "Receipt"
 description: "Commercial confirmation of actual supplied lines."
 tags: [sales, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-007"
 x-spec-owner: "Sales"
 ---
@@ -18,3 +18,4 @@ One immutable amount per order. Each visible line includes agreed rate, unit, ac
 - [CTX-001 · Sales](../contexts/ctx-001-sales.md)
 - [EV-013 · OrderReadyForPickup](../events/ev-013-orderreadyforpickup.md)
 - [EV-014 · OrderUnfulfilled](../events/ev-014-orderunfulfilled.md)
+- [SM-002 · Commercial status](../states/sm-002-commercial-status.md)

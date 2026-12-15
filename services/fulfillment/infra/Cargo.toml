@@ -12,3 +12,4 @@ anyhow="1"
 sqlx={version="0.8",features=["postgres","runtime-tokio-rustls","json","bigdecimal"]}
 messages={path="../../messages"}
 ports={path="../../ports"}
+fulfillment={path="../application"}

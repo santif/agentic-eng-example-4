@@ -4,7 +4,7 @@ title: "Transactional integration"
 description: "A successful checkout must survive worker, network and broker failure."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "ADR-002"
 x-spec-owner: "Shared"
 ---
@@ -35,3 +35,4 @@ Accept temporary lag and duplicates. Lease claims expire and each business consu
 - [FR-010 · Replay safely](../requirements/fr-010-replay-safely.md)
 - [QA-003 · Recovery and isolation](../quality/qa-003-recovery-and-isolation.md)
 - [UC-016 · Recover a delivery](../operations/uc-016-recover-a-delivery.md)
+- [ADR-010 · Domain-driven functional modeling](adr-010-domain-driven-functional-modeling.md)

@@ -34,8 +34,23 @@ async fn relay(js: &jetstream::Context, pool: Delivery<'_>) -> Result<()> {
         }
     }
 }
+fn audience(event: &messages::Event) -> (&'static str, Option<&str>) {
+    use messages::Event::*;
+    match event {
+        OfferChanged { .. } => ("catalogue", None),
+        OrderPlaced { customer, .. }
+        | WeightProposalResolved { customer, .. }
+        | OrderReadyForPickup { customer, .. }
+        | OrderUnfulfilled { customer, .. } => ("both", Some(customer)),
+        ProgressChanged { customer, .. }
+        | WeightProposalOpened { customer, .. }
+        | BasketChanged { customer } => ("customer", Some(customer)),
+        _ => ("picker", None),
+    }
+}
+
 async fn publish(e: &Envelope) -> Result<()> {
-    let (group, customer) = e.event.audience();
+    let (group, customer) = audience(&e.event);
     for handle in identity::handles().await? {
         let Some(u) = identity::active(&handle).await? else {
             continue;
@@ -58,10 +73,7 @@ async fn publish(e: &Envelope) -> Result<()> {
 }
 
 async fn apply(consumer: &str, e: &Envelope) -> Result<()> {
-    anyhow::ensure!(
-        e.contract == 1 && e.source == e.event.source(),
-        "Unexpected event contract or owner"
-    );
+    e.validate()?;
     let s = services().await?;
     match consumer {
         "sales" if e.source == "fulfillment" => s.sales.receive(e).await?,

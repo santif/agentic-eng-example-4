@@ -1,6 +1,6 @@
 [workspace]
 resolver="3"
-members=["kit/tools","tests/decisions","app","services/*/domain","services/*/application","services/*/infra","services/ports","services/support","services/messages"]
+members=["kit/tools","tests/decisions","app","services/*/domain","services/*/application","services/*/infra","services/ports","services/support","services/messages","services/kernel"]
 
 [profile.dev]
 debug=0

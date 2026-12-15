@@ -4,7 +4,7 @@ title: "Read order"
 description: "Customer · Read order."
 tags: [sales, operations]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T20:39:57Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "UC-004"
 x-spec-owner: "Sales"
 ---
@@ -31,3 +31,4 @@ Exclude other accounts. Reauthenticate on loss of authority. Reconcile on re-ent
 - [FR-006 · Confirm pickup outcome](../requirements/fr-006-confirm-pickup-outcome.md)
 - [UX-004 · Consent and receipt](../design/ux-004-consent-and-receipt.md)
 - [FR-008 · Authorize limited excess](../requirements/fr-008-authorize-limited-excess.md)
+- [QRY-003 · ListMyOrders](../queries/qry-003-listmyorders.md)

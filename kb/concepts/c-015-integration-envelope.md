@@ -4,7 +4,7 @@ title: "Integration envelope"
 description: "A versioned fact that can arrive more than once."
 tags: [shared, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-015"
 x-spec-owner: "Shared"
 ---
@@ -33,3 +33,17 @@ A stable event ID identifies a publication. Source and revision identify the com
 - [EV-013 · OrderReadyForPickup](../events/ev-013-orderreadyforpickup.md)
 - [EV-014 · OrderUnfulfilled](../events/ev-014-orderunfulfilled.md)
 - [QA-003 · Recovery and isolation](../quality/qa-003-recovery-and-isolation.md)
+- [IE-001 · OfferChanged v1](../integration-events/ie-001-offerchanged-v1.md)
+- [IE-002 · BasketChanged v1](../integration-events/ie-002-basketchanged-v1.md)
+- [IE-003 · OrderPlaced v1](../integration-events/ie-003-orderplaced-v1.md)
+- [IE-004 · AssignmentChanged v1](../integration-events/ie-004-assignmentchanged-v1.md)
+- [IE-005 · ExcessWeightMeasured v1](../integration-events/ie-005-excessweightmeasured-v1.md)
+- [IE-006 · WithdrawalRequested v1](../integration-events/ie-006-withdrawalrequested-v1.md)
+- [IE-007 · WeightProposalOpened v1](../integration-events/ie-007-weightproposalopened-v1.md)
+- [IE-008 · WeightProposalResolved v1](../integration-events/ie-008-weightproposalresolved-v1.md)
+- [IE-009 · LineChanged v1](../integration-events/ie-009-linechanged-v1.md)
+- [IE-010 · ProgressChanged v1](../integration-events/ie-010-progresschanged-v1.md)
+- [IE-011 · PickingSubmitted v1](../integration-events/ie-011-pickingsubmitted-v1.md)
+- [IE-012 · PickingCorrectionRequested v1](../integration-events/ie-012-pickingcorrectionrequested-v1.md)
+- [IE-013 · OrderReadyForPickup v1](../integration-events/ie-013-orderreadyforpickup-v1.md)
+- [IE-014 · OrderUnfulfilled v1](../integration-events/ie-014-orderunfulfilled-v1.md)

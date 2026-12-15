@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "WeightProposalOpened"
 description: "The owner has a new pending decision."
 tags: [sales, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-007"
 x-spec-owner: "Sales"
-x-spec-event: "WeightProposalOpened"
-x-spec-subject: "shop.sales"
 ---
 # EV-007 · WeightProposalOpened
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.sales"
 
 The owner has a new pending decision. The owner retrieves the weight and both totals. An optional observer uses the original deadline.
 
-## Contract
+## Publication
 
-Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘line’, ‘version’, ‘customer’, ‘deadline’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -27,3 +25,5 @@ Version 1 on shop.sales. Payload fields after kind are ‘order’, ‘line’, 
 - [R-002 · Open or withdraw a proposal](../reactions/r-002-open-or-withdraw-a-proposal.md)
 - [R-006 · Observe consent](../reactions/r-006-observe-consent.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
+- [IE-007 · WeightProposalOpened v1](../integration-events/ie-007-weightproposalopened-v1.md)
+- [WF-007 · Open Weight Proposal](../workflows/wf-007-open-weight-proposal.md)

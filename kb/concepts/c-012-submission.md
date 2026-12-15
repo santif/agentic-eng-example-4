@@ -4,7 +4,7 @@ title: "Submission"
 description: "An immutable revision of a complete preparation."
 tags: [fulfillment, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "C-012"
 x-spec-owner: "Fulfillment"
 ---
@@ -18,3 +18,4 @@ Every requested line must be settled. Send the full pack map with its line versi
 - [CTX-002 · Fulfillment](../contexts/ctx-002-fulfillment.md)
 - [EV-011 · PickingSubmitted](../events/ev-011-pickingsubmitted.md)
 - [EV-012 · PickingCorrectionRequested](../events/ev-012-pickingcorrectionrequested.md)
+- [SM-004 · Preparation lifecycle](../states/sm-004-preparation-lifecycle.md)

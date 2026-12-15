@@ -1,14 +1,12 @@
 ---
-type: Integration Event
+type: Domain Event
 title: "LineChanged"
 description: "A preparation line was packed or omitted."
 tags: [fulfillment, events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T19:52:42Z" }
+generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
 x-spec-id: "EV-009"
 x-spec-owner: "Fulfillment"
-x-spec-event: "LineChanged"
-x-spec-subject: "shop.fulfillment"
 ---
 # EV-009 · LineChanged
 
@@ -16,9 +14,9 @@ x-spec-subject: "shop.fulfillment"
 
 A preparation line was packed or omitted. Validate the quantity, reason and measurement version before showing progress.
 
-## Contract
+## Publication
 
-Version 1 on shop.fulfillment. Payload fields after kind are ‘order’, ‘line’, ‘packed’. The envelope carries identity, source revision, occurrence time, correlation and cause. Deduplicate by consumer and event ID. Revalidate current authorization before displaying any change.
+The workflow returns this local fact. Its owner maps it to the integration contract before the transactional outbox write.
 
 ## Related concepts
 
@@ -29,3 +27,7 @@ Version 1 on shop.fulfillment. Payload fields after kind are ‘order’, ‘lin
 - [R-004 · Validate progress and submission](../reactions/r-004-validate-progress-and-submission.md)
 - [R-008 · Refresh authorized views](../reactions/r-008-refresh-authorized-views.md)
 - [UC-010 · Record a pack](../operations/uc-010-record-a-pack.md)
+- [IE-009 · LineChanged v1](../integration-events/ie-009-linechanged-v1.md)
+- [WF-015 · Record Pack](../workflows/wf-015-record-pack.md)
+- [WF-016 · Omit Line](../workflows/wf-016-omit-line.md)
+- [WF-019 · Apply Weight Decision](../workflows/wf-019-apply-weight-decision.md)

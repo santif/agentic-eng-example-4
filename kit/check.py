@@ -68,6 +68,33 @@ def field(source, key):
     return json.loads(matches[0])
 
 
+def dependencies(root):
+    """Resolve aliases and local package names, including target-specific edges."""
+    manifest = tomllib.loads((root / "Cargo.toml").read_text())
+    for section in (manifest, *manifest.get("target", {}).values()):
+        for group in ("dependencies", "build-dependencies"):
+            for dep, options in section.get(group, {}).items():
+                if not isinstance(options, dict):
+                    yield dep, None
+                elif "path" in options:
+                    target = (root / options["path"]).resolve()
+                    local = tomllib.loads((target / "Cargo.toml").read_text())
+                    yield local["package"]["name"], target
+                else:
+                    yield options.get("package", dep), None
+
+
+def check_effects(root, project):
+    names = project["forbidden_domain_imports"]
+    if names:
+        forbidden = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
+        for source in (root / "src").rglob("*.rs"):
+            require(
+                not forbidden.search(source.read_text()),
+                "Forbidden effect " + str(source),
+            )
+
+
 def trace(config):
     project = config["project"]
     kb = Path(project["kb_root"])
@@ -201,19 +228,17 @@ def trace(config):
                 "Changed computation " + code,
             )
         table[code] = {"document": str(path), **row}
+    services = Path(project["services_root"])
+    for shared, allowed in project.get("shared_dependencies", {}).items():
+        root = services / shared
+        for package, _ in dependencies(root):
+            require(package in allowed, "Unexpected dependency " + package + " in " + shared)
+        check_effects(root, project)
     for name in config["contexts"]:
-        root = Path(project["services_root"]) / name
+        root = services / name
         for layer in ("application", "domain", "infra"):
-            manifest = tomllib.loads((root / layer / "Cargo.toml").read_text())
-            for dep, options in manifest.get("dependencies", {}).items():
-                package = (
-                    options.get("package", dep) if isinstance(options, dict) else dep
-                )
-                if isinstance(options, dict) and "path" in options:
-                    target = (root / layer / options["path"]).resolve()
-                    package = tomllib.loads((target / "Cargo.toml").read_text())[
-                        "package"
-                    ]["name"]
+            for package, target in dependencies(root / layer):
+                if target is not None:
                     for other in config["contexts"]:
                         require(
                             other == name
@@ -226,6 +251,7 @@ def trace(config):
                     require(
                         package
                         in project["pure_dependencies"]
+                        + project.get("application_dependencies", [])
                         + [name + "-domain", "ports", "anyhow"],
                         "Infrastructure in application " + name,
                     )
@@ -242,18 +268,7 @@ def trace(config):
                     "Cross-context call " + name,
                 )
             if layer == "domain":
-                for source in (root / layer / "src").rglob("*.rs"):
-                    require(
-                        not re.search(
-                            r"\b(?:"
-                            + "|".join(
-                                map(re.escape, project["forbidden_domain_imports"])
-                            )
-                            + r")\b",
-                            source.read_text(),
-                        ),
-                        "Forbidden effect " + str(source),
-                    )
+                check_effects(root / layer, project)
     for path in (
         p
         for root in project.get("boundary_sources", [])
@@ -457,7 +472,12 @@ def extract(config):
         for name in config["contexts"]:
             folder = Path(project["services_root"]) / name
             paths.update(map(str, folder.rglob("Cargo.toml")))
-        for path in Path(project["services_root"]).rglob("Cargo.toml"):
+        services = Path(project["services_root"])
+        guarded = [services / name / "domain" for name in config["contexts"]]
+        guarded.extend(services / name for name in project.get("shared_dependencies", {}))
+        for crate in guarded:
+            paths.update(map(str, (crate / "src").rglob("*.rs")))
+        for path in services.rglob("Cargo.toml"):
             paths.add(str(path))
         for rel in paths:
             target = work / rel

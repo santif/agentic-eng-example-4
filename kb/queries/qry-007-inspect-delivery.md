@@ -4,7 +4,7 @@ title: "Inspect delivery"
 description: "Operators read outstanding publications, overdue decisions and delivery backlog by consumer."
 tags: [shared, queries]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:15:04Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "QRY-007"
 x-spec-owner: "Shared"
 ---
@@ -38,3 +38,4 @@ The command reads each source separately. A relay can publish between readings. 
 - [QA-003 · Recovery and isolation](../quality/qa-003-recovery-and-isolation.md)
 - [FR-012 · Recover overdue decisions](../requirements/fr-012-recover-overdue-decisions.md)
 - [QRY-005 · ListDueProposals](qry-005-listdueproposals.md)
+- [ADR-001 · One public application](../decisions/adr-001-one-public-application.md)

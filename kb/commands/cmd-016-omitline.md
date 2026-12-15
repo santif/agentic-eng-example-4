@@ -4,7 +4,7 @@ title: "OmitLine"
 description: "An assigned picker submits a zero quantity and shortage reason for an order line on the current preparation version."
 tags: [fulfillment, commands]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:11:18Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:29Z" }
 x-spec-id: "CMD-016"
 x-spec-owner: "Fulfillment"
 ---
@@ -20,7 +20,7 @@ Use `measure` with a nonblank order reference and the preparation version the pi
 
 ## Admission and retries
 
-Follow the [command admission rules](../rules/br-011-command-admission.md) and the [retry rule](../rules/br-009-idempotent-intent.md). Zero selects OmitLine. A positive quantity selects RecordPack. Both share the same key history because they use `measure`. Changing a successful measurement into an omission under its original key causes a conflict.
+Follow the [command admission rules](../rules/br-011-command-admission.md) and the [retry rule](../rules/br-009-idempotent-intent.md). Zero selects OmitLine. A positive quantity selects RecordPack. Both share the same key history because they use `measure`. Changing a successful measurement into an omission under its original key fails with `key_reused`, before checking the preparation version or waiting state.
 
 ## Related concepts
 

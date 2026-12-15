@@ -4,7 +4,7 @@ title: "One public application"
 description: "One application serves three workspaces and a customer API through the same business operations."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "ADR-001"
 x-spec-owner: "Shared"
 ---
@@ -12,11 +12,11 @@ x-spec-owner: "Shared"
 
 ## Context
 
-Customers can place orders in a browser or through an API. Staff need the same identity system and a shared view of each order's progress.
+Customers can place orders in a browser or through an API. Staff use the same identity system but need different access to offers and preparation details.
 
 ## Decision
 
-Build one Laravel Rust application with server-rendered workspaces, a customer JSON API and typed in-process calls to both contexts. Launch independent roles from one executable.
+Build one Laravel Rust application with server-rendered workspaces, a customer JSON API and typed in-process calls to both contexts. Launch independent process roles from one executable. The public `GET /health` route answers `ok` without consulting the store services. It confirms that the application responds. Database, broker and subscriber health need separate checks.
 
 ## Alternative considered
 
@@ -33,3 +33,4 @@ HTTP and delivery run as separate processes. Both can use both areas' credential
 - [FR-011 · Use the customer API](../requirements/fr-011-use-the-customer-api.md)
 - [ADR-010 · Domain-driven functional modeling](adr-010-domain-driven-functional-modeling.md)
 - [BR-011 · Command admission](../rules/br-011-command-admission.md)
+- [QRY-007 · Inspect delivery](../queries/qry-007-inspect-delivery.md)

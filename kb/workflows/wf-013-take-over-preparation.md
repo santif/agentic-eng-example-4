@@ -4,7 +4,7 @@ title: "Take Over Preparation"
 description: "Another picker can take over editable work after fifteen minutes of counted inactivity."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "WF-013"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Fulfillment"
 
 ## Trigger and state
 
-A different picker chooses takeover from the queue. The clock alone never transfers work.
+A different picker chooses takeover from the queue. An [accepted request replay](../rules/br-009-idempotent-intent.md) returns the previous acknowledgment before checking eligibility. The clock alone never transfers work.
 
 ## Process
 
@@ -29,3 +29,4 @@ At 899,999 ms takeover fails. One counted millisecond later it can succeed. The 
 - [BR-002 · Exclusive assignment](../rules/br-002-exclusive-assignment.md)
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [BR-009 · Idempotent intent](../rules/br-009-idempotent-intent.md)

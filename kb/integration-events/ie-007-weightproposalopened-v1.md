@@ -4,7 +4,7 @@ title: "WeightProposalOpened v1"
 description: "Sales announces a pending weight proposal and its deadline to the customer's views and the pilot observer."
 tags: [sales, integration-events]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:10:19Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:29Z" }
 x-spec-id: "IE-007"
 x-spec-owner: "Sales"
 x-spec-event: "WeightProposalOpened"
@@ -18,7 +18,7 @@ Contract 1 on `shop.sales`, published by Sales from [EV-007](../events/ev-007-we
 
 - ‘order’, ‘line’, ‘version’ — the proposal, not blank, with a version of at least 1.
 - ‘customer’ — the subject ID of the order's owner, not blank.
-- ‘deadline’ — Unix time in milliseconds on the Sales clock. It is ten minutes after Sales opened the proposal. At or after this time, the answer is Expired.
+- ‘deadline’ — Unix time in milliseconds on the Sales clock. It is ten minutes after Sales opened the proposal. At or after this time a still-pending proposal resolves as Expired.
 
 ## Who receives it
 

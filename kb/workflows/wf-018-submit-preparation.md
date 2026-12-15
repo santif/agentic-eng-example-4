@@ -4,7 +4,7 @@ title: "Submit Preparation"
 description: "Submit every item for confirmation and lock the work until Sales replies."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "WF-018"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Fulfillment"
 
 ## Trigger and state
 
-The assigned picker chooses Finish picking. Fulfillment takes the current items from the preparation.
+The assigned picker chooses Finish picking. On a [matching retry](../rules/br-009-idempotent-intent.md), Fulfillment returns the existing acknowledgment without submitting again. For a new request it takes the current items from the preparation.
 
 ## Process
 
@@ -32,3 +32,4 @@ The first submission is revision 1. Edits, releases and takeovers are blocked un
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
 - [EV-011 · PickingSubmitted](../events/ev-011-pickingsubmitted.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [BR-009 · Idempotent intent](../rules/br-009-idempotent-intent.md)

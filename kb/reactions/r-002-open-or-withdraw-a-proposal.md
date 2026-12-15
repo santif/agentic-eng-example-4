@@ -4,7 +4,7 @@ title: "Open or withdraw a proposal"
 description: "Sales opens a ten-minute weight proposal for an excess pack, or settles it when the picker withdraws."
 tags: [sales, reactions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:07:56Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:29Z" }
 x-spec-id: "R-002"
 x-spec-owner: "Sales"
 ---
@@ -18,7 +18,7 @@ The Sales subscription receives [ExcessWeightMeasured v1](../integration-events/
 
 Sales [checks the measurement](../workflows/wf-007-open-weight-proposal.md) against the order. The line must exist and be a kg line. The version must be at least 1. The weight must be whole grams, no more than 1,000,000, and above the allowance in [BR-003](../rules/br-003-pack-suitability.md) and [BR-007](../rules/br-007-advance-consent.md). Sales refuses the measurement otherwise.
 
-A measurement that passes opens a pending proposal for that version. Its deadline is ten minutes after Sales handles the message, by the Sales clock. Sales records [WeightProposalOpened](../events/ev-007-weightproposalopened.md).
+A valid new measurement opens a pending proposal unless superseded or blocked by another attempt. Its deadline is ten minutes after Sales handles the message, by the Sales clock. Sales records [WeightProposalOpened](../events/ev-007-weightproposalopened.md).
 
 ## Effect of a withdrawal
 
@@ -30,10 +30,10 @@ The line must exist and be a kg line, and the version must be at least 1. Sales 
 
 ## Repeated, late and out-of-order messages
 
-Sales records nothing in these cases:
+Sales ignores a measurement without opening a new proposal in the following cases. The subscriber still remembers the applied event ID.
 
 - The order is already final.
-- That version is already known, including a withdrawal that arrived first.
+- That version is already known, including a withdrawal that arrived first, or Sales knows a later proposal for the line.
 - Sales has accepted a pack of that version or later for the line.
 - An earlier proposal for the line is still pending or ended in approval, decline or expiry. A new measurement cannot get around a decision that is already final.
 

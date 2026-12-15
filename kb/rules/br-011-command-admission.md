@@ -4,7 +4,7 @@ title: "Command admission"
 description: "The browser and API check request size, format, key and authority before acting on a command."
 tags: [shared, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:12:53Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:29Z" }
 x-spec-id: "BR-011"
 x-spec-owner: "Shared"
 ---
@@ -20,7 +20,7 @@ The browser form skips the CSRF field, parses the version as an unsigned integer
 
 The API refuses staff actions. For picker actions the handler checks the role before decoding the command. For other browser actions it decodes the Sales command before checking its role. A syntactically valid JSON value that is not an object, an unknown action, an unexpected field or invalid typed input gives 422 `invalid_input`. A forbidden action gives 403 `forbidden`.
 
-A missing order or one owned by a different customer gives 404 `not_found`. A picker who needs the assignment and lacks it gets 403 `not_assigned`. Other business conflicts, including reuse of a successful key for different input in the same area, account and action, give 409. A refusal leaves an unused key available. A storage error is a server failure. If the result is uncertain, retry the same request under its original key.
+A missing order or one owned by a different customer gives 404 `not_found`. A picker who needs the assignment and lacks it gets 403 `not_assigned`. Other business conflicts, including `key_reused` for different input under a successful key in the same area, account and action, give 409. A refusal leaves an unused key available. A storage error is a server failure. If the result is uncertain, retry the same request under its original key.
 
 On success the API and browser requests for JSON receive the command acknowledgment. A regular form submission redirects to Orders for placement and answers, the market for basket changes or the relevant staff workspace.
 

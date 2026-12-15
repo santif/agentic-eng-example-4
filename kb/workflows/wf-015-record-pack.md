@@ -4,7 +4,7 @@ title: "Record Pack"
 description: "Record an acceptable pack or set aside a heavier pack for the customer's decision."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "WF-015"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Fulfillment"
 
 ## Trigger and state
 
-The assigned picker reports a positive quantity. The browser request has already passed input checks. Fulfillment uses the current preparation, the item, the agreed terms and the decision time.
+The assigned picker reports a positive quantity. The [retry check](../rules/br-009-idempotent-intent.md) runs first. A matching accepted `measure` request returns its acknowledgment, even with a now-stale version. Changed input under that key fails with `key_reused`. Only a new request continues. Fulfillment uses the current preparation, the item, the agreed terms and the decision time.
 
 ## Process
 
@@ -41,3 +41,4 @@ For 750 g with the extra allowance, 787 g settles immediately. With 788 g the pi
 - [EV-005 · ExcessWeightMeasured](../events/ev-005-excessweightmeasured.md)
 - [EV-009 · LineChanged](../events/ev-009-linechanged.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [BR-009 · Idempotent intent](../rules/br-009-idempotent-intent.md)

@@ -4,7 +4,7 @@ title: "Withdraw Pack"
 description: "Ask Sales to withdraw a pack while the picker waits for an answer."
 tags: [fulfillment, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:09:34Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "WF-017"
 x-spec-owner: "Fulfillment"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Fulfillment"
 
 ## Trigger and state
 
-The picker selects an item to withdraw. Fulfillment identifies its current measurement.
+The picker selects an item to withdraw. A [matching retry](../rules/br-009-idempotent-intent.md) returns the existing acknowledgment. For a new request Fulfillment identifies the current measurement.
 
 ## Process
 
@@ -32,3 +32,4 @@ The picker waits for Sales. If approval won first, that exact pack remains appro
 - [EV-004 · AssignmentChanged](../events/ev-004-assignmentchanged.md)
 - [EV-006 · WithdrawalRequested](../events/ev-006-withdrawalrequested.md)
 - [AGG-004 · Preparation](../aggregates/agg-004-preparation.md)
+- [BR-009 · Idempotent intent](../rules/br-009-idempotent-intent.md)

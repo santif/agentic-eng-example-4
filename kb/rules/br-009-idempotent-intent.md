@@ -4,7 +4,7 @@ title: "Idempotent intent"
 description: "Repeating an accepted request with the same identity and input returns its original result."
 tags: [shared, rules]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:14:41Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:30Z" }
 x-spec-id: "BR-009"
 x-spec-owner: "Shared"
 ---
@@ -12,7 +12,7 @@ x-spec-owner: "Shared"
 
 After checking access and decoding the request, the store identifies a retry by area, account, action and key. The key must contain non-whitespace text and fit in 100 bytes. The entire normalized input must match, including the requested version and default values.
 
-A match returns the original command acknowledgment before checking current business state. A different input with the same identity conflicts. A refused first attempt leaves its key free. A conflict cannot erase the earlier successful result. Retrying an unavailable product after the merchant republishes it can therefore succeed. Each business recipient also records which published facts it has already applied.
+A match returns the original command acknowledgment before checking current business state. A different input with the same identity fails with `key_reused`. This check comes before the current assignment, version and item checks. A refused first attempt leaves its key free. A conflict cannot erase the earlier successful result. Retrying an unavailable product after the merchant republishes it can therefore succeed. Each business recipient also records which published facts it has already applied.
 
 ## Example
 
@@ -42,3 +42,10 @@ Retry a basket change from 450.0 g to the equivalent spelling 450 g with the ori
 - [C-017 · Command acknowledgment](../concepts/c-017-command-acknowledgment.md)
 - [BR-011 · Command admission](br-011-command-admission.md)
 - [UC-014 · Submit preparation](../operations/uc-014-submit-preparation.md)
+- [WF-012 · Claim Preparation](../workflows/wf-012-claim-preparation.md)
+- [WF-013 · Take Over Preparation](../workflows/wf-013-take-over-preparation.md)
+- [WF-014 · Release Preparation](../workflows/wf-014-release-preparation.md)
+- [WF-015 · Record Pack](../workflows/wf-015-record-pack.md)
+- [WF-016 · Omit Line](../workflows/wf-016-omit-line.md)
+- [WF-017 · Withdraw Pack](../workflows/wf-017-withdraw-pack.md)
+- [WF-018 · Submit Preparation](../workflows/wf-018-submit-preparation.md)

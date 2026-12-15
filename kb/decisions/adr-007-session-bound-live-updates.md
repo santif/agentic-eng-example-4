@@ -4,7 +4,7 @@ title: "Session-bound live updates"
 description: "Each login receives private hints and retrieves current data through an authorized read."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T10:59:28Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:29Z" }
 x-spec-id: "ADR-007"
 x-spec-owner: "Shared"
 ---
@@ -16,7 +16,9 @@ Revoked clients may keep a socket open. A picker can lose access to items while 
 
 ## Decision
 
-Use Laravel Broadcasting, local Reverb and Echo. Bind presence to one random login handle. A Node TLS proxy checks admission and ongoing access. Send only source and a counter for this login and source and reread authorized HTTP state.
+Use Laravel Broadcasting, local Reverb and Echo. Bind presence to one random login handle. A Node TLS proxy checks the origin and asks `GET /live` for the authenticated login handle before upgrading. Only that login's channel is allowed. The proxy rechecks access through `GET /api/live-check` before forwarding broadcasts and on a 400 ms timer. This check needs the ingress credential and an active login. A failed check closes the connection.
+
+Send only the source and a counter scoped to this login and source. Read current data over HTTP with fresh authorization.
 
 ## Alternative considered
 

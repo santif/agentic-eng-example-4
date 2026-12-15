@@ -131,14 +131,16 @@
     "evidence": [
       "app/src/web.rs",
       "docs/architecture.md",
-      "tests/smoke.mjs"
+      "tests/smoke.mjs",
+      "app/src/main.rs"
     ],
     "links": [
       "CTX-001",
       "CTX-002",
       "FR-011",
       "ADR-010",
-      "BR-011"
+      "BR-011",
+      "QRY-007"
     ],
     "owner": "Shared"
   },
@@ -260,7 +262,8 @@
       "services/fulfillment/infra/src/reads.rs",
       "services/fulfillment/infra/src/storage/tests.rs",
       "app/src/web.rs",
-      "app/resources/views/shop.html"
+      "app/resources/views/shop.html",
+      "infra/database.sh"
     ],
     "links": [
       "CTX-001",
@@ -280,7 +283,9 @@
       "infra/edge.mjs",
       "app/src/identity.rs",
       "app/resources/js/shop.js",
-      "tests/reconnect.mjs"
+      "tests/reconnect.mjs",
+      "app/src/main.rs",
+      "app/src/web.rs"
     ],
     "links": [
       "ADR-003",
@@ -414,7 +419,10 @@
       "app/resources/views/picker.html",
       "tests/recovery.mjs",
       "services/sales/domain/src/workflows/preparation.rs",
-      "services/fulfillment/domain/src/workflows/packing.rs"
+      "services/fulfillment/domain/src/workflows/packing.rs",
+      "tests/decisions/tests/support/picking_store.rs",
+      "tests/decisions/tests/support/sales_store.rs",
+      "tests/decisions/tests/support/mod.rs"
     ],
     "test": "pack_limits",
     "examples": [
@@ -649,7 +657,10 @@
       "services/sales/domain/src/workflows/basket.rs",
       "services/sales/domain/src/workflows/preparation.rs",
       "services/fulfillment/domain/src/workflows/packing.rs",
-      "services/kernel/src/lib.rs"
+      "services/kernel/src/lib.rs",
+      "tests/decisions/tests/support/picking_store.rs",
+      "tests/decisions/tests/support/sales_store.rs",
+      "tests/decisions/tests/support/mod.rs"
     ],
     "test": "advance_preference_is_an_exact_bound",
     "examples": [
@@ -819,7 +830,14 @@
       "CMD-018",
       "C-017",
       "BR-011",
-      "UC-014"
+      "UC-014",
+      "WF-012",
+      "WF-013",
+      "WF-014",
+      "WF-015",
+      "WF-016",
+      "WF-017",
+      "WF-018"
     ],
     "owner": "Shared",
     "tests": [
@@ -1916,7 +1934,8 @@
       "tests/evolution.mjs",
       "tests/reconnect.mjs",
       "docs/adoption.md",
-      "tests/journey.mjs"
+      "tests/journey.mjs",
+      "tests/harness.mjs"
     ],
     "links": [
       "ADR-007",
@@ -1967,7 +1986,8 @@
       "tests/contracts.mjs",
       "services/support/src/schema.sql",
       "services/support/src/columns.rs",
-      "services/fulfillment/infra/src/storage/tests.rs"
+      "services/fulfillment/infra/src/storage/tests.rs",
+      "infra/database.sh"
     ],
     "links": [
       "ADR-002",
@@ -1992,7 +2012,8 @@
       "tests/interaction.mjs",
       "tests/packet.py",
       "docs/acceptance.md",
-      "app/resources/views/shop.html"
+      "app/resources/views/shop.html",
+      "tests/harness.mjs"
     ],
     "links": [
       "ADR-008",
@@ -3223,7 +3244,8 @@
       "services/sales/infra/src/storage.rs",
       "services/sales/infra/migrations/001.sql",
       "services/fulfillment/infra/src/storage.rs",
-      "services/fulfillment/infra/migrations/001.sql"
+      "services/fulfillment/infra/migrations/001.sql",
+      "services/sales/domain/src/workflows/mod.rs"
     ],
     "links": [
       "ADR-001",
@@ -4078,14 +4100,16 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "CMD-012",
       "UC-002",
       "BR-002",
       "EV-004",
-      "AGG-004"
+      "AGG-004",
+      "BR-009"
     ],
     "owner": "Fulfillment",
     "symbols": [
@@ -4121,14 +4145,16 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "CMD-013",
       "UC-009",
       "BR-002",
       "EV-004",
-      "AGG-004"
+      "AGG-004",
+      "BR-009"
     ],
     "owner": "Fulfillment",
     "symbols": [
@@ -4164,14 +4190,16 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "CMD-014",
       "UC-009",
       "BR-002",
       "EV-004",
-      "AGG-004"
+      "AGG-004",
+      "BR-009"
     ],
     "owner": "Fulfillment",
     "symbols": [
@@ -4209,7 +4237,8 @@
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
       "tests/recovery.mjs",
-      "services/fulfillment/infra/src/storage.rs"
+      "services/fulfillment/infra/src/storage.rs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "CMD-015",
@@ -4222,7 +4251,8 @@
       "EV-004",
       "EV-005",
       "EV-009",
-      "AGG-004"
+      "AGG-004",
+      "BR-009"
     ],
     "owner": "Fulfillment",
     "symbols": [
@@ -4262,7 +4292,8 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "CMD-016",
@@ -4272,7 +4303,8 @@
       "SM-003",
       "EV-004",
       "EV-009",
-      "AGG-004"
+      "AGG-004",
+      "BR-009"
     ],
     "owner": "Fulfillment",
     "symbols": [
@@ -4312,7 +4344,8 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "CMD-017",
@@ -4321,7 +4354,8 @@
       "SM-003",
       "EV-004",
       "EV-006",
-      "AGG-004"
+      "AGG-004",
+      "BR-009"
     ],
     "owner": "Fulfillment",
     "symbols": [
@@ -4357,7 +4391,8 @@
       "services/fulfillment/application/src/integration.rs",
       "services/fulfillment/infra/src/lib.rs",
       "tests/decisions/tests/assignment.rs",
-      "tests/recovery.mjs"
+      "tests/recovery.mjs",
+      "services/support/src/lib.rs"
     ],
     "links": [
       "CMD-018",
@@ -4366,7 +4401,8 @@
       "SM-004",
       "EV-004",
       "EV-011",
-      "AGG-004"
+      "AGG-004",
+      "BR-009"
     ],
     "owner": "Fulfillment",
     "symbols": [
@@ -4740,7 +4776,8 @@
       "R-010",
       "QA-003",
       "FR-012",
-      "QRY-005"
+      "QRY-005",
+      "ADR-001"
     ],
     "owner": "Shared"
   },

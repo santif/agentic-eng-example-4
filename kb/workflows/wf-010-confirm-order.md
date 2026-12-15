@@ -4,7 +4,7 @@ title: "Confirm Order"
 description: "Sales checks every line of a submitted preparation, then either requests a correction or confirms the final total as ready for pickup or unfulfilled."
 tags: [sales, workflows]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-15T11:04:38Z" }
+generated: { by: "agent:codex", at: "2026-12-15T11:17:29Z" }
 x-spec-id: "WF-010"
 x-spec-owner: "Sales"
 ---
@@ -45,7 +45,7 @@ There are two results, and they follow [Commercial status](../states/sm-002-comm
 
 **Confirmed.** The order is final with its total, and exactly one of [OrderReadyForPickup](../events/ev-013-orderreadyforpickup.md) and [OrderUnfulfilled](../events/ev-014-orderunfulfilled.md) is recorded. Fulfillment closes the preparation and the customer sees the final status and total. Every later report, measurement, withdrawal or submission for this order is ignored. The workflow, and the order’s commercial journey, end here. Payment and handover are outside the system.
 
-For example, an order has one line of 750 g at $4.50 per kilogram, and the customer approved 810 g at version 1. A submission at revision 1 with 809 g gets a correction. A submission at revision 2 with 810 g under version 2 gets another. A submission at revision 3 with 810 g under version 1 confirms the order as ready for pickup with a total of $3.65.
+Consider three test submissions sent directly to Sales for a 750 g line at $4.50 per kilogram. The customer approved 810 g at version 1. The picker's normal controls prevent substituting another weight for that approval. A submission at revision 1 with 809 g gets a correction. A submission at revision 2 with 810 g under version 2 gets another. A submission at revision 3 with 810 g under version 1 confirms the order as ready for pickup with a total of $3.65.
 
 ## Related concepts
 

@@ -10,7 +10,7 @@ Every ten seconds the scheduler scans active handles. It queues a check only whe
 
 The public client `shop-api-client` accepts authorization code with PKCE at `http://127.0.0.1:19445/callback` for local client development. The caller owns this loopback redirect listener. The separate confidential `shop-test` client permits direct test grants for the local automated suite. Never enable that test client in a deployed realm. API calls need a valid bearer access token with the `shop-api` audience, customer role, expected authorized party and a lifetime up to 120 seconds. They cannot reuse browser cookies. An independent API credential can outlive a browser logout until its own revocation signal or expiry.
 
-Use `GET /api/shop` for a snapshot and `POST /api/commands` for mutations. Include an `Idempotency-Key` and send JSON. A retry with equivalent input returns the original result. Conflicting input returns 409. Consult the [OpenAPI document](../contracts/openapi.json) and [command examples](../contracts/examples.json).
+Use `GET /api/shop` for a snapshot and `POST /api/commands` for mutations. Include an `Idempotency-Key` and send JSON. A retry of an accepted command with equivalent input returns the original [acknowledgment](../kb/concepts/c-017-command-acknowledgment.md). Conflicting input under that successful key returns 409. A refused action leaves the key free. Consult the [OpenAPI document](../contracts/openapi.json) and [command examples](../contracts/examples.json).
 
 ## Realtime
 

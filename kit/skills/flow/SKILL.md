@@ -5,9 +5,9 @@ description: "Choose a path for a question, documentation edit, behavior audit, 
 
 # Flow
 
-Read the host instructions, project manifest and knowledge index. Identify the user's goal, the version in scope and the person or area responsible. Use the host trace and impact commands by ID or evidence path when available. Follow direct neighbors first. A missing link can hide a caller or a whole capability. Check relevant entry points independently.
+Start in the target project. Read its instructions, manifest and knowledge index where available. Identify the user's goal, the version in scope and the person or area responsible. Use the host trace and impact commands by ID or evidence path when available. Follow direct neighbors first. A missing link can hide a caller or a whole capability. Check relevant entry points independently.
 
-Choose the path that matches the requested outcome. Load sibling skills from this kit as needed.
+Choose the path that matches the requested outcome. Load sibling skills from this kit as needed. If only some skills or host facilities are installed, use the available material, explain any missing evidence and continue within scope. Never borrow the originating project's facts, tools or authority.
 
 - **Find an answer.** Use the directory question to find the primary definition. Follow the rule, operation, workflow or query to the relevant evidence. Explain the answer in the reader's language with a concrete case, sources and any uncertainty.
 - **Describe the system as it runs.** Use [knowledge-audit](../knowledge-audit/SKILL.md) to compare actual behavior and definitions both ways, then [knowledge](../knowledge/SKILL.md) to write authorized corrections. Preserve the product, implementation and evidence.

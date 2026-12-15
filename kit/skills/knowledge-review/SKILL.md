@@ -13,6 +13,8 @@ Read the host's review policy, current status, directory question and [type guid
 
 ## Show the questions and answers
 
+When source files, version identifiers, owners, digests or policies are unavailable, name the gaps without guessing. Continue the discussion as a reading exercise. Leave any unbound revision pending. For a manual or a proposed system, ask what the available source establishes and what actual behavior remains untested.
+
 Begin with a familiar situation. Explain who is trying to do what, what can go wrong and why the distinction matters. For each document, give its ID, owner, complete file link, current status and exact full-file digest. State the directory question explicitly and answer it in plain terms. Show the reviewer these questions with short, evidence-based answers in their language.
 
 1. **Does this describe what happens today?** Walk through a concrete example and a contrasting case. Link to the evidence and say what was actually exercised. Identify intended policy separately.
@@ -20,7 +22,7 @@ Begin with a familiar situation. Explain who is trying to do what, what can go w
 3. **Can the intended reader understand it?** Point to confusing wording, hidden assumptions or a term that changes meaning. Offer a direct replacement where useful.
 4. **Does it agree with related entries?** Show any contradiction, surprising consequence, duplicate or gap, its impact and what remains uncertain. Flag material issues first even if the requested document looks correct.
 
-Give a supported answer even when no issue is found. Tailor the depth to the reader. Do not turn established behavior into a request to redesign the product. Make residual questions specific enough for a person to decide. Keep the discussion outside the document.
+Give a supported answer even when no issue is found. Tailor the depth to the reader. For a business discussion, explain the story without source identifiers or implementation vocabulary and group technical evidence under separate links. Do not turn established behavior into a request to redesign the product. Make residual questions specific enough for a person to decide. Keep the discussion outside the document.
 
 ## Handle decisions separately
 

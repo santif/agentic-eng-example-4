@@ -18,10 +18,7 @@ fn setup() -> Fulfillment {
             Event::OrderPlaced {
                 order: "o".into(),
                 customer: "c".into(),
-                lines: v1::map_lines(Lines::from([
-                    ("a".into(), item.clone()),
-                    ("b".into(), item),
-                ])),
+                lines: Lines::from([("a".into(), item.clone()), ("b".into(), item)]),
             },
             0,
         )
@@ -57,7 +54,7 @@ fn resolve(line: &str, outcome: Outcome) -> Event {
         customer: "c".into(),
         line: line.into(),
         version: 1,
-        outcome: outcome.into(),
+        outcome,
     }
 }
 #[test]
@@ -153,12 +150,12 @@ fn advance_permission_is_applied_per_line_from_the_placed_terms() {
         Event::OrderPlaced {
             order: "o".into(),
             customer: "c".into(),
-            lines: v1::map_lines(Lines::from([
+            lines: Lines::from([
                 ("a".into(), line(Unit::Kg, 750, true)),
                 ("b".into(), line(Unit::Kg, 750, false)),
                 ("c".into(), line(Unit::Kg, 750, true)),
                 ("p".into(), line(Unit::Each, 2, true)),
-            ])),
+            ]),
         },
         0,
     )
@@ -221,7 +218,7 @@ fn competing_claims_and_pause() {
         Event::OrderPlaced {
             order: "o".into(),
             customer: "a".into(),
-            lines: v1::map_lines(Lines::from([("g".into(), grapes())])),
+            lines: Lines::from([("g".into(), grapes())]),
         },
         0,
     )
@@ -242,7 +239,7 @@ fn competing_claims_and_pause() {
         line: "g".into(),
         version,
         customer: "c".into(),
-        outcome: v1::Outcome::Approved,
+        outcome: Outcome::Approved,
     };
     f.react(decision(0), 4000).unwrap();
     assert!(!matches!(

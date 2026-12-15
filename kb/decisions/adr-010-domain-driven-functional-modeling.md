@@ -4,7 +4,7 @@ title: "Domain-driven functional modeling"
 description: "Compose local workflows and keep read and write models separate."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T01:07:34Z" }
 x-spec-id: "ADR-010"
 x-spec-owner: "Shared"
 ---
@@ -22,7 +22,7 @@ Give reads separate types and scoped SQL on the same store. A write acknowledges
 
 ## Alternatives and consequences
 
-Separate read databases would introduce lag for a customer waiting for a response. A generic repository would let a workflow change unrelated state. Keep ports small and the shared kernel limited to jointly governed values. The current single-row lock still limits concurrent writes. Revisit partitioning as history grows. A workflow engine remains optional for technical coordination.
+Separate read databases would introduce lag for a customer waiting for a response. A generic repository would let a workflow change unrelated state. Keep ports small and the shared kernel limited to jointly governed values. Each write port locks the affected root and converts individual columns to domain states. Checkout also protects its offer reads. Keep lock ordering and transaction boundaries explicit when adding a workflow. A workflow engine remains optional for technical coordination.
 
 ## Related concepts
 

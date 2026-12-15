@@ -16,7 +16,6 @@ pub struct Terms {
     pub unit: Unit,
     pub price: Decimal,
     pub requested: Decimal,
-    #[serde(default)]
     pub advance: bool,
 }
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]

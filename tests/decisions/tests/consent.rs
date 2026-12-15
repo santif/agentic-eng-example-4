@@ -71,7 +71,7 @@ fn submission(revision: u64, q: i32, v: u64) -> Event {
         revision,
         lines: Lines::from([(
             "g".into(),
-            v1::Packed {
+            Packed {
                 quantity: q.into(),
                 version: v,
                 reason: String::new(),
@@ -87,7 +87,7 @@ fn withdrawal_before_opening_survives_redelivery() {
     assert!(matches!(
         r[0],
         Event::WeightProposalResolved {
-            outcome: v1::Outcome::Withdrawn,
+            outcome: Outcome::Withdrawn,
             ..
         }
     ));
@@ -218,7 +218,7 @@ fn stale_snapshot_cannot_overwrite_newer_pack() {
         Event::LineChanged {
             order: "o".into(),
             line: "g".into(),
-            packed: v1::Packed {
+            packed: Packed {
                 quantity: 725.into(),
                 version: 3,
                 reason: String::new(),
@@ -350,7 +350,7 @@ fn packed(quantity: i32, version: u64) -> Event {
     Event::LineChanged {
         order: "o".into(),
         line: "g".into(),
-        packed: v1::Packed {
+        packed: Packed {
             quantity: quantity.into(),
             version,
             reason: String::new(),
@@ -419,12 +419,12 @@ fn checkout_permission_reaches_weighed_lines_only() {
     let Event::OrderPlaced { lines, .. } = &events[0] else {
         panic!("expected a placement")
     };
-    assert_eq!(lines, &v1::map_lines(s.orders["flex"].lines.clone()));
+    assert_eq!(lines, &s.orders["flex"].lines);
     assert!(lines["g"].advance && !lines["a"].advance);
     let wire = serde_json::to_value(&events[0]).unwrap();
     assert_eq!(wire["lines"]["g"]["advance"], true);
     assert_eq!(wire["lines"]["a"]["advance"], false);
-    let pack = |q: i32| v1::Packed {
+    let pack = |q: i32| Packed {
         quantity: q.into(),
         version: 1,
         reason: String::new(),

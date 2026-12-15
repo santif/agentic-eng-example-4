@@ -1,6 +1,7 @@
 [project]
 name = "the-shop"
 evidence_roots = ["app","infra","docs"]
+generated_directories = ["app/storage"]
 boundary_sources = ["app/src"]
 forbidden_domain_imports = ["tokio","sqlx","laravel","std::time","std::net","std::env","std::fs"]
 decision_runner = "decision-examples"

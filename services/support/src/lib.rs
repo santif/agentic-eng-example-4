@@ -1,90 +1,93 @@
-//! Each instance of this transactional adapter operates under one database role.
+//! Each pool has one database role. Context adapters own their aggregate SQL.
 use anyhow::Result;
-pub mod delivery;
-use messages::{Event, Refusal};
-use serde::{Serialize, de::DeserializeOwned};
+use messages::{Decision, Event, Outcome, Refusal};
+use ports::{AnswerOutcome, Receipt};
 use serde_json::{Value, json};
 use sqlx::{PgConnection, PgPool, Postgres, Transaction};
 use uuid::Uuid;
 
+pub mod columns;
+pub mod delivery;
 pub use ports::{Envelope, Input, ResultBody};
-pub struct Store<T> {
+
+pub struct Store {
     pool: PgPool,
     name: &'static str,
-    _state: std::marker::PhantomData<T>,
 }
-pub type Tx<'a> = Transaction<'a, Postgres>;
-pub trait Projection: Serialize + DeserializeOwned + Send + Sync {
-    fn project(
-        &self,
-        db: &mut PgConnection,
-        event: &Event,
-    ) -> impl Future<Output = Result<()>> + Send;
+pub type Tx = Transaction<'static, Postgres>;
+pub enum Admission<'a> {
+    Complete(Decision<Receipt>),
+    Write(Write<'a>),
 }
-impl<T: Projection> Store<T> {
+pub struct Write<'a> {
+    tx: Tx,
+    name: &'static str,
+    input: Input<'a>,
+    pub id: Uuid,
+}
+
+impl Store {
     pub async fn open(name: &'static str, url: &str) -> Result<Self> {
         let pool = sqlx::postgres::PgPoolOptions::new()
             .max_connections(6)
             .connect(url)
             .await?;
-        Ok(Self {
-            pool,
-            name,
-            _state: std::marker::PhantomData,
-        })
+        Ok(Self { pool, name })
     }
     pub fn pool(&self) -> &PgPool {
         &self.pool
     }
-    pub async fn migrate(&self, migration: &str, initial: &T) -> Result<()> {
+    pub async fn migrate(&self, migration: &str) -> Result<()> {
         let mut tx = self.pool.begin().await?;
         sqlx::Executor::execute(&mut *tx, include_str!("schema.sql")).await?;
         sqlx::Executor::execute(&mut *tx, migration).await?;
-        sqlx::query("INSERT INTO state VALUES(true,0,$1) ON CONFLICT DO NOTHING")
-            .bind(serde_json::to_value(initial)?)
-            .execute(&mut *tx)
-            .await?;
         tx.commit().await?;
         Ok(())
     }
-    pub async fn change(
-        &self,
-        input: Input<'_>,
-        decide: impl FnOnce(&mut T, i64, &str) -> ports::Transition + Send,
-    ) -> ResultBody {
+    /// Several relational reads compose a single authorized view.
+    pub async fn snapshot(&self) -> Result<Tx> {
         let mut tx = self.pool.begin().await?;
-        let (revision, document): (i64, Value) =
-            sqlx::query_as("SELECT revision,document FROM state WHERE id FOR UPDATE")
-                .fetch_one(&mut *tx)
-                .await?;
-        let mut state: T = serde_json::from_value(document)?;
-        let id = Uuid::new_v4();
-        let (mut correlation, mut cause) = (id, None);
+        sqlx::query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            .execute(&mut *tx)
+            .await?;
+        Ok(tx)
+    }
+    pub async fn begin<'a>(&self, input: Input<'a>) -> Result<Admission<'a>> {
+        let mut tx = self.pool.begin().await?;
         match &input {
             Input::User { actor, key, body } => {
                 if key.len() > 100 || key.trim().is_empty() {
-                    return Ok(Err(Refusal::InvalidKey));
+                    return Ok(Admission::Complete(Err(Refusal::InvalidKey)));
                 }
-                if let Some((old, result)) = sqlx::query_as::<_, (Value, Value)>(
-                    "SELECT input,result FROM commands WHERE actor=$1 AND command_key=$2 AND operation=$3",
+                let op = operation(body)?;
+                // Serialize an absent key too. The unique key, not the lock hash, defines equality.
+                let scope = serde_json::to_string(&(self.name, actor, op, key))?;
+                lock_key(&mut tx, &scope).await?;
+                let old: Option<(bool, Uuid, i64, Option<String>)> = sqlx::query_as(
+                    "SELECT input_digest=sha256($4), receipt_id, decided_at, outcome
+                     FROM commands WHERE actor=$1 AND operation=$2 AND command_key=$3",
                 )
                 .bind(actor)
+                .bind(op)
                 .bind(key)
-                .bind(operation(body)?)
+                .bind(serde_json::to_vec(body)?)
                 .fetch_optional(&mut *tx)
-                .await?
-                {
-                    return Ok(if &old == body {
-                        Ok(serde_json::from_value(result)?)
+                .await?;
+                if let Some((same, id, at, outcome)) = old {
+                    let replay = if same {
+                        Ok(Receipt {
+                            id,
+                            at,
+                            outcome: outcome.as_deref().map(answer_outcome).transpose()?,
+                        })
                     } else {
                         Err(Refusal::KeyReused)
-                    });
+                    };
+                    return Ok(Admission::Complete(replay));
                 }
             }
             Input::Message { consumer, envelope } => {
-                if envelope.contract != 1 {
-                    anyhow::bail!("Unsupported contract")
-                }
+                envelope.validate()?;
                 if sqlx::query(
                     "INSERT INTO inbox(consumer,event_id) VALUES($1,$2) ON CONFLICT DO NOTHING",
                 )
@@ -95,43 +98,93 @@ impl<T: Projection> Store<T> {
                 .rows_affected()
                     == 0
                 {
-                    return Ok(Ok(ports::Receipt {
+                    return Ok(Admission::Complete(Ok(Receipt {
                         id: envelope.id,
                         at: envelope.occurred_at,
                         outcome: None,
-                    }));
+                    })));
                 }
-                correlation = envelope.correlation;
-                cause = Some(envelope.id);
             }
             Input::Clock => {}
         }
-        let now: i64 =
+        Ok(Admission::Write(Write {
+            tx,
+            name: self.name,
+            input,
+            id: Uuid::new_v4(),
+        }))
+    }
+}
+
+pub async fn lock_key(db: &mut PgConnection, scope: &str) -> Result<()> {
+    sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))")
+        .bind(scope)
+        .execute(db)
+        .await?;
+    Ok(())
+}
+fn answer_outcome(raw: &str) -> Result<AnswerOutcome> {
+    Ok(match raw {
+        "Approved" => AnswerOutcome::Approved,
+        "Declined" => AnswerOutcome::Declined,
+        "Expired" => AnswerOutcome::Expired,
+        _ => anyhow::bail!("Invalid command receipt outcome"),
+    })
+}
+fn answer_name(outcome: AnswerOutcome) -> &'static str {
+    match outcome {
+        AnswerOutcome::Approved => "Approved",
+        AnswerOutcome::Declined => "Declined",
+        AnswerOutcome::Expired => "Expired",
+    }
+}
+
+impl Write<'_> {
+    pub fn db(&mut self) -> &mut PgConnection {
+        &mut self.tx
+    }
+    /// Sample after taking the aggregate lock, including on delayed scheduler passes.
+    pub async fn time(&mut self) -> Result<i64> {
+        Ok(
             sqlx::query_scalar("SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint")
-                .fetch_one(&mut *tx)
-                .await?;
-        let transition = decide(&mut state, now, &id.to_string());
-        let result = match transition.events {
-            Ok(events) => events,
-            Err(reason) => return Ok(Err(reason)),
+                .fetch_one(self.db())
+                .await?,
+        )
+    }
+    pub async fn commit(
+        mut self,
+        at: i64,
+        events: Vec<Event>,
+        outcome: Option<Outcome>,
+    ) -> ResultBody {
+        let receipt = Receipt {
+            id: self.id,
+            at,
+            outcome: outcome.map(AnswerOutcome::try_from).transpose()?,
         };
-        let response = ports::Receipt {
-            id,
-            at: now,
-            outcome: transition
-                .outcome
-                .map(ports::AnswerOutcome::try_from)
-                .transpose()?,
+        let (correlation, cause) = match &self.input {
+            Input::Message { envelope, .. } => (envelope.correlation, Some(envelope.id)),
+            _ => (self.id, None),
         };
-        if !result.is_empty() {
-            for event in result {
-                state.project(&mut tx, &event).await?;
+        if let Input::User { actor, key, body } = &self.input {
+            sqlx::query("INSERT INTO commands(actor,operation,command_key,input_digest,receipt_id,decided_at,outcome)
+                VALUES($1,$2,$3,sha256($4),$5,$6,$7)")
+                .bind(actor).bind(operation(body)?).bind(key).bind(serde_json::to_vec(body)?)
+                .bind(self.id).bind(at).bind(receipt.outcome.map(answer_name))
+                .execute(&mut *self.tx).await?;
+        }
+        if !events.is_empty() {
+            // A sequence alone could let a later hint suppress an earlier uncommitted change.
+            // No aggregate reads or writes follow this short publication barrier.
+            let revision = sqlx::query_scalar("UPDATE publication_clock SET revision=revision+1 WHERE singleton RETURNING revision")
+                .fetch_one(&mut *self.tx).await?;
+            for event in events {
                 let envelope = Envelope {
                     id: Uuid::new_v4(),
                     source: self.name.into(),
-                    revision: revision + 1,
-                    contract: 1,
-                    occurred_at: now,
+                    revision,
+                    contract: Envelope::CONTRACT,
+                    occurred_at: at,
                     correlation,
                     cause,
                     event,
@@ -139,32 +192,18 @@ impl<T: Projection> Store<T> {
                 sqlx::query("INSERT INTO outbox(event_id,envelope) VALUES($1,$2)")
                     .bind(envelope.id)
                     .bind(serde_json::to_value(&envelope)?)
-                    .execute(&mut *tx)
+                    .execute(&mut *self.tx)
                     .await?;
             }
-            sqlx::query("UPDATE state SET revision=revision+1,document=$1 WHERE id")
-                .bind(serde_json::to_value(&state)?)
-                .execute(&mut *tx)
-                .await?;
         }
-        if let Input::User { actor, key, body } = &input {
-            sqlx::query("INSERT INTO commands(actor,command_key,input,result,operation) VALUES($1,$2,$3,$4,$5)")
-                .bind(actor)
-                .bind(key)
-                .bind(body)
-                .bind(serde_json::to_value(&response)?)
-                .bind(operation(body)?)
-                .execute(&mut *tx)
-                .await?;
-        }
-        tx.commit().await?;
-        if let Input::User { body, .. } = &input {
+        self.tx.commit().await?;
+        if let Input::User { body, .. } = &self.input {
             eprintln!(
                 "{}",
-                json!({"status":"committed","source":self.name,"correlation":correlation,"operation":body["action"],"at":now})
+                json!({"status":"committed","source":self.name,"correlation":correlation,"operation":body["action"],"at":at})
             );
         }
-        Ok(Ok(response))
+        Ok(Ok(receipt))
     }
 }
 

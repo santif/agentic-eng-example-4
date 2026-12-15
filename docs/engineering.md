@@ -6,7 +6,7 @@ Start with [the routing skill](../kit/skills/flow/SKILL.md) and [the local conve
 
 Start with `make impact ID=WF-005`. [AnswerWeightProposal](../kb/commands/cmd-005-answerweightproposal.md) names the intent. [The workflow](../kb/workflows/wf-005-answer-weight-proposal.md) describes ownership, ordering and expiry. [The local fact](../kb/events/ev-008-weightproposalresolved.md) records the outcome. [Its published form](../kb/integration-events/ie-008-weightproposalresolved-v1.md) maps to [ApplyWeightDecision](../kb/commands/cmd-019-applyweightdecision.md) in Fulfillment. The customer reads [ListMyOrders](../kb/queries/qry-003-listmyorders.md) on the orders tab. The shop query composes the same projection.
 
-Use `make impact ID='services/sales/domain/src/workflows/answer.rs#answer_weight_proposal'` to reverse that lookup. Test the decision with explicit time, exercise both service entry points with in-memory ports, then run the serialized deadline cases on the disposable stack. When changing a published fact, update the versioned payload, schema, example and both translators together. A local rename alone should leave the published bytes compatible.
+Use `make impact ID='services/sales/domain/src/workflows/answer.rs#answer_weight_proposal'` to reverse that lookup. Test the decision with explicit time, exercise both service entry points with in-memory ports, then run the serialized deadline cases on the disposable stack. The example has one message format. A change to a shared value can change the published fields. Review the event schema, examples, producer and subscribers together. Run the contract checks and round-trip tests before deploying them together.
 
 ## From intent to evidence
 
@@ -28,6 +28,8 @@ Six Laravel Rust skeleton skills live under `app/.agents/skills` with the upstre
 ## Retrieval, verification and handoff
 
 Run `make impact ID=FR-008` to find checkout, the two decision sites, price presentation, the view, wire state and acceptance. Use `make impact ID='services/sales/domain/src/lib.rs#maximum'` for a named symbol, or pass a whole path for a broader search. The index under `target/` includes forward and reverse lookup. It covers mapped dependencies, so inspect unmapped callers before reducing a test selection.
+
+The evidence digest includes SQL migrations and Rust modules under `services/`, including subdirectories named `storage`. The manifest excludes generated runtime files under `app/storage`. The drift tests verify both cases.
 
 The offline gate is `make handoff` after dependencies have been fetched. The full gate adds schema and UI checks, application tests and independent toolkit extraction. Run `make okf-upstream` for the checksum-pinned reference checker. It needs uv, sha256sum and a cached or downloadable checker and PyYAML. All validation runs locally.
 
@@ -51,5 +53,5 @@ The resulting changes to the workflow were concrete.
 
 - FR-008 now retrieves both domain implementations, the wire type, the Sales presenter and both views directly. Symbol lookup narrows searches for the allowance and maximum. The reader must still consider unmapped callers.
 - AC-005 checks both contexts and the $3.54 maximum for a 750 g line. An isolated replay detected a missing allowance at 751 g and passed all 34 calculations once the implementation was restored. This replay used an existing implementation. It was not a second independent implementation.
-- Consent defaults to ask-first for old stored terms. The current producer emits an explicit preference. A declined or expired pack omits the line, withdrawal allows a new proposal, and permission applies only to weighed lines. These choices are visible in [BR-007](../kb/rules/br-007-advance-consent.md).
+- Checkout defaults to ask-first. Every stored order line and published placement carries an explicit preference. A declined or expired pack omits the line, withdrawal allows a new proposal, and permission applies only to weighed lines. These choices are visible in [BR-007](../kb/rules/br-007-advance-consent.md).
 - Browser assertions check both sides of the 787.5 g boundary and verify the default on a new order. Browser acceptance, the deterministic computation and editorial approval have distinct records.

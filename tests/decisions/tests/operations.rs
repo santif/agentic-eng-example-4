@@ -27,21 +27,18 @@ fn samples() -> Vec<serde_json::Value> {
     serde_json::from_str(include_str!("../../../contracts/event-examples.json")).unwrap()
 }
 #[test]
-fn version_one_payloads_round_trip() {
+fn integration_payloads_round_trip() {
     for payload in samples() {
         let event: Event = serde_json::from_value(payload.clone()).unwrap();
         assert!(event.valid_payload(), "{payload}");
         assert_eq!(serde_json::to_value(event).unwrap(), payload)
     }
-    let mut legacy = serde_json::to_value(event("OrderPlaced").event).unwrap();
-    legacy["lines"]["grapes"]
+    let mut incomplete = serde_json::to_value(event("OrderPlaced").event).unwrap();
+    incomplete["lines"]["grapes"]
         .as_object_mut()
         .unwrap()
         .remove("advance");
-    let Event::OrderPlaced { lines, .. } = serde_json::from_value(legacy).unwrap() else {
-        unreachable!()
-    };
-    assert!(!lines["grapes"].advance);
+    assert!(serde_json::from_value::<Event>(incomplete).is_err());
 }
 
 fn receipt(outcome: Option<Outcome>) -> Receipt {
@@ -79,6 +76,7 @@ impl sales::BasketWrite for Commercial {
         &self,
         _: Input<'_>,
         customer: &str,
+        _: Option<&str>,
         decide: impl FnOnce(Basket, &dyn OfferLookup, DecisionTime, &str) -> Decision<Change<Checkout>>
         + Send,
     ) -> ResultBody {
@@ -414,20 +412,36 @@ fn invalid_measurements_and_packs_fail_event_admission() {
 #[test]
 fn customer_orders_and_shop_use_the_same_latest_visible_measurement() {
     use sales::queries::*;
-    let row = serde_json::json!({
-        "placed":10,"revision":0,"total":null,"packed":{},
-        "lines":{"g":{"name":"Fruit","unit":"kg","price":"4.50","requested":"750"}},
-        "proposals":{
-            "g:9":{"version":9,"line":"g","quantity":"800","deadline":30,"outcome":"Withdrawn"},
-            "g:10":{"version":10,"line":"g","quantity":"810","deadline":90,"outcome":"Approved"}
+    let row = |placed| {
+        let proposal = |version, quantity: i32, deadline, outcome| ProposalInfo {
+            line: "g".into(),
+            version,
+            quantity: quantity.into(),
+            deadline,
+            outcome: Some(outcome),
+        };
+        OrderRows {
+            placed,
+            revision: 0,
+            total: None,
+            packed: Lines::new(),
+            lines: Lines::from([(
+                "g".into(),
+                Terms {
+                    name: "Fruit".into(),
+                    unit: Unit::Kg,
+                    price: "4.50".parse().unwrap(),
+                    requested: 750.into(),
+                    advance: false,
+                },
+            )]),
+            proposals: Lines::from([
+                ("g:9".into(), proposal(9, 800, 30, Outcome::Withdrawn)),
+                ("g:10".into(), proposal(10, 810, 90, Outcome::Approved)),
+            ]),
         }
-    });
-    let rows = || {
-        let mut newer = row.clone();
-        newer["placed"] = serde_json::json!(20);
-        serde_json::from_value::<Lines<OrderRows>>(serde_json::json!({"old":row,"recent":newer}))
-            .unwrap()
     };
+    let rows = || Lines::from([("old".into(), row(10)), ("recent".into(), row(20))]);
     let visible = list_my_orders(rows());
     let full = get_shop(Lines::default(), BasketRows::default(), rows());
     assert_eq!(visible[0].id, "recent");

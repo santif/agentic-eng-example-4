@@ -2,10 +2,13 @@
 
 import hashlib
 import json
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
+from contextlib import chdir
 from pathlib import Path
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -24,7 +27,12 @@ with tempfile.TemporaryDirectory() as tmp:
             directory,
             root / directory,
             ignore=shutil.ignore_patterns(
-                "storage", "target", "node_modules", "__pycache__", ".env", "bundle.js"
+                *(["storage"] if directory == "app" else []),
+                "target",
+                "node_modules",
+                "__pycache__",
+                ".env",
+                "bundle.js",
             ),
         )
     for file in [
@@ -37,6 +45,21 @@ with tempfile.TemporaryDirectory() as tmp:
         "compose.yaml",
     ]:
         shutil.copy(file, root)
+
+    # A source module named storage is evidence. Only the runtime directory is disposable.
+    with chdir(root):
+        digest = runpy.run_path("kit/check.py")["digest"]
+        settings = tomllib.loads(Path("project.toml").read_text())["project"]
+        before = digest(settings)
+        runtime = Path("app/storage")
+        runtime.mkdir(exist_ok=True)
+        (runtime / "example").write_text("runtime data")
+        assert before == digest(settings)
+        source = Path("services/fulfillment/infra/src/storage/tests.rs")
+        original = source.read_bytes()
+        source.write_bytes(original + b" ")
+        assert before != digest(settings)
+        source.write_bytes(original)
 
     def check():
         return subprocess.run(
@@ -129,8 +152,8 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     mutate(
         "services/messages/src/lib.rs",
-        "pub mod v1;",
-        "pub mod v1;\nuse std::time::Instant;",
+        "mod validation;",
+        "mod validation;\nuse std::time::Instant;",
         "Forbidden effect",
     )
     # Simulate the approval transition on a throwaway copy only.

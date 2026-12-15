@@ -17,14 +17,16 @@ pub struct Envelope {
 }
 
 impl Envelope {
+    pub const CONTRACT: u8 = 1;
+
     pub fn validate(&self) -> Result<()> {
         anyhow::ensure!(
-            self.contract == 1 && self.source == self.event.source(),
+            self.contract == Self::CONTRACT && self.source == self.event.source(),
             "Unexpected event contract or owner"
         );
         anyhow::ensure!(
             self.event.valid_payload(),
-            "Invalid version 1 event payload"
+            "Invalid integration event payload"
         );
         Ok(())
     }
@@ -87,29 +89,6 @@ pub enum Input<'a> {
         envelope: &'a Envelope,
     },
     Clock,
-}
-
-pub struct Transition {
-    pub events: Decision<Vec<Event>>,
-    pub outcome: Option<messages::Outcome>,
-}
-impl Transition {
-    pub fn new(events: Decision<Vec<Event>>) -> Self {
-        Self {
-            events,
-            outcome: None,
-        }
-    }
-}
-
-#[test]
-fn replay_does_not_expose_legacy_outbox_positions() {
-    let old = serde_json::json!({"id":Uuid::nil(),"at":17,"revision":42});
-    let receipt: Receipt = serde_json::from_value(old).unwrap();
-    assert_eq!(
-        serde_json::to_value(receipt).unwrap(),
-        serde_json::json!({"id":Uuid::nil(),"at":17})
-    );
 }
 
 #[test]

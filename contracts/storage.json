@@ -1,14 +1,14 @@
 {
   "shared": {
-    "state": {
+    "publication_clock": {
       "key": [
-        "id"
+        "singleton"
       ],
       "columns": {
-        "id": "boolean",
-        "revision": "bigint",
-        "document": "jsonb"
-      }
+        "singleton": "boolean",
+        "revision": "bigint"
+      },
+      "nullable": []
     },
     "commands": {
       "key": [
@@ -17,10 +17,17 @@
         "command_key"
       ],
       "columns": {
+        "actor": "text",
         "operation": "text",
-        "input": "jsonb",
-        "result": "jsonb"
-      }
+        "command_key": "text",
+        "input_digest": "bytea",
+        "receipt_id": "uuid",
+        "decided_at": "bigint",
+        "outcome": "text"
+      },
+      "nullable": [
+        "outcome"
+      ]
     },
     "inbox": {
       "key": [
@@ -28,20 +35,30 @@
         "event_id"
       ],
       "columns": {
-        "event_id": "uuid"
-      }
+        "consumer": "text",
+        "event_id": "uuid",
+        "applied_at": "timestamp with time zone"
+      },
+      "nullable": []
     },
     "outbox": {
       "key": [
         "sequence"
       ],
       "columns": {
+        "sequence": "bigint",
         "event_id": "uuid",
         "envelope": "jsonb",
         "lease": "uuid",
         "until_at": "timestamp with time zone",
+        "created_at": "timestamp with time zone",
         "published_at": "timestamp with time zone"
-      }
+      },
+      "nullable": [
+        "lease",
+        "until_at",
+        "published_at"
+      ]
     },
     "failures": {
       "key": [
@@ -49,9 +66,26 @@
         "event_id"
       ],
       "columns": {
-        "attempts": "integer",
-        "envelope": "jsonb"
-      }
+        "consumer": "text",
+        "event_id": "uuid",
+        "envelope": "jsonb",
+        "failed_at": "timestamp with time zone",
+        "attempts": "integer"
+      },
+      "nullable": []
+    },
+    "retries": {
+      "key": [
+        "retry_id"
+      ],
+      "columns": {
+        "retry_id": "bigint",
+        "consumer": "text",
+        "event_id": "uuid",
+        "actor": "text",
+        "requested_at": "timestamp with time zone"
+      },
+      "nullable": []
     },
     "rejected_deliveries": {
       "key": [
@@ -59,42 +93,190 @@
         "sequence"
       ],
       "columns": {
-        "payload": "bytea",
+        "consumer": "text",
+        "sequence": "bigint",
         "subject": "text",
-        "sequence": "bigint"
-      }
+        "payload": "bytea",
+        "failed_at": "timestamp with time zone"
+      },
+      "nullable": []
     }
   },
   "sales": {
-    "pending": {
+    "offers": {
+      "key": [
+        "product"
+      ],
+      "columns": {
+        "product": "text",
+        "name": "text",
+        "unit": "text",
+        "price": "numeric",
+        "previous_price": "numeric",
+        "published": "boolean",
+        "version": "bigint",
+        "image": "text"
+      },
+      "nullable": [
+        "previous_price"
+      ]
+    },
+    "baskets": {
+      "key": [
+        "customer"
+      ],
+      "columns": {
+        "customer": "text",
+        "version": "bigint"
+      },
+      "nullable": []
+    },
+    "basket_lines": {
+      "key": [
+        "customer",
+        "product"
+      ],
+      "columns": {
+        "customer": "text",
+        "product": "text",
+        "name": "text",
+        "unit": "text",
+        "price": "numeric",
+        "requested": "numeric"
+      },
+      "nullable": []
+    },
+    "orders": {
+      "key": [
+        "order_id"
+      ],
+      "columns": {
+        "order_id": "text",
+        "customer": "text",
+        "placed_at": "bigint",
+        "stage": "text",
+        "revision": "bigint",
+        "total": "numeric"
+      },
+      "nullable": [
+        "total"
+      ]
+    },
+    "order_lines": {
+      "key": [
+        "order_id",
+        "product"
+      ],
+      "columns": {
+        "order_id": "text",
+        "product": "text",
+        "name": "text",
+        "unit": "text",
+        "price": "numeric",
+        "requested": "numeric",
+        "advance": "boolean"
+      },
+      "nullable": []
+    },
+    "reported_packs": {
+      "key": [
+        "order_id",
+        "product"
+      ],
+      "columns": {
+        "order_id": "text",
+        "product": "text",
+        "version": "bigint",
+        "quantity": "numeric",
+        "reason": "text"
+      },
+      "nullable": [
+        "reason"
+      ]
+    },
+    "proposals": {
       "key": [
         "order_id",
         "product",
         "version"
       ],
       "columns": {
+        "order_id": "text",
+        "product": "text",
         "version": "bigint",
-        "deadline": "bigint"
-      }
-    },
-    "prices": {
-      "key": [
-        "product"
-      ],
-      "columns": {
-        "amount": "numeric"
-      }
-    },
-    "receipts": {
+        "grams": "numeric",
+        "deadline": "bigint",
+        "outcome": "text"
+      },
+      "nullable": [
+        "grams",
+        "deadline",
+        "outcome"
+      ]
+    }
+  },
+  "fulfillment": {
+    "preparations": {
       "key": [
         "order_id"
       ],
       "columns": {
-        "amount": "numeric"
-      }
-    }
-  },
-  "fulfillment": {
+        "order_id": "text",
+        "created_at": "bigint",
+        "picker": "text",
+        "version": "bigint",
+        "touched_at": "bigint",
+        "paused_at": "bigint",
+        "revision": "bigint",
+        "phase": "text",
+        "correction_product": "text"
+      },
+      "nullable": [
+        "picker",
+        "paused_at",
+        "correction_product"
+      ]
+    },
+    "preparation_lines": {
+      "key": [
+        "order_id",
+        "product"
+      ],
+      "columns": {
+        "order_id": "text",
+        "product": "text",
+        "name": "text",
+        "unit": "text",
+        "price": "numeric",
+        "requested": "numeric",
+        "advance": "boolean",
+        "version": "bigint",
+        "pack_state": "text",
+        "quantity": "numeric",
+        "reason": "text"
+      },
+      "nullable": [
+        "quantity",
+        "reason"
+      ]
+    },
+    "replaced_packs": {
+      "key": [
+        "order_id",
+        "product",
+        "version"
+      ],
+      "columns": {
+        "order_id": "text",
+        "product": "text",
+        "version": "bigint",
+        "quantity": "numeric",
+        "reason": "text"
+      },
+      "nullable": [
+        "reason"
+      ]
+    },
     "measurements": {
       "key": [
         "order_id",
@@ -102,9 +284,12 @@
         "version"
       ],
       "columns": {
+        "order_id": "text",
+        "product": "text",
         "version": "bigint",
         "grams": "numeric"
-      }
+      },
+      "nullable": []
     }
   }
 }

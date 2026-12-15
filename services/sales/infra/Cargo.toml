@@ -4,12 +4,13 @@ version="0.1.0"
 edition="2024"
 
 [dependencies]
-serde={version="1",features=["derive"]}
-serde_json={version="1",features=["arbitrary_precision"]}
 sales-domain={path="../domain"}
 support={path="../../support"}
 anyhow="1"
-sqlx={version="0.8",features=["postgres","runtime-tokio-rustls","json","bigdecimal"]}
+sqlx={version="0.8",features=["postgres","runtime-tokio-rustls","bigdecimal"]}
 messages={path="../../messages"}
-ports={path="../../ports"}
 sales={path="../application"}
+
+[dev-dependencies]
+ports={path="../../ports"}
+tokio={version="1",features=["macros","rt","time"]}

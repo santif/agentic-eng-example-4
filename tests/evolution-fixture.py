@@ -24,7 +24,7 @@ for directory in (
         symlinks=True,
         ignore=shutil.ignore_patterns(
             ".env*",
-            "storage",
+            *(["storage"] if directory == "app" else []),
             "target",
             "node_modules",
             "__pycache__",

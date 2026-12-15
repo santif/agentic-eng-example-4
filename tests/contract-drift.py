@@ -1,5 +1,6 @@
 """Check each contract's failure detection without touching the source tree."""
 
+import json
 import shutil
 import subprocess
 import tempfile
@@ -37,4 +38,19 @@ with tempfile.TemporaryDirectory(dir="target") as temp:
             assert run().returncode != 0, name
         finally:
             f.write_text(src)
-    print("All seven contract mutations were detected")
+    # An accidental document column must fail even if the contract is edited in tandem.
+    migration = root / "services/sales/infra/migrations/001.sql"
+    contract = root / "contracts/storage.json"
+    migration.write_text(
+        migration.read_text().replace(
+            "    customer text PRIMARY KEY,",
+            "    customer text PRIMARY KEY,\n    state jsonb NOT NULL,",
+            1,
+        )
+    )
+    spec = json.loads(contract.read_text())
+    spec["sales"]["baskets"]["columns"]["state"] = "jsonb"
+    contract.write_text(json.dumps(spec))
+    bad = run()
+    assert bad.returncode != 0 and b"baskets.state" in bad.stderr, bad.stderr
+    print("All seven contract mutations and a forbidden document column were detected")

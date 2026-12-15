@@ -22,6 +22,7 @@ pub trait BasketWrite: Sync {
         &self,
         input: Input<'_>,
         customer: &str,
+        selected_product: Option<&str>,
         decide: impl FnOnce(
             Basket,
             &dyn OfferLookup,
@@ -72,11 +73,20 @@ impl<R: CatalogueWrite + BasketWrite + OrderWrite> Service<R> {
                     .await
             }
             Intent::Basket(command) => {
+                let selected = match &command {
+                    BasketCommand::SetBasketQuantity { product, .. } => Some(product.clone()),
+                    BasketCommand::RefreshTerms { .. } | BasketCommand::PlaceOrder { .. } => None,
+                };
                 self.0
-                    .update_basket(input, actor, move |basket, catalogue, now, id| {
-                        change_basket(basket, catalogue, actor, command, now, id)
-                            .map_err(integration::refusal)
-                    })
+                    .update_basket(
+                        input,
+                        actor,
+                        selected.as_deref(),
+                        move |basket, catalogue, now, id| {
+                            change_basket(basket, catalogue, actor, command, now, id)
+                                .map_err(integration::refusal)
+                        },
+                    )
                     .await
             }
             commands::Intent::Answer(cmd) => {

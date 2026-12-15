@@ -163,7 +163,7 @@ const client = read("app/resources/js/shop.js")
 for (const code of Object.values(refusals).flat())
   assert.ok(client.includes(code + ":"), "Missing feedback for " + code);
 
-// Check selected storage invariants without a database. The live check inspects installed keys and types.
+// Check the declared schema offline. The live test checks PostgreSQL's catalogue.
 const storage = data("storage");
 for (const [section, tables] of Object.entries(storage)) {
   const migration = read(
@@ -171,23 +171,48 @@ for (const [section, tables] of Object.entries(storage)) {
       ? "services/support/src/schema.sql"
       : "services/" + section + "/infra/migrations/001.sql",
   );
-  for (const [name, spec] of Object.entries(tables)) {
-    const ddl = migration
-      .split("CREATE TABLE IF NOT EXISTS " + name + " (")[1]
-      ?.split(");")[0];
-    assert.ok(ddl, name);
+  assert.doesNotMatch(migration, /CREATE TABLE IF NOT EXISTS state\b/);
+  const definitions = [
+    ...migration.matchAll(
+      /CREATE TABLE IF NOT EXISTS (\w+) \(\n([\s\S]*?)\n\);/g,
+    ),
+  ];
+  assert.deepEqual(
+    definitions.map((m) => m[1]).sort(),
+    Object.keys(tables).sort(),
+  );
+  for (const [, name, ddl] of definitions) {
+    const fields = [...ddl.matchAll(/^    ([a-z_]+) ([a-z0-9]+)\b(.*)$/gm)];
     const key = ddl
       .match(/PRIMARY KEY\s*\(([^)]+)\)/)?.[1]
       .split(",")
-      .map((s) => s.trim()) ?? [ddl.trim().split(/\s/)[0]];
-    assert.deepEqual(key, spec.key, name + " primary key");
-    for (const [field, type] of Object.entries(spec.columns)) {
-      assert.ok(
-        ddl.includes(
-          field + " " + type.replace("timestamp with time zone", "timestamptz"),
-        ),
-        name + "." + field,
-      );
+      .map((s) => s.trim()) ?? [
+      fields.find(([, , , tail]) => tail.includes("PRIMARY KEY"))[1],
+    ];
+    const columns = Object.fromEntries(
+      fields.map(([, field, type]) => [
+        field,
+        type === "timestamptz" ? "timestamp with time zone" : type,
+      ]),
+    );
+    const nullable = fields
+      .filter(
+        ([, , , tail]) => !/NOT NULL|PRIMARY KEY/.test(tail.split("CHECK")[0]),
+      )
+      .map(([, field]) => field);
+    assert.deepEqual(
+      { key, columns, nullable },
+      tables[name],
+      section + "." + name,
+    );
+    for (const [column, type] of Object.entries(columns)) {
+      if (type === "jsonb" || type === "json")
+        assert.ok(
+          section === "shared" &&
+            ["outbox", "failures"].includes(name) &&
+            column === "envelope",
+          name + "." + column,
+        );
     }
   }
 }

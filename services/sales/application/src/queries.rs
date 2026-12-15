@@ -2,9 +2,9 @@
 use anyhow::Result;
 use messages::*;
 use sales_domain::{amount, estimate_line, maximum};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Serialize)]
 pub struct ProposalInfo {
     pub line: String,
     pub quantity: Decimal,
@@ -42,12 +42,12 @@ pub trait Deadlines: Sync {
         query: GetProposal<'_>,
     ) -> impl Future<Output = Result<Option<ProposalView>>> + Send;
 }
-#[derive(Deserialize, Debug)]
+#[derive(Debug)]
 pub struct ProposalView {
     pub deadline: i64,
     pub outcome: Option<Outcome>,
 }
-#[derive(Deserialize, Serialize, Clone)]
+#[derive(Serialize, Clone)]
 pub struct OfferView {
     pub name: String,
     pub unit: Unit,
@@ -61,12 +61,11 @@ pub struct OfferView {
 pub struct Catalogue {
     pub offers: Lines<OfferView>,
 }
-#[derive(Default, Deserialize)]
+#[derive(Default)]
 pub struct BasketRows {
     pub version: u64,
     pub lines: Lines<Terms>,
 }
-#[derive(Deserialize)]
 pub struct OrderRows {
     pub placed: i64,
     pub proposals: Lines<ProposalInfo>,
@@ -167,9 +166,7 @@ pub fn list_my_orders(rows: Lines<OrderRows>) -> Vec<OrderDetails> {
     orders.sort_by_key(|o| std::cmp::Reverse(o.placed));
     orders
 }
-fn order_details(id: String, mut o: OrderRows) -> OrderDetails {
-    // A withdrawal received before measurement never opened a customer request.
-    o.proposals.retain(|_, p| p.quantity > 0);
+fn order_details(id: String, o: OrderRows) -> OrderDetails {
     let mut latest = Lines::<&ProposalInfo>::new();
     for proposal in o.proposals.values() {
         if latest

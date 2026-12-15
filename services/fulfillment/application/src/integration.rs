@@ -1,7 +1,7 @@
 use fulfillment_domain::Fact;
 use messages::Event;
 
-/// Keep version 1 stable as local vocabulary evolves.
+/// Publish a local Fulfillment fact as an integration event.
 pub fn publish(fact: Fact) -> Event {
     match fact {
         Fact::AssignmentChanged { order } => Event::AssignmentChanged { order },
@@ -32,7 +32,7 @@ pub fn publish(fact: Fact) -> Event {
         } => Event::LineChanged {
             order,
             line,
-            packed: packed.into(),
+            packed,
         },
         Fact::PickingSubmitted {
             order,
@@ -41,7 +41,7 @@ pub fn publish(fact: Fact) -> Event {
         } => Event::PickingSubmitted {
             order,
             revision,
-            lines: messages::v1::map_lines(lines),
+            lines,
         },
     }
 }
@@ -52,12 +52,7 @@ use messages::{LineId, MeasurementVersion, OrderId};
 pub fn translate(event: Event) -> Option<(OrderId, SalesCommand)> {
     use SalesCommand::*;
     let (order, command) = match event {
-        Event::OrderPlaced { order, lines, .. } => (
-            order,
-            StartPreparation {
-                lines: messages::v1::map_lines(lines),
-            },
-        ),
+        Event::OrderPlaced { order, lines, .. } => (order, StartPreparation { lines }),
         Event::WeightProposalResolved {
             order,
             line,
@@ -69,7 +64,7 @@ pub fn translate(event: Event) -> Option<(OrderId, SalesCommand)> {
             ApplyWeightDecision {
                 line: LineId(line),
                 version: MeasurementVersion(version),
-                outcome: outcome.into(),
+                outcome,
             },
         ),
         Event::PickingCorrectionRequested {

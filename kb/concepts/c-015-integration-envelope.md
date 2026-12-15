@@ -4,11 +4,13 @@ title: "Integration envelope"
 description: "A versioned fact that can arrive more than once."
 tags: [shared, concepts]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T01:50:48Z" }
 x-spec-id: "C-015"
 x-spec-owner: "Shared"
 ---
 # C-015 · Integration envelope
+
+The envelope accepts one contract identifier, 1. Reject an unknown identifier before handling the payload. The identifier describes the message format. A measurement version identifies a particular pack, and the source revision orders live updates.
 
 A stable event ID identifies a publication. Source and revision identify the committed change. Correlation follows the original operation and cause points to the preceding event. Multiple facts may share one revision. Deduplicate by event ID per consumer.
 

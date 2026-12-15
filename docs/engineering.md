@@ -6,7 +6,7 @@ Start with [the routing skill](../kit/skills/flow/SKILL.md) and [the local conve
 
 Start with `make impact ID=WF-005`. [AnswerWeightProposal](../kb/commands/cmd-005-answerweightproposal.md) names the intent. [The workflow](../kb/workflows/wf-005-answer-weight-proposal.md) describes ownership, ordering and expiry. [The local fact](../kb/events/ev-008-weightproposalresolved.md) records the outcome. [Its published form](../kb/integration-events/ie-008-weightproposalresolved-v1.md) maps to [ApplyWeightDecision](../kb/commands/cmd-019-applyweightdecision.md) in Fulfillment. The customer reads [ListMyOrders](../kb/queries/qry-003-listmyorders.md) on the orders tab. The shop query composes the same projection.
 
-Use `make impact ID='services/sales/domain/src/workflows/answer.rs#answer_weight_proposal'` to reverse that lookup. Test the decision with explicit time, exercise both service entry points with in-memory ports, then run the serialized deadline cases on the disposable stack. When changing a published fact, update the versioned payload, schema, example and both translators together. A local rename alone should leave the published bytes compatible.
+Use `make impact ID='services/sales/domain/src/workflows/answer.rs#answer_weight_proposal'` to reverse that lookup. Test the decision with explicit time, exercise both service entry points with in-memory ports, then run the serialized deadline cases on the disposable stack. The example has one message format. A change to a shared value can change the published fields. Review the event schema, examples, producer and subscribers together. Run the contract checks and round-trip tests before deploying them together.
 
 ## From intent to evidence
 

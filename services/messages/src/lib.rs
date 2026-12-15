@@ -1,7 +1,9 @@
-//! Version 1 integration DTOs and decimal input codecs.
+//! Integration events and decimal input codecs.
 use serde::{Deserialize, Serialize};
 pub use shop_kernel::*;
-pub mod v1;
+
+mod validation;
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "kind")]
 pub enum Event {
@@ -15,7 +17,7 @@ pub enum Event {
     OrderPlaced {
         order: String,
         customer: String,
-        lines: Lines<v1::Terms>,
+        lines: Lines<Terms>,
     },
     AssignmentChanged {
         order: String,
@@ -43,12 +45,12 @@ pub enum Event {
         line: String,
         version: u64,
         customer: String,
-        outcome: v1::Outcome,
+        outcome: Outcome,
     },
     LineChanged {
         order: String,
         line: String,
-        packed: v1::Packed,
+        packed: Packed,
     },
     ProgressChanged {
         order: String,
@@ -57,7 +59,7 @@ pub enum Event {
     PickingSubmitted {
         order: String,
         revision: u64,
-        lines: Lines<v1::Packed>,
+        lines: Lines<Packed>,
     },
     PickingCorrectionRequested {
         order: String,

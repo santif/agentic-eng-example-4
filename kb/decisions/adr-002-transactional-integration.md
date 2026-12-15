@@ -4,7 +4,7 @@ title: "Transactional integration"
 description: "A successful checkout must survive worker, network and broker failure."
 tags: [shared, decisions]
 status: draft
-generated: { by: "agent:codex", at: "2026-12-14T23:57:59Z" }
+generated: { by: "agent:codex", at: "2026-12-15T01:50:48Z" }
 x-spec-id: "ADR-002"
 x-spec-owner: "Shared"
 ---
@@ -18,11 +18,15 @@ A successful checkout must survive worker, network and broker failure.
 
 Commit the owning state, command result and outbox in one SQLx transaction. Use stable publication IDs and durable JetStream subscriptions. Record consumer effects and inbox before acknowledgment.
 
+Use one integration contract. Events carry the shared units, terms, pack values and outcomes directly. Keep local facts and receiving commands private to their contexts. Validate payloads before running a workflow.
+
 ## Alternative considered
 
 Publishing directly or dispatching a Laravel job after commit leaves a loss window. A distributed transaction couples availability.
 
 ## Consequences and review trigger
+
+Changes to shared values can affect published fields. Check the event examples and both contexts together. Reconsider separate message types if a subscriber needs a different representation or an independent release cycle.
 
 Accept temporary lag and duplicates. Lease claims expire and each business consumer deduplicates independently. Keep broker retention, quarantined failures and replay operationally visible.
 

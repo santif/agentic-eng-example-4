@@ -27,7 +27,7 @@ fn samples() -> Vec<serde_json::Value> {
     serde_json::from_str(include_str!("../../../contracts/event-examples.json")).unwrap()
 }
 #[test]
-fn version_one_payloads_round_trip() {
+fn integration_payloads_round_trip() {
     for payload in samples() {
         let event: Event = serde_json::from_value(payload.clone()).unwrap();
         assert!(event.valid_payload(), "{payload}");

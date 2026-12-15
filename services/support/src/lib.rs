@@ -183,7 +183,7 @@ impl Write<'_> {
                     id: Uuid::new_v4(),
                     source: self.name.into(),
                     revision,
-                    contract: 1,
+                    contract: Envelope::CONTRACT,
                     occurred_at: at,
                     correlation,
                     cause,

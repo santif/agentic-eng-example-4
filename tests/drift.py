@@ -152,8 +152,8 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     mutate(
         "services/messages/src/lib.rs",
-        "pub mod v1;",
-        "pub mod v1;\nuse std::time::Instant;",
+        "mod validation;",
+        "mod validation;\nuse std::time::Instant;",
         "Forbidden effect",
     )
     # Simulate the approval transition on a throwaway copy only.

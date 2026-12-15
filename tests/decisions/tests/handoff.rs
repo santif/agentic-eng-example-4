@@ -198,7 +198,7 @@ fn both_contexts_draw_the_same_line_at_every_gram() {
                 Event::LineChanged {
                     order: "o".into(),
                     line: "g".into(),
-                    packed: v1::Packed {
+                    packed: Packed {
                         quantity: quantity.clone(),
                         version: 1,
                         reason: String::new(),

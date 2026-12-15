@@ -17,14 +17,16 @@ pub struct Envelope {
 }
 
 impl Envelope {
+    pub const CONTRACT: u8 = 1;
+
     pub fn validate(&self) -> Result<()> {
         anyhow::ensure!(
-            self.contract == 1 && self.source == self.event.source(),
+            self.contract == Self::CONTRACT && self.source == self.event.source(),
             "Unexpected event contract or owner"
         );
         anyhow::ensure!(
             self.event.valid_payload(),
-            "Invalid version 1 event payload"
+            "Invalid integration event payload"
         );
         Ok(())
     }

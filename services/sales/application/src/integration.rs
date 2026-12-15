@@ -1,7 +1,7 @@
 use messages::Event;
 use sales_domain::Fact;
 
-/// Keep version 1 stable as local vocabulary evolves.
+/// Publish a local Sales fact as an integration event.
 pub fn publish(fact: Fact) -> Event {
     match fact {
         Fact::OfferChanged { product, published } => Event::OfferChanged { product, published },
@@ -13,7 +13,7 @@ pub fn publish(fact: Fact) -> Event {
         } => Event::OrderPlaced {
             order,
             customer,
-            lines: messages::v1::map_lines(lines),
+            lines,
         },
         Fact::WeightProposalOpened {
             order,
@@ -39,7 +39,7 @@ pub fn publish(fact: Fact) -> Event {
             line,
             version,
             customer,
-            outcome: outcome.into(),
+            outcome,
         },
         Fact::ProgressChanged { order, customer } => Event::ProgressChanged { order, customer },
         Fact::PickingCorrectionRequested {
@@ -102,7 +102,7 @@ pub fn translate(event: Event) -> Option<PreparationCommand> {
         } => RecordProgress {
             order: OrderId(order),
             line: LineId(line),
-            packed: packed.into(),
+            packed,
         },
         Event::PickingSubmitted {
             order,
@@ -111,7 +111,7 @@ pub fn translate(event: Event) -> Option<PreparationCommand> {
         } => ConfirmOrder {
             order: OrderId(order),
             revision,
-            lines: messages::v1::map_lines(lines),
+            lines,
         },
         _ => return None,
     })
